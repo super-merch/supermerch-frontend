@@ -11,7 +11,9 @@ describe("isRetryableUpstreamError", () => {
 
   it("still retries ordinary rate limits, server errors and network drops", () => {
     expect(isRetryableUpstreamError({ status: 429, code: "rate_limit_exceeded" })).toBe(true);
+    expect(isRetryableUpstreamError({ status: 502 })).toBe(true);
     expect(isRetryableUpstreamError({ status: 503 })).toBe(true);
+    expect(isRetryableUpstreamError({ status: 504 })).toBe(true);
     expect(isRetryableUpstreamError(new Error("socket hang up"))).toBe(true);
   });
 });

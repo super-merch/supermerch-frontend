@@ -8,7 +8,9 @@
 // list each visitor waited ~11 seconds (4 attempts + backoff) just to be
 // shown the error message. Account problems now fail on the first attempt.
 
-export const RETRYABLE_STATUSES = new Set([400, 429, 500, 503]);
+// 502/504 included since agent.js turned off the OpenAI SDK's own retries
+// (maxRetries: 0), which used to cover them.
+export const RETRYABLE_STATUSES = new Set([400, 429, 500, 502, 503, 504]);
 
 // Returns a plain-English reason when the error is an account/config problem
 // a person has to fix, or null when it's an ordinary (possibly transient)

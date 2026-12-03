@@ -42,7 +42,12 @@ function getClient() {
     if (!process.env.OPENAI_API_KEY) {
       throw Object.assign(new Error("OPENAI_API_KEY is not set"), { code: "missing_api_key" });
     }
-    client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY, timeout: REQUEST_TIMEOUT_MS });
+    // maxRetries: 0 — the SDK retries 429s/5xx twice by default, silently,
+    // before our own loop (MAX_ATTEMPTS + isRetryableUpstreamError in
+    // callLLM) ever sees the error. That turned a fail-fast 429
+    // "insufficient_quota" into 3 upstream requests plus SDK backoff. Our
+    // loop owns every retry decision.
+    client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY, timeout: REQUEST_TIMEOUT_MS, maxRetries: 0 });
   }
   return client;
 }
