@@ -436,13 +436,17 @@ body::-webkit-scrollbar,
 
 /* Mobile bottom tab bar (MobileBottomBar.jsx toggles body.has-mobile-tabbar).
    Below lg: pad the page so the bar never covers content/footer, and lift the
-   chat launcher (ChatWidget reads --chat-launcher-bottom) above the bar. */
+   chat launcher (ChatWidget reads --chat-launcher-bottom) above the bar.
+   --mobile-tabbar-offset is the space the bar covers. It is only defined while
+   the bar is visible, so read it as var(--mobile-tabbar-offset, 0px): layouts
+   that size themselves to the viewport (e.g. userAdmin/Sidebar.jsx) use it. */
 :root {
   --mobile-tabbar-height: 57px; /* h-14 row + 1px border-top */
 }
 @media (max-width: 1023.98px) {
   body.has-mobile-tabbar {
-    padding-bottom: calc(var(--mobile-tabbar-height) + env(safe-area-inset-bottom));
-    --chat-launcher-bottom: calc(var(--mobile-tabbar-height) + env(safe-area-inset-bottom) + 10px);
+    --mobile-tabbar-offset: calc(var(--mobile-tabbar-height) + env(safe-area-inset-bottom));
+    padding-bottom: var(--mobile-tabbar-offset);
+    --chat-launcher-bottom: calc(var(--mobile-tabbar-offset) + 10px);
   }
 }
