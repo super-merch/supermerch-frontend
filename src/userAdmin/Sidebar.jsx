@@ -34,6 +34,15 @@ const tabs = [
   { id: "account", label: "Account details", icon: LuCreditCard },
 ];
 
+// Viewport height unit for the account container. 100dvh tracks the visible
+// area as mobile browser toolbars show/hide (100vh is the toolbar-collapsed
+// height on iOS Safari, which pushes the bottom of the pane off-screen/under
+// the bottom bar). Fall back to 100vh where dvh isn't supported.
+const VIEWPORT_HEIGHT =
+  typeof CSS !== "undefined" && CSS.supports?.("height", "100dvh")
+    ? "100dvh"
+    : "100vh";
+
 export default function SidebarTabs() {
   // const [activeTab, setActiveTab] = useState('dashboard')
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -92,12 +101,16 @@ export default function SidebarTabs() {
 
   // ── Lock body scroll & hide footer while this page is mounted ──
   const containerRef = useRef(null);
-  const [containerHeight, setContainerHeight] = useState("100vh");
+  const [containerHeight, setContainerHeight] = useState(VIEWPORT_HEIGHT);
 
   const recalcHeight = useCallback(() => {
     if (containerRef.current) {
       const top = containerRef.current.getBoundingClientRect().top;
-      setContainerHeight(`calc(100vh - ${Math.max(0, top)}px)`);
+      // Below lg the fixed MobileBottomBar covers the bottom of the viewport;
+      // the variable is unset (0px) when the bar isn't shown. See index.css.
+      setContainerHeight(
+        `calc(${VIEWPORT_HEIGHT} - ${Math.max(0, top)}px - var(--mobile-tabbar-offset, 0px))`,
+      );
     }
   }, []);
 
