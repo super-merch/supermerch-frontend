@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { Skeleton } from "@mui/material";
+import LogoPreviewModal from "@/components/product/LogoPreviewModal";
 
 /** Above site header (z-[100]) and global overlays (e.g. z-[9999]); must escape sticky PDP gallery stacking context. */
 const FULLSCREEN_Z = 10100;
@@ -18,6 +19,8 @@ export default function ProductGallery({
     const [touchStart, setTouchStart] = useState(null);
     const [touchEnd, setTouchEnd] = useState(null);
     const [imageLoaded, setImageLoaded] = useState(false);
+    // Whether the "Preview your logo" popup is open.
+    const [logoPreviewOpen, setLogoPreviewOpen] = useState(false);
 
     const containerRef = useRef(null);
     const thumbnailRef = useRef(null);
@@ -369,6 +372,22 @@ export default function ProductGallery({
                         )}
                     </div>
                 </div>
+
+                {/* Opens the "Preview your logo" popup */}
+                <button
+                    type="button"
+                    onClick={() => setLogoPreviewOpen(true)}
+                    className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border-2 border-primary bg-white px-4 py-2 font-semibold text-primary hover:bg-primary/5"
+                >
+                    <i className="ri-upload-2-line text-lg" aria-hidden="true"></i>
+                    Preview your logo
+                </button>
+                <LogoPreviewModal
+                    open={logoPreviewOpen}
+                    onOpenChange={setLogoPreviewOpen}
+                    imageUrl={images[selectedImage]}
+                    productName={productName}
+                />
 
                 {/* Zoomed View Panel - Shows below image on hover (Desktop only) */}
                 {showZoom && (
