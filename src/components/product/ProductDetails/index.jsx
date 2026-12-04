@@ -16,7 +16,7 @@ import {
 } from "@/utils/promodataWorkwearPdpMap";
 import { parseLeadTime, calculateEstimatedDelivery } from "@/utils/deliveryCalculations";
 import axios, { all } from "axios";
-import { CheckCheck } from "lucide-react";
+import { CheckCheck, Upload } from "lucide-react";
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { IoMdArrowForward } from "react-icons/io";
 import { IoArrowBackOutline, IoCartOutline } from "react-icons/io5";
@@ -51,6 +51,7 @@ import SizeGuideModal from "../SizeGuideModal";
 import DecorationTab from "./DecorationTab";
 import FeaturesTab from "./FeaturesTab";
 import ImageGalleryModal from "./ImageGalleryModal";
+import LogoPreviewModal from "../LogoPreviewModal";
 import PricingTab from "./PricingTab";
 import ShippingTab from "./ShippingTab";
 import noimage from "/noimage.png";
@@ -372,6 +373,8 @@ const ProductDetails = () => {
   const [selectedPosition, setSelectedPosition] = useState(null);
   const [customizationFile, setCustomizationFile] = useState(null);
   const [imageModel, setImageModel] = useState(false);
+  // Whether the "Preview your logo" popup is open.
+  const [logoPreviewOpen, setLogoPreviewOpen] = useState(false);
   const [stockCheckData, setStockCheckData] = useState(null);
   const [isStockChecking, setIsStockChecking] = useState(false);
 
@@ -1528,6 +1531,13 @@ const ProductDetails = () => {
           images={normalizedImages}
           productName={product?.name}
         />
+        {/* "Preview your logo" popup (opened by the buttons under the main image) */}
+        <LogoPreviewModal
+          open={logoPreviewOpen}
+          onOpenChange={setLogoPreviewOpen}
+          imageUrl={activeImage || normalizedImages[0] || noimage}
+          productName={product?.name}
+        />
         {/* Mobile/Tablet: swipeable main images */}
         <div className="lg:hidden">
           <Swiper
@@ -1559,6 +1569,14 @@ const ProductDetails = () => {
               </SwiperSlide>
             ))}
           </Swiper>
+          <button
+            type="button"
+            onClick={() => setLogoPreviewOpen(true)}
+            className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border-2 border-primary bg-white px-4 py-2 font-semibold text-primary hover:bg-primary/5"
+          >
+            <Upload className="h-5 w-5" aria-hidden="true" />
+            Preview your logo
+          </button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-[50%_42%] gap-12 mt-2 justify-center lg:items-start">
@@ -1594,8 +1612,9 @@ const ProductDetails = () => {
               })}
             </div>
 
+            <div className="flex-1 min-w-0 flex flex-col gap-3">
             <div
-              className="flex-1 min-h-[600px] border-border2 overflow-hidden relative group cursor-zoom-in flex items-center justify-center"
+              className="min-h-[600px] border-border2 overflow-hidden relative group cursor-zoom-in flex items-center justify-center"
 
               onClick={() => setImageModel(true)}
               onMouseMove={(e) => {
@@ -1615,6 +1634,15 @@ const ProductDetails = () => {
                 alt={`${product?.name || "Promotional product"} main product view`}
                 className="w-full max-h-[600px] max-w-full object-contain transition-transform duration-300 ease-out group-hover:scale-150"
               />
+            </div>
+            <button
+              type="button"
+              onClick={() => setLogoPreviewOpen(true)}
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border-2 border-primary bg-white px-4 py-2 font-semibold text-primary hover:bg-primary/5"
+            >
+              <Upload className="h-5 w-5" aria-hidden="true" />
+              Preview your logo
+            </button>
             </div>
           </div>
           {/* // )} */}
