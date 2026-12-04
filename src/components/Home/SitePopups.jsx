@@ -1,7 +1,13 @@
-import { useContext, useEffect, useState, useCallback } from "react";
+import { useContext, useEffect, useRef, useState, useCallback } from "react";
 import { IoClose } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
 import { AppContext } from "../../context/AppContext";
+
+// Returns true if another popup (dialog) is open on the page, e.g. the
+// "Preview your logo" popup. Our own popup is marked with data-site-popup,
+// so it is never counted.
+const isAnotherDialogOpen = () =>
+  document.querySelector('[role="dialog"]:not([data-site-popup])') !== null;
 
 const SitePopups = () => {
   const { backendUrl } = useContext(AppContext);
@@ -16,6 +22,30 @@ const SitePopups = () => {
   const [revealedCoupon, setRevealedCoupon] = useState(null);
   const [alreadySubscribed, setAlreadySubscribed] = useState(false);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+
+  // Timer used while we wait for another popup to close.
+  const waitTimerRef = useRef(null);
+
+  // Show a popup, but only when no other popup is open: two popups can't both
+  // be clickable at once, so the page would freeze. If one is open, check
+  // again every 3 seconds until it has closed.
+  const showWhenFree = useCallback((popup) => {
+    const tryToShow = () => {
+      if (isAnotherDialogOpen()) {
+        waitTimerRef.current = setTimeout(tryToShow, 3000);
+      } else {
+        // Only show it if no popup of ours is already showing.
+        setActivePopup((current) => current || popup);
+      }
+    };
+    clearTimeout(waitTimerRef.current);
+    tryToShow();
+  }, []);
+
+  // Stop waiting if this component is removed from the page.
+  useEffect(() => {
+    return () => clearTimeout(waitTimerRef.current);
+  }, []);
 
   useEffect(() => {
     const fetchPopups = async () => {
@@ -126,20 +156,20 @@ const SitePopups = () => {
     if (activePopup) return;
     const firstVisit = popups.find((p) => p.type === "FIRST_VISIT" && shouldShow(p));
     if (firstVisit) {
-      const timer = setTimeout(() => setActivePopup(firstVisit), (firstVisit.delaySeconds || 3) * 1000);
+      const timer = setTimeout(() => showWhenFree(firstVisit), (firstVisit.delaySeconds || 3) * 1000);
       return () => clearTimeout(timer);
     }
-  }, [popups, activePopup, shouldShow]);
+  }, [popups, activePopup, shouldShow, showWhenFree]);
 
   // Handle TIMED popups
   useEffect(() => {
     if (activePopup) return;
     const timed = popups.find((p) => p.type === "TIMED" && shouldShow(p));
     if (timed) {
-      const timer = setTimeout(() => setActivePopup(timed), (timed.delaySeconds || 10) * 1000);
+      const timer = setTimeout(() => showWhenFree(timed), (timed.delaySeconds || 10) * 1000);
       return () => clearTimeout(timer);
     }
-  }, [popups, activePopup, shouldShow]);
+  }, [popups, activePopup, shouldShow, showWhenFree]);
 
   // Handle EXIT_INTENT popups
   useEffect(() => {
@@ -149,17 +179,18 @@ const SitePopups = () => {
 
     const handleMouseLeave = (e) => {
       if (e.clientY <= 0) {
-        setActivePopup(exitIntent);
+        showWhenFree(exitIntent);
       }
     };
     document.addEventListener("mouseleave", handleMouseLeave);
     return () => document.removeEventListener("mouseleave", handleMouseLeave);
-  }, [popups, activePopup, shouldShow]);
+  }, [popups, activePopup, shouldShow, showWhenFree]);
 
   if (!activePopup) return null;
 
   return (
     <div
+      data-site-popup
       className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-md"
       onClick={closePopup}
     >
