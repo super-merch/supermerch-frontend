@@ -4,6 +4,7 @@
 // or arbitrary/invalid input (canonicalize to plain /shop, noindex) --
 // admin-override presence must never be used as that validity signal.
 import { isValidCategoryId } from "../src/utils/categoryValidity.js";
+import { getCategorySeo } from "../src/utils/categorySeo.js";
 import categoryData from "../scripts/category-finder/authoritative-category-ids.json" with { type: "json" };
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -237,11 +238,13 @@ const fetchSeoOverride = async (entityType, entityId) => {
 const resolvePage = async (path, category) => {
   if (STATIC_PAGES[path]) {
     const [entityType, entityId, title, description] = STATIC_PAGES[path];
+    const categorySeo = path === "/shop" ? getCategorySeo(category) : null;
     return {
       entityType,
       entityId: path === "/shop" && category ? category : entityId,
-      title,
-      description,
+      title: categorySeo?.title || title,
+      description: categorySeo?.description || description,
+      heading: categorySeo?.heading,
       image: DEFAULT_IMAGE,
       canonicalPath:
         path === "/shop" && category
@@ -824,7 +827,9 @@ ${jsonLdTags}`;
     catalogueLinks = renderBlogListLinks(posts);
   }
 
-  const displayName = title.replace(SITE_SUFFIX, "").trim() || title;
+  const displayName = page.heading && !cleanText(override?.metaTitle)
+    ? page.heading
+    : title.replace(SITE_SUFFIX, "").trim() || title;
   const breadcrumbItems = buildBreadcrumbItems(path, page.entityType, displayName);
   const bodyContent = renderPageBody({
     path,

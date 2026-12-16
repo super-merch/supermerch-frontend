@@ -1,4 +1,5 @@
 import { useLocation } from "react-router-dom";
+import { getCategorySeo } from "../../utils/categorySeo";
 import SeoHelmet from "./SeoHelmet";
 import { getShopSeoContext, hasShopFilterParams } from "../../utils/shopSeo";
 
@@ -70,6 +71,7 @@ const RouteSeo = () => {
     );
   }
 
+  const categoryFallback = pathname === "/shop" ? getCategorySeo(shopSeo.entityId) : null;
   const staticSeoMap = {
     "/shop": {
       entityType: "category",
@@ -88,8 +90,8 @@ const RouteSeo = () => {
         : `${SITE_URL}/shop`,
       fallback: {
         ...makeFallback({
-          title: "Shop Promotional Products | Super Merch Australia",
-          description: "Browse branded promotional products, custom merchandise, and business giveaways.",
+          title: categoryFallback?.title || "Shop Promotional Products | Super Merch Australia",
+          description: categoryFallback?.description || "Browse branded promotional products, custom merchandise, and business giveaways.",
           keywords: "shop promotional products, branded merchandise australia, business giveaways",
           path: shopSeo.isValidCategory ? shopSeo.canonicalPath : "/shop",
         }),

@@ -148,6 +148,19 @@ describe("SEO page handler", () => {
     );
   });
 
+  it.each([
+    ["PA-03", "Custom Branded Cooler Bags"],
+    ["PE", "Branded Drinkware"],
+    ["PA-16", "Branded Wallets &amp; Purses"],
+  ])("uses catalogue copy for %s when no override exists", async (category, heading) => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(response({ success: false })));
+    const res = createResponse();
+    await handler({ query: { path: "/shop", category }, headers: {} }, res);
+    expect(res.result.body).toContain(`<title>${heading} Australia | Super Merch</title>`);
+    expect(res.result.body).toContain(`<meta name="description" content="Browse ${heading} from Super Merch Australia.`);
+    expect(res.result.body).toContain(`<h1>${heading}</h1>`);
+  });
+
   it("canonicalizes an invalid/nonexistent category to plain /shop and keeps it out of the index", async () => {
     // A category value that isn't a real leaf/parent ID must never become
     // self-canonical or indexable -- that would let unlimited junk category
