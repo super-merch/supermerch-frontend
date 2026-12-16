@@ -7,6 +7,7 @@ import { isValidCategoryId } from "../src/utils/categoryValidity.js";
 import categoryData from "../scripts/category-finder/authoritative-category-ids.json" with { type: "json" };
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import businessFacts from "./lib/business-facts.json" with { type: "json" };
 
 const SITE_URL = "https://www.supermerch.com.au";
 const BACKEND_URL =
@@ -307,6 +308,7 @@ const resolvePage = async (path, category) => {
         cleanText(blog.ogImage || blog.image?.url || blog.image || blog.images?.[0]?.url) ||
         DEFAULT_IMAGE,
       robots: wordCount(blog.content) >= 300 ? "index, follow" : "noindex, follow",
+      bodyHtml: sanitizeArticleHtml(blog.content),
       // get-blog never returns a separate "published" timestamp -- createdAt
       // is the closest real field to it, and updatedAt (falling back to
       // createdAt when a post has never been edited) covers dateModified.
@@ -468,12 +470,54 @@ ${siblingCategories.map((item) => `<li><a href="${escapeHtml(item.href)}">${esca
   return `${productList}\n${siblingList}`;
 };
 
-const renderPageBody = ({ path, displayName, description, breadcrumbItems, catalogueLinks }) => `
+// Full article text for crawlers. AI answer engines (ChatGPT, Claude,
+// Perplexity) read raw HTML and don't run our JS, so a blog page that only
+// carries its meta description gives them nothing to quote. Keep plain
+// structural tags only; everything else (scripts, styles, inline handlers,
+// iframes) is dropped.
+const ALLOWED_ARTICLE_TAGS = new Set([
+  "h2", "h3", "h4", "p", "ul", "ol", "li", "strong", "b", "em", "i",
+  "a", "table", "thead", "tbody", "tr", "th", "td", "blockquote", "br",
+]);
+const sanitizeArticleHtml = (html) => {
+  if (typeof html !== "string" || !html.trim()) return "";
+  return html
+    .replace(/<(script|style|iframe|object|embed|noscript|svg)[\s\S]*?<\/\1>/gi, "")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<\/?([a-zA-Z0-9]+)([^>]*)>/g, (tag, name, attrs) => {
+      const lower = name.toLowerCase();
+      if (!ALLOWED_ARTICLE_TAGS.has(lower)) return " ";
+      if (tag.startsWith("</")) return `</${lower}>`;
+      if (lower === "a") {
+        const href = attrs.match(/href\s*=\s*"([^"]*)"/i)?.[1] || "";
+        return /^(https?:\/\/|\/)/i.test(href) ? `<a href="${escapeHtml(href)}">` : "<a>";
+      }
+      return `<${lower}>`;
+    })
+    .trim();
+};
+
+// One short, owner-confirmed "about us" block, so every rendered page gives
+// AI answer engines the same accurate facts (location, services, delivery).
+const FACTS_PATHS = new Set(["/", "/about", "/contact", "/faqs", "/all-blogs"]);
+const renderBusinessFacts = () => `<section aria-label="About Super Merch">
+<h2>About Super Merch</h2>
+<p>${escapeHtml(businessFacts.summary)}</p>
+<ul>
+${(businessFacts.facts || []).map((f) => `<li>${escapeHtml(f.text)}</li>`).join("\n")}
+</ul>
+<p>Products: ${escapeHtml((businessFacts.products || []).join(", "))}.</p>
+<p>Phone ${escapeHtml(businessFacts.telephone)}. <a href="/contact">Contact us</a>.</p>
+</section>`;
+
+const renderPageBody = ({ path, displayName, description, breadcrumbItems, catalogueLinks, bodyHtml, entityType }) => `
 <div data-ssr-content="page" style="display:none">
 ${breadcrumbItems.length ? `<nav aria-label="Breadcrumb">${renderBreadcrumbLinks(breadcrumbItems)}</nav>\n` : ""}<h1>${escapeHtml(displayName)}</h1>
 <p>${escapeHtml(description)}</p>
+${bodyHtml ? `<article>\n${bodyHtml}\n</article>` : ""}
 ${path === "/" ? renderHomeCategoryLinks() : ""}
 ${catalogueLinks || ""}
+${FACTS_PATHS.has(path) || entityType === "blog" ? renderBusinessFacts() : ""}
 </div>`;
 
 // Query params that don't create a distinct, thin/duplicate variant of a
@@ -788,6 +832,8 @@ ${jsonLdTags}`;
     description,
     breadcrumbItems,
     catalogueLinks,
+    bodyHtml: page.bodyHtml,
+    entityType: page.entityType,
   });
 
   res.setHeader("Content-Type", "text/html; charset=utf-8");

@@ -80,7 +80,7 @@ const Promotional = () => {
           </div>
           <div className="lg:pt-36 md:pt-36 pt-16 w-full ">
             <h1 className="leading-tight lg:text-4xl md:text-3xl text-3xl font-semibold lg:max-w-[43%] md:max-w-[43%] max-w-full	">
-              Shop AnyPromo's Promotional Products & Receive
+              Shop Super Merch's Promotional Products & Receive
             </h1>
             <div className="lg:mt-8 md:mt-8 mt-4">
               {benefits.map((item, i) => {

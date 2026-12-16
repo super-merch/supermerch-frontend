@@ -1,0 +1,31 @@
+# Super Merch
+
+> Super Merch is a Sydney-based supplier of promotional products, custom branded merchandise, custom uniforms, corporate gifts and hampers, delivering across Australia.
+
+## Key facts
+- Based in Sydney, New South Wales, delivering across Australia.
+- Next day delivery is available on selected products.
+- Custom uniforms for corporate teams, hospitality, retail, healthcare, trades and sporting clubs.
+- In-house embroidery, DTF and DTG printing, with other decoration through partner factories.
+- Local supply for speed, or overseas manufacture for a lower price on larger runs, chosen per order.
+- Tiered quantity pricing on bulk orders, with custom quotes for large or special orders.
+- Secure online checkout through Stripe, and order tracking on the website.
+
+## Products
+- Promotional products
+- Custom branded merchandise
+- Custom uniforms and workwear
+- Branded apparel and sportswear
+- Corporate gifts and hampers
+- Banners and event collateral
+- Awards
+
+## Contact
+- Phone: +61 466 468 528
+- Website: https://www.supermerch.com.au/contact
+
+## Key pages
+- [Shop all products](https://www.supermerch.com.au/shop)
+- [About Super Merch](https://www.supermerch.com.au/about)
+- [FAQs](https://www.supermerch.com.au/faqs)
+- [Blog and buyer guides](https://www.supermerch.com.au/all-blogs)
