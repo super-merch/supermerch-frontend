@@ -1,0 +1,30 @@
+{
+  "_note": "Single source of truth for the facts the site states to search engines and AI assistants. Change facts here, not in code. Facts with confirm:true need owner sign-off before this goes live. The contact email is read from the CONTACT_EMAIL build variable.",
+  "name": "Super Merch",
+  "legalName": "Bagdi Enterprises Pty Ltd",
+  "url": "https://supermerch.com.au",
+  "telephone": "+61 466 468 528",
+  "city": "Sydney",
+  "region": "NSW",
+  "country": "AU",
+  "areaServed": "Australia",
+  "summary": "Super Merch is a Sydney-based supplier of promotional products, custom branded merchandise, custom uniforms, corporate gifts and hampers, delivering across Australia.",
+  "facts": [
+    { "text": "Based in Sydney, New South Wales, delivering across Australia.", "confirm": true },
+    { "text": "Next day delivery is available on selected products.", "confirm": true },
+    { "text": "Custom uniforms for corporate teams, hospitality, retail, healthcare, trades and sporting clubs.", "confirm": true },
+    { "text": "In-house embroidery, DTF and DTG printing, with other decoration through partner factories.", "confirm": false },
+    { "text": "Local supply for speed, or overseas manufacture for a lower price on larger runs, chosen per order.", "confirm": true },
+    { "text": "Tiered quantity pricing on bulk orders, with custom quotes for large or special orders.", "confirm": false },
+    { "text": "Secure online checkout through Stripe, and order tracking on the website.", "confirm": false }
+  ],
+  "products": [
+    "Promotional products",
+    "Custom branded merchandise",
+    "Custom uniforms and workwear",
+    "Branded apparel and sportswear",
+    "Corporate gifts and hampers",
+    "Banners and event collateral",
+    "Awards"
+  ]
+}

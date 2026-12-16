@@ -38,6 +38,7 @@ import Terms from "./pages/Terms";
 import QuoteResponse from "./pages/QuoteResponse";
 import ChatWidget from "./components/Chat/ChatWidget";
 import AustraliaMade from "./pages/AustraliaMade";
+import { GuidesIndex, GuidePage } from "./pages/Guides";
 import NotFound from "./pages/NotFound";
 
 export const ScrollToTop = () => {
@@ -124,6 +125,8 @@ const App = () => {
             <Route path="/blogs/:id" element={<BlogDetails />} />
             <Route path="/all-blogs" element={<AllBlogs />} />
             <Route path="/faqs" element={<FAQs />} />
+            <Route path="/guides" element={<GuidesIndex />} />
+            <Route path="/guides/:slug" element={<GuidePage />} />
             <Route path="/artwork-policy" element={<ArtWorkPolicy />} />
             <Route path="/refund-policy" element={<RefundPolicy />} />
             <Route path="/clearance" element={<ClearancePage />} />
