@@ -1,0 +1,43 @@
+{
+  "name": "Super Merch",
+  "legalName": "Bagdi Enterprises Pty Ltd",
+  "url": "https://www.supermerch.com.au",
+  "telephone": "+61 466 468 528",
+  "city": "Sydney",
+  "region": "NSW",
+  "country": "AU",
+  "areaServed": "Australia",
+  "summary": "Super Merch is a Sydney-based supplier of promotional products, custom branded merchandise, custom uniforms, corporate gifts and hampers, delivering across Australia.",
+  "facts": [
+    {
+      "text": "Based in Sydney, New South Wales, delivering across Australia."
+    },
+    {
+      "text": "Next day delivery is available on selected products."
+    },
+    {
+      "text": "Custom uniforms for corporate teams, hospitality, retail, healthcare, trades and sporting clubs."
+    },
+    {
+      "text": "In-house embroidery, DTF and DTG printing, with other decoration through partner factories."
+    },
+    {
+      "text": "Local supply for speed, or overseas manufacture for a lower price on larger runs, chosen per order."
+    },
+    {
+      "text": "Tiered quantity pricing on bulk orders, with custom quotes for large or special orders."
+    },
+    {
+      "text": "Secure online checkout through Stripe, and order tracking on the website."
+    }
+  ],
+  "products": [
+    "Promotional products",
+    "Custom branded merchandise",
+    "Custom uniforms and workwear",
+    "Branded apparel and sportswear",
+    "Corporate gifts and hampers",
+    "Banners and event collateral",
+    "Awards"
+  ]
+}
