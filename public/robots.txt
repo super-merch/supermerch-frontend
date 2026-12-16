@@ -1,0 +1,31 @@
+# Super Merch. Search engines and AI assistants are welcome to read the public site.
+User-agent: *
+Allow: /
+Disallow: /cart
+Disallow: /checkout
+Disallow: /admin
+Disallow: /login
+Disallow: /signup
+Disallow: /success
+Disallow: /cancel
+Disallow: /quote/respond/
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://supermerch.com.au/sitemap.xml

@@ -1,0 +1,55 @@
+{
+  "title": "How to compare uniform suppliers in Australia: a buyer's checklist",
+  "description": "A practical checklist for procurement, HR and marketing teams comparing custom uniform and branded apparel suppliers in Australia: quality, decoration, lead times, pricing and service.",
+  "updated": "2026-12-16",
+  "targets": ["q01", "q09"],
+  "intro": "Choosing a uniform supplier is about more than the unit price. The right supplier gives you garments people actually wear, consistent reorders, and a clear total cost over the life of the program. Use this checklist to compare suppliers on the same basis.",
+  "sections": [
+    {
+      "heading": "1. Agree the requirement before you ask for quotes",
+      "paragraphs": ["Send every supplier the same brief so the quotes can be compared fairly."],
+      "bullets": [
+        "Who wears the uniform, where, and how often it is washed",
+        "Garment types, fabric, colours and the full size range you need",
+        "Logo files, placement and decoration method (embroidery, DTF or DTG print, screen print)",
+        "First order quantity, expected reorders and new-starter volumes",
+        "Delivery locations, deadlines and whether staff need individual packing"
+      ]
+    },
+    {
+      "heading": "2. Compare suppliers on the criteria that matter",
+      "paragraphs": ["Score each supplier from 1 to 5 against the same criteria and weightings."],
+      "table": {
+        "head": ["Criterion", "What to check", "Suggested weight"],
+        "rows": [
+          ["Garment quality and fit", "Fabric, stitching, collars, size consistency, wash durability", "25%"],
+          ["Whole-of-life cost", "Garment, decoration, setup, freight, small reorders and replacements", "20%"],
+          ["Lead time and reliability", "Stock availability, realistic turnaround, urgent options", "15%"],
+          ["Decoration quality", "Sample of the actual logo on the actual garment", "15%"],
+          ["Service and ordering", "One contact person, order tracking, multi-site delivery", "15%"],
+          ["Sourcing and sustainability", "Where garments are made and what evidence backs any eco claims", "10%"]
+        ]
+      }
+    },
+    {
+      "heading": "3. Ask about local stock versus overseas manufacture",
+      "paragraphs": [
+        "Garments from local stock arrive faster and suit urgent orders and small reorders. Overseas manufacture usually costs less per unit on larger runs, but takes longer. A good supplier will tell you which suits each part of your order, and some programs use both."
+      ]
+    },
+    {
+      "heading": "4. Test before you commit",
+      "bullets": [
+        "Ask for a pre-production sample with your real logo",
+        "Have a few staff wear and wash it for a week",
+        "Check the size chart against real people, not just the label",
+        "Ask what happens when a garment is discontinued or out of stock"
+      ]
+    }
+  ],
+  "faq": [
+    { "q": "How long do custom uniforms take in Australia?", "a": "Garments from local stock with print or embroidery often take days to two weeks, depending on quantity and decoration. Overseas manufactured uniforms usually take several weeks. Always ask for a written delivery date." },
+    { "q": "Is embroidery or print better for uniforms?", "a": "Embroidery suits polos, jackets and caps and lasts the life of the garment. DTF and DTG print suit full-colour logos, small runs and lightweight or synthetic fabrics. Screen printing is usually the cheapest for large runs of cotton tees." },
+    { "q": "What should a uniform quote include?", "a": "The garment price, decoration, setup or digitising, freight, the price for small reorders, and how size exchanges and faults are handled." }
+  ]
+}

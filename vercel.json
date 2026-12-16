@@ -14,7 +14,8 @@
   "rewrites": [
     {
       "source": "/(.*)",
-      "destination": "/"
+      "destination": "/app-shell.html"
     }
-  ]
+  ],
+  "cleanUrls": true
 }
