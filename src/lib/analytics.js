@@ -1,3 +1,10 @@
+import { classify } from "./quoteOrigin.mjs";
+let quoteOrigin;
+function captureQuoteOrigin(){
+  if (!hasAnalyticsConsent()) return;
+  try { quoteOrigin = classify(document.referrer, window.location.search); } catch { quoteOrigin = undefined; }
+}
+export const quoteSearchOrigin = () => hasAnalyticsConsent() ? quoteOrigin : undefined;
 // src/lib/analytics.js
 //
 // Thin wrapper around GA4 (gtag.js), Meta Pixel, and Microsoft Clarity.
@@ -152,6 +159,7 @@ const loadProviders = () => {
 export const initAnalytics = () => {
   if (!isBrowser) return;
   if (!hasAnalyticsConsent()) return;
+  captureQuoteOrigin();
   loadProviders();
 };
 
@@ -177,6 +185,7 @@ export const grantAnalyticsConsent = () => {
     // localStorage unavailable (private browsing, etc.) — consent won't
     // persist across reloads, but scripts still load for this session.
   }
+  captureQuoteOrigin();
   const justLoaded = loadProviders();
   if (justLoaded) {
     trackPageView(`${window.location.pathname}${window.location.search}`);
@@ -196,6 +205,7 @@ export const grantAnalyticsConsent = () => {
  */
 export const declineAnalyticsConsent = () => {
   if (!isBrowser) return;
+  quoteOrigin = undefined;
   const providersWereLoaded = initialized;
   try {
     window.localStorage.setItem(CONSENT_STORAGE_KEY, CONSENT_DECLINED);
