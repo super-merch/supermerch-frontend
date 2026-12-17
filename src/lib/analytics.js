@@ -2,7 +2,11 @@ import { classify } from "./quoteOrigin.mjs";
 let quoteOrigin;
 function captureQuoteOrigin(){
   if (!hasAnalyticsConsent()) return;
-  try { quoteOrigin = classify(document.referrer, window.location.search); } catch { quoteOrigin = undefined; }
+  try {
+    const landing = window.performance?.getEntriesByType?.("navigation")?.[0]?.name;
+    const campaign = landing ? new URL(landing).search : window.location.search;
+    quoteOrigin = classify(document.referrer, campaign);
+  } catch { quoteOrigin = undefined; }
 }
 export const quoteSearchOrigin = () => hasAnalyticsConsent() ? quoteOrigin : undefined;
 // src/lib/analytics.js

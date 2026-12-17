@@ -19,5 +19,7 @@ test('consent gates capture, withdrawal clears it, denied storage fails closed',
  api.initAnalytics();assert.equal(api.quoteSearchOrigin(),undefined);
  api.grantAnalyticsConsent();assert.equal(api.quoteSearchOrigin(),'google');
  api.declineAnalyticsConsent();assert.equal(api.quoteSearchOrigin(),undefined);
+ window.performance={getEntriesByType:()=>[{name:'https://example.test/?gclid=paid'}]};
+ api.grantAnalyticsConsent();assert.equal(api.quoteSearchOrigin(),'other');
  window.localStorage.getItem=()=>{throw Error()};assert.equal(api.quoteSearchOrigin(),undefined);
 });
