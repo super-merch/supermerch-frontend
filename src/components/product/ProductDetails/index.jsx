@@ -1,3 +1,4 @@
+import { quoteSearchOrigin } from "@/lib/analytics";
 import LoadingOverlay from "@/components/Common/LoadingOverlay";
 import RecommendationsStrip from "@/components/Common/RecommendationsStrip";
 import {
@@ -958,6 +959,8 @@ const ProductDetails = () => {
       }
       // Without the fallback a missing supplier description is appended as the
       // literal string "undefined" — 885 catalogue products have none.
+      const origin = quoteSearchOrigin();
+      if (origin) formData1.append("searchOrigin", origin);
       formData1.append("description", single_product?.product?.description || "");
       if (isPriceOnApplication) {
         formData1.append("isPriceOnApplication", "true");
