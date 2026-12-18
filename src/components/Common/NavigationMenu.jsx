@@ -3,7 +3,7 @@ import { RiArrowDropDownLine } from "react-icons/ri";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import PropTypes from "prop-types";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 const COLUMN_COLOR_MAP = {
   primary: "#13a89e",
@@ -80,21 +80,11 @@ const NavigationMenu = ({
     setActiveItem(null);
   };
 
-  const handleArrowClick = (item, e) => {
-    // Prevent the main item click from firing
-    e.stopPropagation();
-
-    if (item.hasSubmenu) {
-      // Toggle submenu on arrow click
-      if (!isDesktop) {
-        setClickedItem(clickedItem === item.id ? null : item.id);
-        setActiveItem(clickedItem === item.id ? null : item.id);
-      } else {
-        // On desktop, show submenu on arrow click (same as hover)
-        setHoveredItem(hoveredItem === item.id ? null : item.id);
-        setActiveItem(hoveredItem === item.id ? null : item.id);
-      }
-    }
+  const toggleMenu = (item, visible) => {
+    const next = visible ? null : item.id;
+    if (isDesktop) setHoveredItem(next);
+    else setClickedItem(next);
+    setActiveItem(next ? item.submenu?.[0]?.id ?? next : null);
   };
 
   const handleMouseEnter = (item) => {
@@ -320,9 +310,10 @@ const NavigationMenu = ({
 
           return (
             <div key={item.id} className="space-y-1">
-              <div
+              <button type="button"
+                aria-expanded={item.hasSubmenu ? isSubmenuVisible : undefined}
                 className={cn(
-                  "flex items-center justify-between cursor-pointer rounded-xl p-4 transition-all duration-300 group mx-2",
+                  "flex w-[calc(100%-1rem)] items-center justify-between cursor-pointer rounded-xl p-4 transition-all duration-300 group mx-2",
                   isSubmenuVisible
                     ? "bg-primary text-white shadow-lg translate-x-1"
                     : "hover:bg-gray-50 text-gray-800 hover:translate-x-1",
@@ -350,13 +341,14 @@ const NavigationMenu = ({
                     )}
                   />
                 )}
-              </div>
+              </button>
 
               {item.hasSubmenu && item.submenu && isSubmenuVisible && (
                 <div className="mx-4 mt-2 space-y-1 border-l-2 border-primary/20 pl-4 py-2 animate-in fade-in slide-in-from-left-2 duration-300">
                   {item.submenu.map((subItem) => (
                     <div key={subItem.id} className="space-y-1">
-                      <div
+                      <button type="button"
+                        style={{ width: "100%" }}
                         className={cn(
                           "flex items-center justify-between cursor-pointer rounded-lg p-3 transition-all duration-200 group",
                           expandedSubItem === subItem.id
@@ -387,14 +379,15 @@ const NavigationMenu = ({
                             )}
                           />
                         )}
-                      </div>
+                      </button>
 
                       {subItem.subItems &&
                         subItem.subItems.length > 0 &&
                         expandedSubItem === subItem.id && (
                           <div className="ml-3 mt-1 space-y-1 border-l border-gray-100 pl-4 animate-in fade-in slide-in-from-top-1 duration-200">
                             {subItem.subItems.map((subSubItem, idx) => (
-                              <div
+                              <button type="button"
+                                style={{ width: "100%" }}
                                 key={idx}
                                 className={cn(
                                   "cursor-pointer rounded-lg p-3 transition-all duration-200 group hover:bg-gray-50",
@@ -408,7 +401,7 @@ const NavigationMenu = ({
                                 <span className="text-gray-500 font-medium text-sm group-hover:text-primary transition-colors">
                                   {subSubItem.name}
                                 </span>
-                              </div>
+                              </button>
                             ))}
                           </div>
                         )}
@@ -434,7 +427,19 @@ const NavigationMenu = ({
           return (
             <li
               key={item.id}
-              onMouseLeave={handleMouseLeave}
+              onMouseLeave={(event) => {
+                if (!event.currentTarget.contains(document.activeElement)) handleMouseLeave();
+              }}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) handleMouseLeave();
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Escape" && isSubmenuVisible) {
+                  event.preventDefault();
+                  toggleMenu(item, true);
+                  event.currentTarget.querySelector("button[aria-expanded]")?.focus();
+                }
+              }}
               className={`cursor-pointer ${item.hasSubmenu ? (item.megaMenu ? "group" : "group relative") : ""
                 }`}
             >
@@ -460,33 +465,29 @@ const NavigationMenu = ({
                       }
                     }
                   }}
-                  onClick={() => {
-                    if (
-                      item.name === "Promotional" ||
-                      item.name === "Clothing" ||
-                      item.name === "Hampers" ||
-                      item.name === "Collections"
-                    ) {
-                      return;
-                    }
-                    handleItemClick(item);
-                  }}
                 >
-                  <span className="relative">
-                    {item.name}
-                    {(isSubmenuVisible && item.hasSubmenu) ||
-                      (searchParams.get("type") == item.name && (
-                        <span className="absolute -bottom-2 left-0 right-0 h-0.5 bg-primary rounded-full"></span>
-                      ))}
-                  </span>
+                  {(!item.hasSubmenu || item.name === "Rush Order") && (
+                    <Link to={item.path} className="relative" onClick={handleMouseLeave}>
+                      {item.name}
+                    </Link>
+                  )}
                   {item.hasSubmenu && (
-                    <RiArrowDropDownLine
-                      className={cn(
-                        "text-xl transition-all duration-300 cursor-pointer",
-                        isSubmenuVisible ? "rotate-180" : "rotate-0"
+                    <button
+                      type="button"
+                      aria-label={item.name}
+                      aria-expanded={isSubmenuVisible}
+                      className="relative flex items-center gap-1"
+                      onClick={(event) => toggleMenu(item, event.detail === 0 && isSubmenuVisible)}
+                    >
+                      {item.name !== "Rush Order" && item.name}
+                      {searchParams.get("type") === item.name && !isSubmenuVisible && (
+                        <span className="absolute -bottom-2 left-0 right-0 h-0.5 bg-primary rounded-full" />
                       )}
-                      onClick={(e) => handleArrowClick(item, e)}
-                    />
+                      <RiArrowDropDownLine aria-hidden="true" className={cn(
+                        "text-xl transition-transform duration-300",
+                        isSubmenuVisible && "rotate-180"
+                      )} />
+                    </button>
                   )}
                 </span>
                 {renderSubmenu(item)}
