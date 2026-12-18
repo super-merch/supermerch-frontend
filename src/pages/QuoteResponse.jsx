@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
@@ -6,7 +6,7 @@ export default function QuoteResponse() {
   const [searchParams] = useSearchParams();
   const { id } = useParams();
   const [comment, setComment] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [, setLoading] = useState(false);
   const quoteAction = searchParams.get('action');
   const navigate = useNavigate()
   const respondToQuote = async() => {

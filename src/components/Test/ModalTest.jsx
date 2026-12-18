@@ -1,4 +1,3 @@
-import React from "react";
 import { useModals } from "../../hooks/useModals";
 import { DiscountModal, EmailModal, CookieModal } from "../Home/Modals";
 

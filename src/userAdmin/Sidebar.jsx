@@ -1,6 +1,6 @@
 import { AppContext } from "../context/AppContext";
 import { AuthContext } from "../context/AuthContext";
-import React, { useContext, useEffect, useState, useRef, useCallback } from "react";
+import { useContext, useEffect, useState, useRef, useCallback } from "react";
 import {
   LuLayoutDashboard,
   LuShoppingCart,

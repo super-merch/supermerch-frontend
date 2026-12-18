@@ -714,7 +714,6 @@ export default function DealCustomizationModal({
                               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                                 {availablePositions.map((position) => {
                                   const isSelected = selectedPositionIds.has(position._id || position.id);
-                                  const perApplicationPrice = getPositionPriceForOne(position);
                                   const positionCode = position.positionCode?.toLowerCase() || '';
                                   let mockupQuery = `Clean minimalist white t-shirt mockup with logo placeholder on ${position.positionName}`;
                                   if (positionCode.includes('left-chest') || positionCode.includes('left-breast')) {

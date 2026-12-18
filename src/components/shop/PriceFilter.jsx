@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 // PriceFilter.jsx — updated (only show changed file)
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
@@ -201,6 +202,10 @@ const PriceFilter = ({ toggleSidebar }) => {
       </div>
     </div>
   );
+};
+
+PriceFilter.propTypes = {
+  toggleSidebar: PropTypes.func,
 };
 
 export default PriceFilter;

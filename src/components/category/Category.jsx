@@ -1,5 +1,4 @@
-
-import React, { useContext, useEffect } from "react";
+import { useContext, useEffect } from "react";
 import { useLocation, Link, useNavigate } from "react-router-dom";
 import { ProductsContext } from "@/context/ProductsContext";
 import { megaMenu } from "@/assets/assets";
@@ -55,9 +54,8 @@ import siliconWrist from "../../assets/siliconWrist.jpg";
 import keyring from "../../assets/keyring.jpg";
 import openerKeyring from "../../assets/openerKeyring.jpg";
 
-
 const Category = () => {
-  const { shopCategory, setSelectedParamCategoryId, setActiveFilterCategory, setCurrentPage, setSidebarActiveCategory } = useContext(ProductsContext);
+  const { setSelectedParamCategoryId, setActiveFilterCategory, setCurrentPage, setSidebarActiveCategory } = useContext(ProductsContext);
   const location = useLocation();
   const navigate = useNavigate();
   const queryParams = new URLSearchParams(location.search);
@@ -65,11 +63,9 @@ const Category = () => {
   const mainCategoryName = queryParams.get("categoryName");
   const subCategoryLabel = queryParams.get("subCategory");
 
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [])
-
 
   // Find the main category using the id from the query parameter
   const mainCategory = megaMenu.find((cat) => cat.id === mainCategoryId);

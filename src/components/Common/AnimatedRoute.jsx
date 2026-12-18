@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import PropTypes from "prop-types";
 
-const AnimatedRoute = ({ children, animationType = "fade", duration = 0.2 }) => {
+const AnimatedRoute = ({ children, duration = 0.2 }) => {
   const location = useLocation();
 
   // Animation variants based on route

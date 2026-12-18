@@ -139,7 +139,7 @@ export default function SupportTickets() {
             Support Tickets
           </h3>
           <p className="text-xs text-gray-500 mt-0.5">
-            Need help? Create a ticket and we'll get back to you.
+            Need help? Create a ticket and we&apos;ll get back to you.
           </p>
         </div>
         <button

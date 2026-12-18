@@ -294,8 +294,7 @@
 
 // export default PromotionalSidebar;
 
-import React, { useState, useEffect, useContext } from "react";
-import { IoMenu, IoClose } from "react-icons/io5";
+import { useState, useEffect, useContext } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { ProductsContext } from "../../../context/ProductsContext";
 import PromotionalBrandFilter from "./PromotionalBrandFilter";

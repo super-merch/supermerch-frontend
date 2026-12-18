@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useContext, useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -23,7 +24,7 @@ const priceRanges = [
 const HelpMePickModal = ({ isOpen, onClose }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { v1categories, setPaginationData } = useContext(ProductsContext);
+  const { v1categories, } = useContext(ProductsContext);
   const customClothingCategories = v1categories?.filter((category) =>
     [
       "Bottoms",
@@ -308,6 +309,11 @@ const HelpMePickModal = ({ isOpen, onClose }) => {
       </div>
     </motion.div>
   );
+};
+
+HelpMePickModal.propTypes = {
+  isOpen: PropTypes.bool,
+  onClose: PropTypes.func,
 };
 
 export default HelpMePickModal;

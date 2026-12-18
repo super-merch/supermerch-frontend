@@ -1,57 +1,7 @@
-import React from "react";
-import { PiMedalLight } from "react-icons/pi";
-import { PiTruckDuotone } from "react-icons/pi";
-import { FaHandshake } from "react-icons/fa6";
-import { FaHeadphones } from "react-icons/fa6";
-import { FaRadio } from "react-icons/fa6";
-
-const features = [
-  {
-    icon: <PiMedalLight />,
-    descrip: "Free 1 Year Warranty",
-  },
-  {
-    icon: <PiTruckDuotone />,
-    descrip: "Free 1 Year Warranty",
-  },
-  {
-    icon: <FaHandshake />,
-    descrip: "100% Money-back guarantee",
-  },
-  {
-    icon: <FaHeadphones />,
-    descrip: "24/7 Customer support",
-  },
-  {
-    icon: <FaRadio />,
-    descrip: "Secure payment method",
-  },
-];
-
-const shipping = [
-  {
-    title: "Courier:",
-    value: " 2 - 4 days, free shipping",
-  },
-  {
-    title: "Local Shipping::",
-    value: "  up to one week, $19.00",
-  },
-  {
-    title: "UPS Ground Shipping::",
-    value: "  4 - 6 days, $29.00",
-  },
-  {
-    title: "Unishop Global Export::",
-    value: " 3 - 4 days, $39.00",
-  },
-];
-
+import PropTypes from "prop-types";
 
 const AboutDescrip = ({ activeTab, single_product }) => {
 
-  
-  
   return (
     <>
       {activeTab === 'About' && (
@@ -97,6 +47,11 @@ const AboutDescrip = ({ activeTab, single_product }) => {
       )}
     </>
   );
+};
+
+AboutDescrip.propTypes = {
+  activeTab: PropTypes.string,
+  single_product: PropTypes.object,
 };
 
 export default AboutDescrip;

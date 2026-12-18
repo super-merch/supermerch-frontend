@@ -1,11 +1,11 @@
-import React, { useState, useRef } from "react";
+import PropTypes from "prop-types";
+import { useState, useRef } from "react";
 import LeadTimeModal from "./LeadTimeModal";
-import { FaPaintBrush, FaPrint, FaClock, FaCheckCircle, FaCloudUploadAlt, FaTimesCircle } from "react-icons/fa";
+import { FaPaintBrush, FaPrint, FaCheckCircle, FaCloudUploadAlt, FaTimesCircle } from "react-icons/fa";
 import { MdColorLens } from "react-icons/md";
 import { GiSewingNeedle } from "react-icons/gi";
 
 const DecorationTab = ({
-  single_product,
   availablePriceGroups,
   adminCustomizations = [],
   selectedAdminCustomization,
@@ -14,11 +14,6 @@ const DecorationTab = ({
   setSelectedPosition,
   customizationFile,
   setCustomizationFile,
-  selectedPrintMethod,
-  setSelectedPrintMethod,
-  setSelectedLeadTimeAddition,
-  setCurrentQuantity,
-  uniquePriceGroups,
 }) => {
   const [leadTimeModal, setLeadTimeModal] = useState(false);
 
@@ -40,17 +35,6 @@ const DecorationTab = ({
     if (minOneTier) return Number(minOneTier.pricePerApplication || 0);
 
     return Number(position?.priceAdjustment || 0);
-  };
-
-  const getIconForMethod = (name) => {
-    const lowerName = name?.toLowerCase() || "";
-    if (lowerName.includes("branding"))
-      return <FaPaintBrush className="w-5 h-5 text-primary" />;
-    if (lowerName.includes("print"))
-      return <FaPrint className="w-5 h-5 text-primary" />;
-    if (lowerName.includes("embroid"))
-      return <GiSewingNeedle className="w-5 h-5 text-primary" />;
-    return <MdColorLens className="w-5 h-5 text-primary" />;
   };
 
   const getMethodIcon = (name) => {
@@ -336,6 +320,17 @@ const DecorationTab = ({
       )}
     </div>
   );
+};
+
+DecorationTab.propTypes = {
+  availablePriceGroups: PropTypes.arrayOf(PropTypes.object),
+  adminCustomizations: PropTypes.arrayOf(PropTypes.object),
+  selectedAdminCustomization: PropTypes.object,
+  setSelectedAdminCustomization: PropTypes.func,
+  selectedPosition: PropTypes.object,
+  setSelectedPosition: PropTypes.func,
+  customizationFile: PropTypes.object,
+  setCustomizationFile: PropTypes.func,
 };
 
 export default DecorationTab;

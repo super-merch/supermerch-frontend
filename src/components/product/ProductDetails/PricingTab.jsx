@@ -1,12 +1,11 @@
+import PropTypes from "prop-types";
 import { getCleanArtworkName, isNonArtworkAddition } from "@/utils/productUtils";
 import { isProductCategory } from "@/utils/utils";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { useCallback, useEffect, useMemo } from "react";
 
 const NONE_ARTWORK_KEY = "__none_artwork__";
 
 const PricingTab = ({
-  productId,
   selectedPrintMethod,
   artworkSource,
   adminCustomizations = [],
@@ -113,22 +112,9 @@ const PricingTab = ({
   // Get the effective print method (use selectedLeadTimeAddition if available)
   const effectivePrintMethod = selectedLeadTimeAddition || selectedPrintMethod;
 
-  const getCleanPrintMethodName = (description) => {
-    if (!description) return "";
-
-    // Remove everything after " - Set up" or " - Setup" (case insensitive)
-    const cleaned = description.replace(/\s*-\s*set\s*up.*$/i, "").trim();
-
-    // Also remove parentheses content if exists
-    return cleaned.split(" (")[0].trim();
-  };
-
   const isClothing = isProductCategory(single_product, "Clothing");
-  const quoteIsLowStock = Boolean(stockAvailability?.isQuoteLowStock);
-  const sampleIsLowStock = Boolean(stockAvailability?.isSampleLowStock);
   const lowMoqIsLowStock = Boolean(stockAvailability?.isLowMoqLowStock);
   const isSupermerchArtwork = artworkSource === "supermerch" && adminCustomizations.length > 0;
-
 
   const artworkOptions = useMemo(() => {
     if (isSupermerchArtwork) {
@@ -179,11 +165,8 @@ const PricingTab = ({
     return artworkOptions[0]?.key || "";
   }, [artworkOptions, isSupermerchArtwork, selectedAdminCustomization, selectedPrintMethod]);
 
-
-
   const handleArtworkChange = (event) => {
     const selectedKey = event.target.value;
-
 
     const selectedOption = artworkOptions.find((option) => option.key === selectedKey);
     if (!selectedOption) return;
@@ -503,6 +486,33 @@ const PricingTab = ({
       })()}
     </div>
   );
+};
+
+PricingTab.propTypes = {
+  selectedPrintMethod: PropTypes.object,
+  artworkSource: PropTypes.string,
+  adminCustomizations: PropTypes.arrayOf(PropTypes.object),
+  selectedAdminCustomization: PropTypes.object,
+  setSelectedAdminCustomization: PropTypes.func,
+  selectedPosition: PropTypes.object,
+  setSelectedPosition: PropTypes.func,
+  selectedSize: PropTypes.string,
+  currentQuantity: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  availablePriceGroups: PropTypes.arrayOf(PropTypes.object),
+  parseSizing: PropTypes.func,
+  setSelectedPrintMethod: PropTypes.func,
+  setCurrentQuantity: PropTypes.func,
+  setActiveIndex: PropTypes.func,
+  setShowSizeGuide: PropTypes.func,
+  getPriceForQuantity: PropTypes.func,
+  pricingSummary: PropTypes.object,
+  setSelectedSize: PropTypes.func,
+  single_product: PropTypes.object,
+  setShowQuoteForm: PropTypes.func,
+  selectedLeadTimeAddition: PropTypes.object,
+  setSelectedLeadTimeAddition: PropTypes.func,
+  stockAvailability: PropTypes.object,
+  setActiveInfoTab: PropTypes.func,
 };
 
 export default PricingTab;

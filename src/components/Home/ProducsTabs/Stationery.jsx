@@ -1,12 +1,8 @@
-import React, { useEffect, useRef, useState } from "react";
+import PropTypes from "prop-types";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toProductUrl } from "@/utils/utils";
-import { TbTruckDelivery } from "react-icons/tb";
-import { AiOutlineEye } from "react-icons/ai";
-import { BsCursor } from "react-icons/bs";
-import { IoIosHeart } from "react-icons/io";
-import { CiHeart } from "react-icons/ci";
-import { IoCartOutline, IoClose } from "react-icons/io5";
+import { IoClose } from "react-icons/io5";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { useContext } from "react";
@@ -121,12 +117,6 @@ const Stationery = ({ activeTab }) => {
     }
   };
 
-  const handleOpenModal = (product) => {
-    setSelectedProduct(product);
-    setIsModalOpen(true);
-    document.body.style.overflow = "hidden";
-  };
-
   const handleCloseModal = () => {
     setIsModalOpen(false);
     setSelectedProduct(null);
@@ -142,15 +132,6 @@ const Stationery = ({ activeTab }) => {
     document.addEventListener("keydown", handleEscape);
     return () => document.removeEventListener("keydown", handleEscape);
   }, [isModalOpen]);
-
-  const slugify = (s) =>
-    String(s || "")
-      .trim()
-      .toLowerCase()
-      // replace any sequence of non-alphanumeric chars with a single hyphen
-      .replace(/[^a-z0-9]+/g, "-")
-      // remove leading/trailing hyphens
-      .replace(/(^-|-$)/g, "");
 
   const handleViewProduct = (productId, name) => {
     navigate(toProductUrl(name));
@@ -274,10 +255,6 @@ const Stationery = ({ activeTab }) => {
                       typeof marginEntry.marginFlat === "number"
                         ? marginEntry.marginFlat
                         : 0;
-                    const baseMarginPrice =
-                      typeof marginEntry.baseMarginPrice === "number"
-                        ? marginEntry.baseMarginPrice
-                        : 0;
 
                     // 3) apply the flat margin to both ends of the range
                     minPrice += marginFlat;
@@ -359,6 +336,10 @@ const Stationery = ({ activeTab }) => {
       )}
     </>
   );
+};
+
+Stationery.propTypes = {
+  activeTab: PropTypes.string,
 };
 
 export default Stationery;

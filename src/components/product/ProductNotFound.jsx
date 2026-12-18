@@ -1,6 +1,8 @@
-import React from "react";
+import PropTypes from "prop-types";
+import { useNavigate } from "react-router-dom";
 
-const ProductNotFound = () => {
+const ProductNotFound = ({ onRetry }) => {
+  const navigate = useNavigate();
   return (
     <div className="min-h-[60vh] flex items-center justify-center px-4">
       <div className="max-w-md mx-auto text-center">
@@ -30,17 +32,14 @@ const ProductNotFound = () => {
             Product Not Found
           </h2>
           <p className="text-gray-600 leading-relaxed">
-            We couldn't find the product you're looking for. It might have been
+            We couldn&apos;t find the product you&apos;re looking for. It might have been
             removed or the link might be incorrect.
           </p>
 
           {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row gap-3 pt-6">
             <button
-              onClick={() => {
-                setErrorFetching(false);
-                fetchSingleProduct();
-              }}
+              onClick={onRetry}
               className="flex-1 bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-opacity-90 transition-all duration-200 flex items-center justify-center gap-2"
             >
               <svg
@@ -96,6 +95,10 @@ const ProductNotFound = () => {
       </div>
     </div>
   );
+};
+
+ProductNotFound.propTypes = {
+  onRetry: PropTypes.func.isRequired,
 };
 
 export default ProductNotFound;

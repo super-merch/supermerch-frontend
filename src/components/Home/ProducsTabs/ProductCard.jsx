@@ -1,8 +1,10 @@
-import React, { useState } from "react";
+import { imagePriority } from "@/utils/imagePriority";
+import PropTypes from "prop-types";
+import { useState } from "react";
 import { IoIosHeart } from "react-icons/io";
 import { CiHeart } from "react-icons/ci";
 import noimage from "/noimage.png";
-import { getProductPrice, isProductPriceOnApplication, slugify, toProductUrl } from "@/utils/utils";
+import { getProductPrice, isProductPriceOnApplication, toProductUrl } from "@/utils/utils";
 import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { addToFavourite } from "@/redux/slices/favouriteSlice";
@@ -12,21 +14,14 @@ import Tooltip from "@/components/Common/Tooltip";
 
 const ProductCard = ({
   product,
-  minPrice,
-  maxPrice,
   discountPct,
   isGlobalDiscount,
   favSet,
-  onClickView,
-  onMouseEnter,
-  onMouseLeave,
-  isHovered,
   priority = false,
 }) => {
   const productId = product?.meta?.id;
   const [cardHover, setCardHover] = useState(null);
 
-  const name = product?.overview?.name || "No Name";
   const minQty =
     product?.product?.prices?.price_groups?.[0]?.base_price?.price_breaks?.[0]
       ?.qty || 1;
@@ -130,7 +125,7 @@ const ProductCard = ({
               alt=""
               className="object-contain w-full h-full transition-transform duration-200 group-hover:scale-110"
               loading={priority ? "eager" : "lazy"}
-              fetchpriority={priority ? "high" : "auto"}
+              {...imagePriority(priority)}
             />
             {discountPct > 0 && (
               <div className="absolute bottom-2  right-1 sm:right-2 z-20">
@@ -197,6 +192,14 @@ const ProductCard = ({
       </Link>
     </div>
   );
+};
+
+ProductCard.propTypes = {
+  product: PropTypes.object,
+  discountPct: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  isGlobalDiscount: PropTypes.bool,
+  favSet: PropTypes.instanceOf(Set),
+  priority: PropTypes.bool,
 };
 
 export default ProductCard;

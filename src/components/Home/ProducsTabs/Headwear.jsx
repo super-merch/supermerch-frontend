@@ -1,11 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
+import PropTypes from "prop-types";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { TbTruckDelivery } from "react-icons/tb";
-import { AiOutlineEye } from "react-icons/ai";
-import { BsCursor } from "react-icons/bs";
-import { IoIosHeart } from "react-icons/io";
-import { CiHeart } from "react-icons/ci";
-import { IoCartOutline, IoClose } from "react-icons/io5";
+import { IoClose } from "react-icons/io5";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { useContext } from "react";
@@ -122,12 +118,6 @@ const Headwear = ({ activeTab }) => {
       delete pendingClothingRequestsRef.current[key];
       setLoading(false);
     }
-  };
-
-  const handleOpenModal = (product) => {
-    setSelectedProduct(product);
-    setIsModalOpen(true);
-    document.body.style.overflow = "hidden";
   };
 
   const handleCloseModal = () => {
@@ -280,10 +270,6 @@ const Headwear = ({ activeTab }) => {
                       typeof marginEntry.marginFlat === "number"
                         ? marginEntry.marginFlat
                         : 0;
-                    const baseMarginPrice =
-                      typeof marginEntry.baseMarginPrice === "number"
-                        ? marginEntry.baseMarginPrice
-                        : 0;
 
                     // 3) apply the flat margin to both ends of the range
                     minPrice += marginFlat;
@@ -365,6 +351,10 @@ const Headwear = ({ activeTab }) => {
       )}
     </>
   );
+};
+
+Headwear.propTypes = {
+  activeTab: PropTypes.string,
 };
 
 export default Headwear;

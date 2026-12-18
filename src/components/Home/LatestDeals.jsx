@@ -1,7 +1,7 @@
-import React, { useContext, useEffect } from "react";
+import { useContext, useEffect } from "react";
 import { IoMdArrowForward } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
-import { toProductUrl, slugify } from "@/utils/utils";
+import { toProductUrl } from "@/utils/utils";
 import { TbTruckDelivery } from "react-icons/tb";
 import { AiOutlineEye } from "react-icons/ai";
 import { BsCursor } from "react-icons/bs";

@@ -1,33 +1,26 @@
-import React, { useContext, useState } from "react";
+import { useContext, useState } from "react";
 import { FaArrowRight } from "react-icons/fa6";
 import { IoMdEye } from "react-icons/io";
 import { IoIosEyeOff } from "react-icons/io";
 import { Link } from "react-router-dom";
 import { MdKeyboardArrowRight } from "react-icons/md";
 import { FcGoogle } from "react-icons/fc";
-import { SiApple } from "react-icons/si";
 import axios from "axios";
 import { useDispatch } from "react-redux";
-import {
-  loadFavouritesFromDB,
-  clearFavourites,
-} from "../../redux/slices/favouriteSlice";
+import { loadFavouritesFromDB } from "../../redux/slices/favouriteSlice";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
 import { AppContext } from "../../context/AppContext";
 import { useGoogleLogin } from "@react-oauth/google";
 import { toast } from "react-toastify";
-import {
-  initializeCartFromStorage,
-  setCurrentUser,
-} from "@/redux/slices/cartSlice";
+import { initializeCartFromStorage } from "@/redux/slices/cartSlice";
 
 const SignUp = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [isSignUp, setIsSignUp] = useState(true);
 
-  const { token, setToken } = useContext(AuthContext);
+  const { setToken } = useContext(AuthContext);
   const { backendUrl } = useContext(AppContext);
 
   const [formData, setFormData] = useState({
@@ -363,18 +356,6 @@ const SignUp = () => {
   };
 
   // Add logout functionality (call this when user logs out):
-  const handleLogout = () => {
-    // Clear token
-    localStorage.removeItem("token");
-    setToken(null);
-
-    // Clear favourites from Redux
-
-    dispatch(clearFavourites());
-
-    // Navigate to login or home
-    navigate("/");
-  };
 
   return (
     <>
@@ -477,7 +458,7 @@ const SignUp = () => {
                 {resetStep === 1 && (
                   <>
                     <p className="text-gray-600 mb-4">
-                      Enter your email address and we'll send you a reset code.
+                      Enter your email address and we&apos;ll send you a reset code.
                     </p>
                     <form onSubmit={handleResetStep1}>
                       <div className="mb-4">
@@ -775,7 +756,7 @@ const SignUp = () => {
                 <label className="flex items-start">
                   <input type="checkbox" required className="mr-2 mt-1" />
                   <span className="text-gray-600 text-sm ">
-                    Do you agree to Super Merch's{" "}
+                    Do you agree to Super Merch&apos;s{" "}
                     <span
                       onClick={() => navigate("/terms")}
                       className="text-smallHeader cursor-pointer"

@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 
 const Download = ({ single_product, activeTab }) => {
   if (activeTab !== "Download") return null;
@@ -17,7 +17,6 @@ const Download = ({ single_product, activeTab }) => {
              "Standard production time applies"
     },
 
-    
   ];
 
   return (
@@ -54,6 +53,11 @@ const Download = ({ single_product, activeTab }) => {
       )}
     </div>
   );
+};
+
+Download.propTypes = {
+  single_product: PropTypes.object,
+  activeTab: PropTypes.string,
 };
 
 export default Download;

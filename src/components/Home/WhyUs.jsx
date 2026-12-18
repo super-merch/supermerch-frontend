@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import useCmsData from "../../hooks/useCmsData";
 
 export default function WhyUs({ className = "" }) {
@@ -42,3 +42,7 @@ export default function WhyUs({ className = "" }) {
     </section>
   );
 }
+
+WhyUs.propTypes = {
+  className: PropTypes.string,
+};

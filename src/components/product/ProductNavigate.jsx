@@ -1,6 +1,6 @@
-import React from "react";
+import PropTypes from "prop-types";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { MdKeyboardArrowRight, MdArrowBack } from "react-icons/md";
+import { MdArrowBack } from "react-icons/md";
 
 const ProductNavigate = ({ product }) => {
   const location = useLocation();
@@ -42,6 +42,10 @@ const ProductNavigate = ({ product }) => {
       </div>
     </div>
   );
+};
+
+ProductNavigate.propTypes = {
+  product: PropTypes.object,
 };
 
 export default ProductNavigate;

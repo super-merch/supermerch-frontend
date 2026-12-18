@@ -1,7 +1,7 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import PropTypes from "prop-types";
 
-const TransitionWrapper = ({ children, type = "fade", duration = 0.2, delay = 0, showLoadingBar = true }) => {
+const TransitionWrapper = ({ children, type = "fade", duration = 0.2, delay = 0, }) => {
   // Different animation types
   const getVariants = (animationType) => {
     const variants = {

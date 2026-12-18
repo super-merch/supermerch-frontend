@@ -1,4 +1,3 @@
-import React from "react";
 import Promotional from "./Promotional";
 import Breadcrumb from "../../shared/Breadcrumb";
 

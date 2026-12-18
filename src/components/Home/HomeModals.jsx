@@ -1,4 +1,3 @@
-import React from "react";
 import { DiscountModal, EmailModal, CookieModal } from "./Modals";
 import { useEmailSubscription } from "../../hooks/useEmailSubscription";
 import { useCoupons } from "../../hooks/useCoupons";
@@ -16,11 +15,6 @@ const HomeModals = ({
   const { selectedCoupon, coupenLoading } = useCoupons();
   const { emailInput, setEmailInput, loading, error, handleSubmit, resetForm } =
     useEmailSubscription();
-
-  const handleDiscountSubscribe = () => {
-    closeDiscountModal();
-    openEmailModal();
-  };
 
   const handleEmailSubmit = async () => {
     if (selectedCoupon) {

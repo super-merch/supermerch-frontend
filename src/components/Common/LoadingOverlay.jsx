@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import logo from "@/assets/supermerch-white.png";
 
 const LoadingOverlay = ({
@@ -159,6 +159,13 @@ const LoadingOverlay = ({
       ></div>
     </div>
   );
+};
+
+LoadingOverlay.propTypes = {
+  title: PropTypes.node,
+  subtitle: PropTypes.node,
+  showBrand: PropTypes.bool,
+  variant: PropTypes.string,
 };
 
 export default LoadingOverlay;

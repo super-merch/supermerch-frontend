@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext, useCallback, useRef } from "react";
+import { useState, useEffect, useContext, useCallback, useRef } from "react";
 import { AppContext } from "../context/AppContext";
 import { ProductsContext } from "../context/ProductsContext";
 import { AuthContext } from "../context/AuthContext";
@@ -8,10 +8,10 @@ import axios from "axios";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { loadStripe } from "@stripe/stripe-js";
-import { slugify, toProductUrl } from "@/utils/utils";
+import { slugify } from "@/utils/utils";
 
 const UserProducts = () => {
-  const { userOrder, loading, user, loadUserOrder } = useContext(AuthContext);
+  const { userOrder, loading, } = useContext(AuthContext);
   const { marginAdd, marginApi } = useContext(ProductsContext);
   const { newId, setActiveTab, backendUrl } = useContext(AppContext);
   const hasRequestedMarginRef = useRef(false);
@@ -84,7 +84,7 @@ const UserProducts = () => {
         );
         setFeedbackText("");
       }
-    } catch (err) {
+    } catch {
       toast.error("Failed to respond to proof");
     } finally {
       setRespondingProofId(null);
@@ -112,7 +112,7 @@ const UserProducts = () => {
         setCommentText("");
         toast.success("Comment added");
       }
-    } catch (err) {
+    } catch {
       toast.error("Failed to add comment");
     }
   };
@@ -183,7 +183,7 @@ const UserProducts = () => {
         );
         const fetchedOrder = data?.data?.[0] || null;
         if (!cancelled) setSelectedOrder(fetchedOrder);
-      } catch (error) {
+      } catch {
         if (!cancelled) setSelectedOrder(null);
       } finally {
         if (!cancelled) setOrderResolveLoading(false);
@@ -244,7 +244,6 @@ const UserProducts = () => {
       .map((s) => s.trim())
       .filter(Boolean);
   };
-
 
   const getColorsFromProduct = (productData) => {
     if (!productData?.product?.colours?.list) return [];
@@ -367,7 +366,6 @@ useEffect(() => {
   reorderStorageKey,
 ]);
 
-
 const updateEditableProduct = (index, field, value) => {
   setEditableProducts((prev) => {
     const updated = [...prev];
@@ -397,7 +395,6 @@ const getEditableProductTotal = () => {
   const subtotal = editableProducts.reduce((sum, p) => sum + (p.subTotal || 0), 0);
   return subtotal;
 };
-
 
 const handleReOrder = async () => {
   if (editableProducts.length === 0) {
@@ -469,7 +466,6 @@ const handleReOrder = async () => {
     closeReOrderModal();
   }
 };
-
 
 if (loading || orderResolveLoading) {
   return (

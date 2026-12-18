@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import { useDispatch, useSelector } from "react-redux";
 import { useSearchParams } from "react-router-dom";
 import { setMoq } from "../../redux/slices/filterSlice";
@@ -58,6 +58,10 @@ const MOQFilter = ({ toggleSidebar }) => {
       ))}
     </div>
   );
+};
+
+MOQFilter.propTypes = {
+  toggleSidebar: PropTypes.func,
 };
 
 export default MOQFilter;

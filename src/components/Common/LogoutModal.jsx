@@ -1,8 +1,8 @@
-import React from "react";
+import PropTypes from "prop-types";
 import { LuCircleAlert, LuX } from "react-icons/lu";
 import { motion } from "framer-motion";
 
-const LogoutModal = ({ showLogoutPopup, setShowLogoutPopup, handleLogout }) => {
+const LogoutModal = ({ setShowLogoutPopup, handleLogout }) => {
   return (
     <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4">
       {/* Backdrop */}
@@ -74,6 +74,11 @@ const LogoutModal = ({ showLogoutPopup, setShowLogoutPopup, handleLogout }) => {
       </motion.div>
     </div>
   );
+};
+
+LogoutModal.propTypes = {
+  setShowLogoutPopup: PropTypes.func,
+  handleLogout: PropTypes.func,
 };
 
 export default LogoutModal;

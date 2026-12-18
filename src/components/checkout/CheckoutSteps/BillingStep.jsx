@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 export default function BillingStep({
   open,
   setOpen,
@@ -367,4 +368,16 @@ export default function BillingStep({
     </div>
   );
 }
+
+BillingStep.propTypes = {
+  open: PropTypes.bool,
+  setOpen: PropTypes.func,
+  billingSameAsShipping: PropTypes.bool,
+  setBillingSameAsShipping: PropTypes.func,
+  addressData: PropTypes.object,
+  register: PropTypes.func,
+  getValues: PropTypes.func,
+  setValue: PropTypes.func,
+  onContinue: PropTypes.func,
+};
 

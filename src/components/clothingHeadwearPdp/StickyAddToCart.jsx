@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import WwButton from "./WwButton";
 import { formatAud } from "@/utils/formatAud";
 
@@ -111,3 +112,13 @@ export default function StickyAddToCart({
     </div>
   );
 }
+
+StickyAddToCart.propTypes = {
+  product: PropTypes.object,
+  selectedColor: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  colorVariants: PropTypes.object,
+  sizeQuantities: PropTypes.object,
+  pricingTiers: PropTypes.arrayOf(PropTypes.object),
+  onAddToCart: PropTypes.func,
+  addingToCart: PropTypes.bool,
+};

@@ -1,24 +1,20 @@
+import PropTypes from "prop-types";
 import { categoryProductsUrl, readProducts } from "@/utils/categoryRequests";
 import { createContext, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
-import { toast } from "react-toastify";
 import { RETURN_GIFTS_SUBCATEGORY_ID } from "../config/returnGiftsConfig";
 
 export const ProductsContext = createContext();
 
 const ProductsContextProvider = ({ children }) => {
     const backendUrl = import.meta.env.VITE_BACKEND_URL;
-    const [globalDiscount, setGlobalDiscount] = useState(null);
+    const [, setGlobalDiscount] = useState(null);
     const [productsCache, setProductsCache] = useState(null);
     const [isCacheValid, setIsCacheValid] = useState(false);
-    const [activeFilterCategory, setActiveFilterCategory] = useState(null);
-    const [sidebarActiveCategory, setSidebarActiveCategory] = useState(null);
-    const [filterLocalProducts, setFilterLocalProducts] = useState([]);
-    const [sidebarActiveLabel, setSidebarActiveLabel] = useState(null);
-    const paramProductsCacheRef = useRef({});
-    const pendingParamRequestsRef = useRef({});
-    const pendingParamMultiRequestsRef = useRef({});
+    const [, setActiveFilterCategory] = useState(null);
+    const [, setSidebarActiveCategory] = useState(null);
+    const [, setSidebarActiveLabel] = useState(null);
 
     const getGlobalDiscount = async () => {
         try {
@@ -37,17 +33,13 @@ const ProductsContextProvider = ({ children }) => {
     };
 
     const [skeletonLoading, setSkeletonLoading] = useState(true);
-    const [searchLoading, setSearchLoading] = useState(true);
-    const [fetchedPagesCount, setFetchedPagesCount] = useState(0);
 
     const [products, setProducts] = useState([]);
     const [error, setError] = useState(null);
-    const [totalApiPages, setTotalApiPages] = useState(0);
-    const [selectedParamCategoryId, setSelectedParamCategoryId] = useState(null);
-    const [currentPage, setCurrentPage] = useState(1);
+    const [, setSelectedParamCategoryId] = useState(null);
+    const [, setCurrentPage] = useState(1);
     const [shopCategory, setShopCategory] = useState(null);
 
-    const allProductsCacheRef = useRef({});
     const bestSellerCacheRef = useRef({});
     const pendingBestSellerRef = useRef({});
 
@@ -87,7 +79,7 @@ const ProductsContextProvider = ({ children }) => {
         collectionSlug: null,
         collection: null,
     });
-    const [totalCount, setTotalCount] = useState(0);
+    const [, setTotalCount] = useState(0);
 
     const [australiaPaginationData, setAustraliaPaginationData] = useState({
         page: 1,
@@ -158,8 +150,6 @@ const ProductsContextProvider = ({ children }) => {
             url = `${backendUrl}/api/client-products?${params.toString()}`;
         } else if (paginationData.category === "search") {
             url = `${backendUrl}/api/client-products/search?${params.toString()}`;
-        } else if (paginationData.category === "allProducts") {
-            url = `${backendUrl}/api/client-products?${params.toString()}`;
         } else if (paginationData.category === "return-gifts") {
             // Real category filter, not a keyword hack: resolves to the
             // "Return Gifts" SubCategory (promodata type_id "PM-17",
@@ -251,7 +241,6 @@ const ProductsContextProvider = ({ children }) => {
             refetchOnWindowFocus: false,
         });
 
-
     const [productsCategory, setProductsCategory] = useState([]);
     const [productsCategoryLoading, setProductsCategoryLoading] = useState(false);
     const fetchProductsCategory = async (
@@ -323,176 +312,8 @@ const ProductsContextProvider = ({ children }) => {
         }
     };
 
-    const clearProductsCache = () => {
-        setProductsCache(null);
-        setIsCacheValid(false);
-    };
-
-
-    const [searchedProducts, setSearchedProducts] = useState([]);
-
-
-    const fetchMultipleSearchPages = async (
-        searchTerm,
-        maxPages = 1,
-        limit = 10,
-        sortOption = "",
-        startPage = 1
-    ) => {
-        try {
-            const endPage = startPage + maxPages - 1;
-
-            // Create array of page numbers to fetch
-            const pageNumbers = Array.from(
-                { length: endPage - startPage + 1 },
-                (_, i) => startPage + i
-            );
-
-            // Fetch all pages in parallel
-            const fetchPromises = pageNumbers.map(async (page) => {
-                const response = await fetch(
-                    `${import.meta.env.VITE_BACKEND_URL
-                    }/api/client-products/search?searchTerm=${searchTerm}&page=${page}&limit=${limit}&sort=${sortOption}&filter=true`
-                );
-
-                if (!response.ok) return { data: [] };
-                return await response.json();
-            });
-
-            // Wait for all requests to complete
-            const results = await Promise.allSettled(fetchPromises);
-
-            // Combine all successful results
-            const allProducts = [];
-            results.forEach((result) => {
-                if (result.status === "fulfilled" && result.value?.data) {
-                    allProducts.push(...result.value.data);
-                }
-            });
-
-            return allProducts;
-        } catch (error) {
-            console.error("Error fetching multiple pages:", error);
-            return [];
-        }
-    };
-    const pendingSearchRequestsRef = useRef({});
-    const searchCacheRef = useRef({});
-    const fetchSearchedProducts = async (search, page = 1, sort = "") => {
-        setSearchLoading(true);
-        try {
-            const limit = 9;
-            const key = `${search}_${page}_${sort}`;
-
-            // 1) Return cached result if exists
-            const cachedPage =
-                searchCacheRef.current?.[search]?.[sort]?.pages?.[page];
-            if (cachedPage) {
-                setSearchedProducts(cachedPage);
-                setSearchLoading(false);
-                return cachedPage;
-            }
-
-            // 2) Await in-flight request if one exists
-            if (pendingSearchRequestsRef.current[key]) {
-                const result = await pendingSearchRequestsRef.current[key];
-                setSearchedProducts(result);
-                setSearchLoading(false);
-                return result;
-            }
-
-            // 3) Create and store promise
-            const promise = (async () => {
-                const response = await fetch(
-                    `${backendUrl}/api/client-products/search?searchTerm=${search}&page=${page}&limit=${limit}&sort=${sort}&filter=true`
-                );
-                if (!response.ok) throw new Error("Failed to fetch products");
-
-                const data = await response.json();
-                if (!data || !data.data) {
-                    throw new Error("Unexpected API response structure");
-                }
-
-                // Save to cache
-                searchCacheRef.current[search] = {
-                    ...(searchCacheRef.current[search] || {}),
-                    [sort]: {
-                        ...(searchCacheRef.current[search]?.[sort] || { pages: {} }),
-                        pages: {
-                            ...(searchCacheRef.current[search]?.[sort]?.pages || {}),
-                            [page]: data,
-                        },
-                        total_pages:
-                            data.total_pages ??
-                            searchCacheRef.current[search]?.[sort]?.total_pages,
-                    },
-                };
-
-                setSearchedProducts(data);
-                return data;
-            })();
-
-            pendingSearchRequestsRef.current[key] = promise;
-
-            try {
-                const res = await promise;
-                return res;
-            } finally {
-                delete pendingSearchRequestsRef.current[key];
-                setSearchLoading(false);
-            }
-        } catch (err) {
-            setError(err.message || "Error fetching search results");
-            setSearchLoading(false);
-            throw err;
-        }
-    };
-
     const [trendingProducts, setTrendingProducts] = useState([]);
     const [trendingProductsLoading, setTrendingProductsLoading] = useState(false);
-    const fetchMultipleTrendingPages = async (
-        maxPages = 1,
-        limit = 10,
-        sortOption = "",
-        startPage = 1
-    ) => {
-        setTrendingProductsLoading(true);
-        const allProducts = [];
-        let currentPage = startPage;
-        const endPage = startPage + maxPages - 1;
-
-        try {
-            while (currentPage <= endPage) {
-                const response = await fetch(
-                    `${backendUrl}/api/client-products-trending?page=${currentPage}&limit=${limit}&sort=${sortOption}&filter=true`
-                );
-
-                if (!response.ok) break;
-                setTrendingProductsLoading(false);
-
-                const data = await response.json();
-
-                if (data && data.data && data.data.length > 0) {
-                    allProducts.push(...data.data);
-
-                    // Check if we've reached the last page
-                    if (currentPage >= data.total_pages) break;
-
-                    currentPage++;
-                } else {
-                    break;
-                }
-            }
-
-            return allProducts;
-        } catch (error) {
-            console.error("Error fetching multiple trending pages:", error);
-            setTrendingProductsLoading(false);
-            return allProducts; // Return what we have so far
-        } finally {
-            setTrendingProductsLoading(false);
-        }
-    };
 
     const fetchTrendingProducts = async (page = 1, sort = "", limit) => {
         try {
@@ -586,43 +407,6 @@ const ProductsContextProvider = ({ children }) => {
             setError(err.message);
         }
     };
-    const fetchMultipleArrivalPages = async (
-        maxPages = 1,
-        limit = 10,
-        sortOption = "",
-        startPage = 1
-    ) => {
-        const allProducts = [];
-        let currentPage = startPage;
-        const endPage = startPage + maxPages - 1;
-
-        try {
-            while (currentPage <= endPage) {
-                const response = await fetch(
-                    `${import.meta.env.VITE_BACKEND_URL
-                    }/api/client-products-newArrival?page=${currentPage}&limit=${limit}&sort=${sortOption}&filter=true`
-                );
-
-                if (!response.ok) break;
-
-                const data = await response.json();
-
-                if (data && data.data && data.data.length > 0) {
-                    allProducts.push(...data.data);
-                    if (currentPage >= data.total_pages) break;
-
-                    currentPage++;
-                } else {
-                    break;
-                }
-            }
-
-            return allProducts;
-        } catch (error) {
-            console.error("Error fetching multiple arrival pages:", error);
-            return allProducts;
-        }
-    };
     const fetchMultipleDiscountedPages = async (
         maxPages = 1,
         limit = 10,
@@ -710,42 +494,6 @@ const ProductsContextProvider = ({ children }) => {
     };
 
     const [bestSellerProducts, setBestSellerProducts] = useState([]);
-    const fetchMultipleBestSellerPages = async (
-        maxPages = 1,
-        limit = 10,
-        sortOption = "",
-        startPage = 1
-    ) => {
-        const allProducts = [];
-        let currentPage = startPage;
-        const endPage = startPage + maxPages - 1;
-
-        try {
-            while (currentPage <= endPage) {
-                const response = await fetch(
-                    `${import.meta.env.VITE_BACKEND_URL
-                    }/api/client-products-bestSellers?page=${currentPage}&limit=${limit}&sort=${sortOption}&filter=true`
-                );
-
-                if (!response.ok) break;
-
-                const data = await response.json();
-                if (data && data.data && data.data.length > 0) {
-                    allProducts.push(...data.data);
-                    if (currentPage >= data.total_pages) break;
-
-                    currentPage++;
-                } else {
-                    break;
-                }
-            }
-
-            return allProducts;
-        } catch (error) {
-            console.error("Error fetching multiple best seller pages:", error);
-            return allProducts; // Return what we have so far
-        }
-    };
     const fetchBestSellerProducts = async (page = 1, sort = "", limit) => {
         try {
             if (!limit) limit = 10;
@@ -789,162 +537,7 @@ const ProductsContextProvider = ({ children }) => {
         }
     };
 
-    const [paramProducts, setParamProducts] = useState([]);
-
-    const fetchMultipleParamPages = async (
-        categoryId,
-        maxPages = 1,
-        limit = 10,
-        sortOption = "",
-        startPage = 1
-    ) => {
-        try {
-            const endPage = startPage + maxPages - 1;
-
-            const categoryCache = paramProductsCacheRef.current[categoryId];
-            let allCached = true;
-            const cachedProducts = [];
-
-            if (categoryCache && categoryCache.pages) {
-                for (let p = startPage; p <= endPage; p++) {
-                    const pageEntry = categoryCache.pages[p];
-                    if (!pageEntry) {
-                        allCached = false;
-                        break;
-                    }
-                    cachedProducts.push(...(pageEntry.data || []));
-                }
-            } else {
-                allCached = false;
-            }
-
-            if (allCached) {
-                return cachedProducts;
-            }
-
-            const multiKey = `${categoryId}_${startPage}_${maxPages}_${limit}_${sortOption}`;
-
-            // If a request for this same range is already in-flight, await it
-            if (pendingParamMultiRequestsRef.current[multiKey]) {
-                try {
-                    const res = await pendingParamMultiRequestsRef.current[multiKey];
-                    return res;
-                } catch (e) {
-                    // fallback to performing requests
-                }
-            }
-
-            // Otherwise fetch the pages in parallel (same approach you already had)
-            const pageNumbers = Array.from(
-                { length: endPage - startPage + 1 },
-                (_, i) => startPage + i
-            );
-
-            const fetchPromises = pageNumbers.map(async (page) => {
-                const single = await fetchParamProducts(categoryId, page);
-                return single?.data || [];
-            });
-
-            const multiPromise = (async () => {
-                const settled = await Promise.allSettled(fetchPromises);
-                const allProducts = [];
-                settled.forEach((r) => {
-                    if (r.status === "fulfilled" && Array.isArray(r.value)) {
-                        allProducts.push(...r.value);
-                    }
-                });
-                return allProducts;
-            })();
-
-            pendingParamMultiRequestsRef.current[multiKey] = multiPromise;
-
-            try {
-                const result = await multiPromise;
-                return result;
-            } finally {
-                delete pendingParamMultiRequestsRef.current[multiKey];
-            }
-        } catch (error) {
-            console.error("Error fetching multiple param pages:", error);
-            return [];
-        }
-    };
-
-    const fetchParamProducts = async (categoryId, page) => {
-        try {
-            setSkeletonLoading(true);
-            const key = `${categoryId}_${page}`;
-            const cachedPage =
-                paramProductsCacheRef.current?.[categoryId]?.pages?.[page];
-            if (cachedPage) {
-                // cachedPage is the full API response object (same shape as data)
-                setParamProducts(cachedPage);
-                if (cachedPage.total_pages) setTotalApiPages(cachedPage.total_pages);
-                setSkeletonLoading(false);
-                return cachedPage;
-            }
-
-            // 2) If there's an in-flight request for same category+page, await it
-            if (pendingParamRequestsRef.current[key]) {
-                try {
-                    const result = await pendingParamRequestsRef.current[key];
-                    // result should be the full response
-                    setParamProducts(result);
-                    if (result?.total_pages) setTotalApiPages(result.total_pages);
-                    setSkeletonLoading(false);
-                    return result;
-                } catch (e) {
-                    // fallthrough to try fetching again
-                }
-            }
-
-            // 3) Make the request and store promise in pending map (dedupe)
-            const promise = (async () => {
-                const itemCount = 9;
-                const response = await fetch(
-                    `${backendUrl}/api/params-products?product_type_ids=${categoryId}&items_per_page=${itemCount}&page=${page}`
-                );
-                if (!response.ok) throw new Error("Failed to fetch products");
-                const data = await response.json();
-
-                if (!data || !data.data) {
-                    throw new Error("Unexpected API response structure");
-                }
-
-                // store in cache per-category -> pages -> page = full response
-                paramProductsCacheRef.current[categoryId] = {
-                    ...(paramProductsCacheRef.current[categoryId] || { pages: {} }),
-                    pages: {
-                        ...(paramProductsCacheRef.current[categoryId]?.pages || {}),
-                        [page]: data,
-                    },
-                    // keep a canonical total_pages (useful)
-                    total_pages:
-                        data.total_pages ??
-                        paramProductsCacheRef.current[categoryId]?.total_pages,
-                };
-
-                // update exposed state exactly as before
-                setParamProducts(data);
-                if (data.total_pages) setTotalApiPages(data.total_pages);
-                return data;
-            })();
-
-            pendingParamRequestsRef.current[key] = promise;
-
-            try {
-                const res = await promise;
-                return res;
-            } finally {
-                // cleanup pending entry & loading state
-                delete pendingParamRequestsRef.current[key];
-                setSkeletonLoading(false);
-            }
-        } catch (err) {
-            setError(err?.message || "Error fetching param products");
-            setSkeletonLoading(false);
-        }
-    };
+    const [, setParamProducts] = useState([]);
 
     const [v1categories, setV1categories] = useState([]);
     // ********************************************************************v1 categories
@@ -976,298 +569,11 @@ const ProductsContextProvider = ({ children }) => {
         }
     }, [backendUrl]);
 
-    const [australia, setAustralia] = useState([]);
-    const [totalAustraliaPages, setTotalAustraliaPages] = useState(0);
-
-    // 🗄️ Caches
-    const [australiaCache, setAustraliaCache] = useState({});
-    const [allAustraliaCache, setAllAustraliaCache] = useState({});
-
-    // Function to fetch Australia products with pagination
-    const fetchAustraliaProducts = async (
-        page = 1,
-        limit = 9,
-        sortOption = ""
-    ) => {
-        try {
-            const cacheKey = `${page}-${limit}-${sortOption}`;
-
-            // ✅ Check cache first
-            if (australiaCache[cacheKey]) {
-                const cachedData = australiaCache[cacheKey];
-                setAustralia(cachedData.data || []);
-                setTotalAustraliaPages(cachedData.totalPages || 0);
-                return cachedData;
-            }
-
-            // Fetch from API if not in cache
-            const response = await fetch(
-                `${import.meta.env.VITE_BACKEND_URL
-                }/api/australia/get-products?page=${page}&limit=${limit}&sort=${sortOption}`,
-                {
-                    method: "GET",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-
-            if (!response.ok) throw new Error("Failed to fetch Australia products");
-
-            const data = await response.json();
-
-            if (!data || !data.data) {
-                throw new Error("Unexpected API response structure");
-            }
-
-            // Save in state
-            setAustralia(data.data || []);
-            setTotalAustraliaPages(data.totalPages || 0);
-
-            // ✅ Store in cache
-            setAustraliaCache((prev) => ({
-                ...prev,
-                [cacheKey]: data,
-            }));
-
-            return data;
-        } catch (error) {
-            console.error("Error fetching Australia products:", error);
-            throw error;
-        }
-    };
-
-    // Function to fetch all Australia products (for price filtering)
-    const fetchAllAustraliaProducts = async (sortOption = "") => {
-        try {
-            const cacheKey = `all-${sortOption}`;
-
-            // ✅ Check cache first
-            if (allAustraliaCache[cacheKey]) {
-                return allAustraliaCache[cacheKey];
-            }
-
-            // Fetch from API if not cached
-            const response = await fetch(
-                `${import.meta.env.VITE_BACKEND_URL
-                }/api/australia/get-products?all=true&sort=${sortOption}`,
-                {
-                    method: "GET",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-
-            if (!response.ok)
-                throw new Error("Failed to fetch all Australia products");
-
-            const data = await response.json();
-
-            // ✅ Store in cache
-            setAllAustraliaCache((prev) => ({
-                ...prev,
-                [cacheKey]: data,
-            }));
-
-            return data;
-        } catch (error) {
-            console.error("Error fetching all Australia products:", error);
-            throw error;
-        }
-    };
-
-    // Legacy function (keep for backward compatibility)
-    const fetchAustralia = async () => {
-        try {
-            const response = await fetch(
-                `${import.meta.env.VITE_BACKEND_URL}/api/australia/get-products`,
-                {
-                    method: "GET",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-
-            const data = await response.json();
-            setAustralia(data);
-            return data;
-        } catch (error) {
-            console.error("Error fetching Australia products:", error);
-        }
-    };
-    const [hourProd, setHourProd] = useState([]);
-    const [totalHourPages, setTotalHourPages] = useState(0);
-
-    // 🗄️ Caches
-    const [hourCache, setHourCache] = useState({});
-    const [allHourCache, setAllHourCache] = useState({});
-
-    // Function to fetch 24 Hour products with pagination
-    const fetchHourProducts = async (page = 1, limit = 9, sortOption = "") => {
-        try {
-            const cacheKey = `${page}-${limit}-${sortOption}`;
-
-            // ✅ Check cache first
-            if (hourCache[cacheKey]) {
-                const cachedData = hourCache[cacheKey];
-                setHourProd(cachedData.data || []);
-                setTotalHourPages(cachedData.totalPages || 0);
-                return cachedData;
-            }
-
-            // Fetch from API if not in cache
-            const response = await fetch(
-                `${import.meta.env.VITE_BACKEND_URL
-                }/api/24hour/get-products?page=${page}&limit=${limit}&sort=${sortOption}`,
-                {
-                    method: "GET",
-                    headers: { "Content-Type": "application/json" },
-                }
-            );
-
-            if (!response.ok) throw new Error("Failed to fetch 24 Hour products");
-
-            const data = await response.json();
-
-            if (!data || !data.data) {
-                throw new Error("Unexpected API response structure");
-            }
-
-            // Save in state
-            setHourProd(data.data || []);
-            setTotalHourPages(data.totalPages || 0);
-
-            //  Store in cache
-            setHourCache((prev) => ({
-                ...prev,
-                [cacheKey]: data,
-            }));
-
-            return data;
-        } catch (error) {
-            console.error("Error fetching 24 Hour products:", error);
-            throw error;
-        }
-    };
-
-    // Function to fetch all 24 Hour products (for price filtering)
-    const fetchAllHourProducts = async (sortOption = "") => {
-        try {
-            const cacheKey = `all-${sortOption}`;
-
-            // ✅ Check cache first
-            if (allHourCache[cacheKey]) {
-                return allHourCache[cacheKey];
-            }
-
-            // Fetch from API if not cached
-            const response = await fetch(
-                `${import.meta.env.VITE_BACKEND_URL
-                }/api/24hour/get-products?all=true&sort=${sortOption}`,
-                {
-                    method: "GET",
-                    headers: { "Content-Type": "application/json" },
-                }
-            );
-
-            if (!response.ok) throw new Error("Failed to fetch all 24 Hour products");
-
-            const data = await response.json();
-
-            // ✅ Store in cache
-            setAllHourCache((prev) => ({
-                ...prev,
-                [cacheKey]: data,
-            }));
-
-            return data;
-        } catch (error) {
-            console.error("Error fetching all 24 Hour products:", error);
-            throw error;
-        }
-    };
-
-    // Legacy function (keep for backward compatibility)
-    const fetchHour = async () => {
-        try {
-            const response = await fetch(
-                `${import.meta.env.VITE_BACKEND_URL}/api/24hour/get-products`,
-                {
-                    method: "GET",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-
-            const data = await response.json();
-            setHourProd(data);
-            return data;
-        } catch (error) {
-            console.error("Error fetching Australia products:", error);
-        }
-    };
-
     const [discountPromo, setDiscountPromo] = useState([]);
     const [totalDiscount, setTotalDiscount] = useState({});
     const [totalMargin, setTotalMargin] = useState({});
 
-    const listDiscount = async () => {
-        try {
-            const { data } = await axios.get(
-                `${backendUrl}/api/add-discount/list-discounts`
-            );
-            if (data.success) {
-                setDiscountPromo(data.discounts);
-                if (data.globalDiscount) {
-                    setGlobalDiscount(data.globalDiscount);
-                }
-            } else {
-                toast.error(data.message);
-            }
-        } catch (error) {
-            console.error(error);
-        }
-    };
-
     // AppContext.jsx
-    const fetchProductDiscount = async (productId) => {
-        if (!productId) return { productId, discount: 0, discountPrice: 0 };
-
-        try {
-            const res = await axios.get(
-                `${backendUrl}/api/add-discount/discounts/${productId}`,
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
-            );
-
-            if (res.data && res.data.data) {
-                return {
-                    productId,
-                    discount: res.data.data.discount || 0,
-                    discountPrice: res.data.data.discountPrice || 0,
-                };
-            } else {
-                return { productId, discount: 0, discountPrice: 0 };
-            }
-        } catch (error) {
-            // Log error details for debugging
-            console.error(`Error fetching discount for product ${productId}:`, {
-                status: error.response?.status,
-                statusText: error.response?.statusText,
-                data: error.response?.data,
-                message: error.message,
-            });
-
-            // Return default values instead of failing
-            return { productId, discount: 0, discountPrice: 0 };
-        }
-    };
     // ADD MARGIN API
 
     const [marginApi, setMarginApi] = useState({});
@@ -1352,7 +658,6 @@ const ProductsContextProvider = ({ children }) => {
             productsFetching,
             productsError,
             refetchProducts,
-
 
             products,
             setProducts,
@@ -1475,5 +780,9 @@ const ProductsContextProvider = ({ children }) => {
             {children}
         </ProductsContext.Provider>
     );
+};
+
+ProductsContextProvider.propTypes = {
+  children: PropTypes.node,
 };
 export { ProductsContextProvider };

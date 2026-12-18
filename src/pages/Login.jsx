@@ -1,5 +1,5 @@
 import axios from "axios";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useState } from "react";
 import { FcGoogle } from "react-icons/fc";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
@@ -14,7 +14,7 @@ import ResetPasswordModal from "../components/auth/ResetPasswordModal";
 import { useAuth } from "../hooks/useAuth";
 
 const Login = () => {
-  const { setToken, token } = useContext(AuthContext);
+  const { setToken, } = useContext(AuthContext);
   const { backendUrl } = useContext(AppContext);
   const dispatch = useDispatch();
   const {
@@ -250,7 +250,7 @@ const Login = () => {
         {/* Auth Link */}
         <div className="mt-6 text-center">
           <p className="text-sm text-gray-600">
-            Don't have account yet?{" "}
+            Don&apos;t have account yet?{" "}
             <Link
               to="/signup"
               className="font-medium text-smallHeader hover:text-smallHeader/80"

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FiSearch } from "react-icons/fi";
 
@@ -93,9 +93,9 @@ export default function HelpCenter() {
 
         <div className="mt-6 border-t pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <p className="text-gray-700">Can\'t find what you need?</p>
+            <p className="text-gray-700">Can&apos;t find what you need?</p>
             <p className="text-sm text-gray-500">
-              We don\'t include a message form here — please use the Contact
+              We don&apos;t include a message form here — please use the Contact
               page so we can route your request to the right team.
             </p>
           </div>

@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import Skeleton from "react-loading-skeleton";
 
 const SkeletonLoading = ({ index }) => {
@@ -45,6 +45,10 @@ const SkeletonLoading = ({ index }) => {
       </div>
     </div>
   );
+};
+
+SkeletonLoading.propTypes = {
+  index: PropTypes.number,
 };
 
 export default SkeletonLoading;

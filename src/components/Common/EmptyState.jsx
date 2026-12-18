@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import { useNavigate } from "react-router-dom";
 
 const EmptyState = ({
@@ -179,7 +179,7 @@ const EmptyState = ({
       {showContact && variant === "detailed" && (
         <div className="mt-8 text-center">
           <p className="text-sm text-gray-500 mb-2">
-            Still can't find what you're looking for?
+            Still can&apos;t find what you&apos;re looking for?
           </p>
           <button
             onClick={() => navigate("/contact")}
@@ -191,6 +191,17 @@ const EmptyState = ({
       )}
     </div>
   );
+};
+
+EmptyState.propTypes = {
+  title: PropTypes.node,
+  description: PropTypes.node,
+  icon: PropTypes.string,
+  primaryAction: PropTypes.shape({ label: PropTypes.node, onClick: PropTypes.func }),
+  secondaryAction: PropTypes.shape({ label: PropTypes.node, onClick: PropTypes.func }),
+  suggestions: PropTypes.arrayOf(PropTypes.string),
+  showContact: PropTypes.bool,
+  variant: PropTypes.string,
 };
 
 export default EmptyState;

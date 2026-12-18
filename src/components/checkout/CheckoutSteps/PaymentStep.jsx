@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 export default function PaymentStep({ open, setOpen, loading, items, total }) {
   const disabled = loading || items.length === 0;
 
@@ -138,3 +139,11 @@ export default function PaymentStep({ open, setOpen, loading, items, total }) {
     </div>
   );
 }
+
+PaymentStep.propTypes = {
+  open: PropTypes.bool,
+  setOpen: PropTypes.func,
+  loading: PropTypes.bool,
+  items: PropTypes.arrayOf(PropTypes.object),
+  total: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+};

@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import {
   FaShoppingCart,
   FaChartLine,
@@ -57,7 +57,7 @@ export default function HowItWorks({ className = "" }) {
           <div className="hidden lg:block absolute top-24 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-200 via-indigo-200 to-teal-200"></div>
 
           <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 lg:gap-12">
-            {steps.map((step, index) => {
+            {steps.map((step) => {
               const IconComponent = step.icon;
               return (
                 <div key={step.number} className="relative group">
@@ -124,3 +124,7 @@ export default function HowItWorks({ className = "" }) {
     </section>
   );
 }
+
+HowItWorks.propTypes = {
+  className: PropTypes.string,
+};

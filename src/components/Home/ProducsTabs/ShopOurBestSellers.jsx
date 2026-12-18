@@ -1,11 +1,7 @@
-import React, { useContext, useState } from "react";
+import PropTypes from "prop-types";
+import { useContext, useState } from "react";
 import { FaArrowRight } from "react-icons/fa6";
 import { Link } from "react-router-dom";
-import AllProducts from "./AllProducts";
-import Clothing from "./Clothing";
-import Headwear from "./Headwear";
-import Bags from "./Bags";
-import Stationery from "./Stationery";
 import CategoryGrid from "./CategoryGrid";
 import { Heading } from "../../Common";
 import { ProductsContext } from "../../../context/ProductsContext";
@@ -105,6 +101,10 @@ const ShopOurBestSellers = ({ changeBg = false }) => {
       </div>
     </div>
   );
+};
+
+ShopOurBestSellers.propTypes = {
+  changeBg: PropTypes.bool,
 };
 
 export default ShopOurBestSellers;

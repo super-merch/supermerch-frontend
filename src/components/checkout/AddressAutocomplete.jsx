@@ -1,5 +1,6 @@
+import PropTypes from "prop-types";
 // components/AddressAutocomplete.jsx
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Nominatim (OpenStreetMap) address autocomplete.
@@ -189,3 +190,13 @@ export default function AddressAutocomplete({
     </div>
   );
 }
+
+AddressAutocomplete.propTypes = {
+  placeholder: PropTypes.string,
+  defaultValue: PropTypes.string,
+  value: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  countryCode: PropTypes.string,
+  email: PropTypes.string,
+  onSelect: PropTypes.func,
+  onChange: PropTypes.func,
+};

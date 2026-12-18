@@ -51,7 +51,6 @@ export const isProductPriceOnApplication = (product) =>
   product?.pricingSummary?.isPriceOnApplication === true ||
   getMinUsableBasePrice(product) === null;
 
-
 export const getProductPrice = (product, id,isClothing) => {
   const summaryFinal = Number(product?.pricingSummary?.finalMinPrice);
   if (Number.isFinite(summaryFinal) && summaryFinal > 0) {
@@ -80,7 +79,6 @@ export const getProductPrice = (product, id,isClothing) => {
     .map((breakItem) => Number(breakItem.price))
     .filter((price) => Number.isFinite(price) && price > 0);
   let minPrice = prices.length > 0 ? Math.min(...prices) + ( isClothing ? 8 : (firstPrintPrice ? (firstPrintPrice[firstPrintPrice.length-1]?.price || 0) : 0)) : 0;
-  let maxPrice = prices.length > 0 ? Math.max(...prices) : 0;
   // Convert to USD (assuming the price is in AUD, using approximate conversion rate)
 
   return Number(minPrice?.toFixed(2));
@@ -312,7 +310,6 @@ export const getProductCategory = (product) => {
 };
 
 export const isProductCategory = (product, categoryName) => {
-  const productType = product?.product?.categorisation?.appa_product_type;
   const category = getProductCategory(product);
   return category?.toLowerCase() === categoryName?.toLowerCase();
 };

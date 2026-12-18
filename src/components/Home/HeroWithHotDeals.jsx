@@ -1,3 +1,4 @@
+import { imagePriority } from "@/utils/imagePriority";
 import { useState } from "react";
 import { FaArrowRight, FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -99,7 +100,7 @@ const HeroWithHotDeals = () => {
                             alt={slide.title}
                             className="w-full h-full object-cover"
                             loading={isFirstSlide ? "eager" : "lazy"}
-                            fetchpriority={isFirstSlide ? "high" : "auto"}
+                            {...imagePriority(isFirstSlide)}
                             decoding="async"
                           />
                         </picture>

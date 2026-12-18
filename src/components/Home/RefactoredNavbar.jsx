@@ -5,9 +5,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { LucideAlertCircle } from "lucide-react";
 import { googleLogout } from "@react-oauth/google";
-import { motion } from "framer-motion";
 import { useContext, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -29,7 +27,6 @@ import {
   setMaxPrice,
   setMinPrice,
 } from "../../redux/slices/filterSlice";
-import { LuX } from "react-icons/lu";
 import LogoutModal from "../Common/LogoutModal";
 import {
   buildBaseMenuItems,
@@ -154,20 +151,15 @@ const EXPRESS_WINDOWS = [
   { id: "3days", label: "3 days" },
 ];
 
-const RefactoredNavbar = ({ onCouponClick }) => {
+const RefactoredNavbar = () => {
   const { token, setToken } = useContext(AuthContext);
   const {
-    products,
-    categoryProducts,
     setActiveFilterCategory,
     setSelectedParamCategoryId,
     setCurrentPage,
-    setParamProducts,
     v1categories,
     fetchV1Categories,
     setSidebarActiveCategory,
-    setSidebarActiveLabel,
-    setPaginationData,
   } = useContext(ProductsContext);
 
   useEffect(() => {

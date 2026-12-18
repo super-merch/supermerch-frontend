@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect } from "react";
+import PropTypes from "prop-types";
+import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 
 const Tooltip = ({
@@ -92,6 +93,16 @@ const Tooltip = ({
       {mounted && isVisible && createPortal(tooltipNode, document.body)}
     </span>
   );
+};
+
+Tooltip.propTypes = {
+  children: PropTypes.node,
+  content: PropTypes.node,
+  show: PropTypes.bool,
+  placement: PropTypes.string,
+  offset: PropTypes.number,
+  className: PropTypes.string,
+  wrapperClassName: PropTypes.string,
 };
 
 export default Tooltip;

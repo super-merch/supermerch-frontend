@@ -19,16 +19,16 @@ const Heading = ({
   // Size variants
   size = "default", // "small", "default", "large", "xl"
 
-  // Optional elements
-  showUnderline = false,
-  underlineClassName = "",
-
   // Custom content (for complex layouts)
   children,
 
   // Additional props
   ...props
 }) => {
+  // Keep retired styling options off the DOM.
+  delete props.showUnderline;
+  delete props.underlineClassName;
+
   // Size-based class mappings
   const sizeClasses = {
     small: {
@@ -100,17 +100,10 @@ const Heading = ({
     ${descriptionClassName}
   `.trim();
 
-  const underlineClasses = `
-    w-16 h-1 bg-primary mx-auto mt-4
-    ${underlineClassName}
-  `.trim();
-
   return (
     <div className={containerClasses} {...props}>
       {title && <h3 className={titleClasses}>{title}</h3>}
       {subtitle && <h3 className={subtitleClasses}>{subtitle}</h3>}
-
-      {/* {showUnderline && <div className={underlineClasses}></div>} */}
 
       {description && <p className={descriptionClasses}>{description}</p>}
 
@@ -119,6 +112,20 @@ const Heading = ({
   );
 };
 
-
+Heading.propTypes = {
+  title: PropTypes.node,
+  subtitle: PropTypes.node,
+  description: PropTypes.node,
+  titleClassName: PropTypes.string,
+  subtitleClassName: PropTypes.string,
+  descriptionClassName: PropTypes.string,
+  containerClassName: PropTypes.string,
+  align: PropTypes.string,
+  spacing: PropTypes.string,
+  size: PropTypes.string,
+  children: PropTypes.node,
+  showUnderline: PropTypes.bool,
+  underlineClassName: PropTypes.string,
+};
 
 export default Heading;

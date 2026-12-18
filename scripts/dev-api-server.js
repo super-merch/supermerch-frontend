@@ -1,3 +1,4 @@
+import process from "node:process";
 // Local-only dev server for api/chat.js. Vercel treats every file under /api
 // as its own serverless function, so this lives outside that folder — it's
 // dev tooling, not something to deploy.

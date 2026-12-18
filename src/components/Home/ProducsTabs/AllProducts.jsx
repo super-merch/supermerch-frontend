@@ -1,7 +1,6 @@
+import PropTypes from "prop-types";
 import { addToFavourite } from "@/redux/slices/favouriteSlice";
 import { useContext, useEffect, useState } from "react";
-import { CiHeart } from "react-icons/ci";
-import { IoIosHeart } from "react-icons/io";
 import { IoClose } from "react-icons/io5";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
@@ -15,12 +14,9 @@ import ProductCard from "./ProductCard";
 const AllProducts = ({ activeTab }) => {
   const navigate = useNavigate();
   const {
-    fetchProducts,
     error,
     marginAdd,
     marginApi,
-    getGlobalDiscount,
-    totalDiscount,
   } = useContext(ProductsContext);
 
   useEffect(() => {
@@ -105,12 +101,6 @@ const AllProducts = ({ activeTab }) => {
   });
 
   // Function to open modal
-  const handleOpenModal = (product) => {
-    setSelectedProduct(product);
-    setIsModalOpen(true);
-    // Prevent body scroll when modal is open
-    document.body.style.overflow = "hidden";
-  };
 
   // Function to close modal
   const handleCloseModal = () => {
@@ -119,10 +109,6 @@ const AllProducts = ({ activeTab }) => {
     // Restore body scroll
     document.body.style.overflow = "unset";
   };
-  const visibleProductList = products.filter((product) => {
-    const disc = product?.meta?.discontinued;
-    return !(disc === true || disc === "true");
-  });
 
   // Close modal on escape key
   useEffect(() => {
@@ -252,10 +238,6 @@ const AllProducts = ({ activeTab }) => {
                       typeof marginEntry.marginFlat === "number"
                         ? marginEntry.marginFlat
                         : 0;
-                    const baseMarginPrice =
-                      typeof marginEntry.baseMarginPrice === "number"
-                        ? marginEntry.baseMarginPrice
-                        : 0;
 
                     // 3) apply the flat margin to both ends of the range
                     minPrice += (minPrice * marginFlat) / 100;
@@ -342,6 +324,10 @@ const AllProducts = ({ activeTab }) => {
       )}
     </>
   );
+};
+
+AllProducts.propTypes = {
+  activeTab: PropTypes.string,
 };
 
 export default AllProducts;

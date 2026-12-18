@@ -1,17 +1,15 @@
-import React, { useState } from "react";
+import PropTypes from "prop-types";
 
 const Specification = ({ single_product, activeTab }) => {
   if (activeTab !== "Specification") return null;
 
   const details = single_product?.product?.details ?? [];
-  const [showAdditional, setShowAdditional] = useState(false);
 
   // helper to detect "additional info" (case-insensitive)
   const isAdditional = (d) =>
     String(d?.name ?? "").toLowerCase().trim() === "additional info";
 
-  // Filtered list to render: hide "additional info" when showAdditional is false
-  const visibleDetails = details.filter((d) => showAdditional || !isAdditional(d));
+  const visibleDetails = details.filter((d) => !isAdditional(d));
 
   return (
     <div className="Mycontainer gap-6 pb-8">
@@ -48,9 +46,13 @@ const Specification = ({ single_product, activeTab }) => {
         </div>
       )}
 
-     
     </div>
   );
+};
+
+Specification.propTypes = {
+  single_product: PropTypes.object,
+  activeTab: PropTypes.string,
 };
 
 export default Specification;

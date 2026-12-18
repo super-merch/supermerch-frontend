@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import { useNavigate } from "react-router-dom";
 
 const SizeGuideModal = ({ setShowSizeGuide, parseSizing }) => {
@@ -77,7 +77,7 @@ const SizeGuideModal = ({ setShowSizeGuide, parseSizing }) => {
                       • Sizes may vary slightly between different products
                     </li>
                     <li>
-                      • If you're between sizes, we recommend choosing the
+                      • If you&apos;re between sizes, we recommend choosing the
                       larger size
                     </li>
                     <li>
@@ -161,6 +161,11 @@ const SizeGuideModal = ({ setShowSizeGuide, parseSizing }) => {
       </div>
     </div>
   );
+};
+
+SizeGuideModal.propTypes = {
+  setShowSizeGuide: PropTypes.func,
+  parseSizing: PropTypes.func,
 };
 
 export default SizeGuideModal;

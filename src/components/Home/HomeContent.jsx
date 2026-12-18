@@ -1,15 +1,11 @@
-import banner from "@/assets/summer.jpg";
 import Blogs from "./Blogs";
 import Brands from "./Brands";
 import GoogleReviewsComponent from "./GoogleReviews";
 import RecentlyViewed from "./RecentlyViewed";
 import HeroWithHotDeals from "./HeroWithHotDeals";
-import HowItWorks from "./HowItWorks";
-import LetsConnect from "./LetsConnect";
 import PopularCategories from "./PopularCategories";
 import TabsCategory from "./TabsCategory";
 import TrendingCarousel from "./TrendingCarousel";
-import { Link } from "react-router-dom";
 
 const HomeContent = () => {
   return (

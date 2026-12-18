@@ -9,17 +9,9 @@ import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { toProductUrl } from "@/utils/utils";
 import { AppContext } from "../../context/AppContext";
-import { ProductsContext } from "../../context/ProductsContext";
 import RecommendationsStrip from "../Common/RecommendationsStrip";
 import useRecommendations from "@/hooks/useRecommendations";
-import {
-  clearCart,
-  decrementQuantity,
-  incrementQuantity,
-  multipleQuantity,
-  removeFromCart,
-  updateCartItemQuantity,
-} from "../../redux/slices/cartSlice";
+import { clearCart, decrementQuantity, incrementQuantity, multipleQuantity, removeFromCart } from "../../redux/slices/cartSlice";
 
 const getSetupChargeKey = (item) => {
   const productId = String(item?.id || "").trim();
@@ -82,7 +74,6 @@ const resolveCartImageUrl = (url) => {
 };
 
 const CartComponent = () => {
-  const { totalDiscount } = useContext(ProductsContext);
   const { shippingCharges, setupFee, gstCharges } = useContext(AppContext);
   const dispatch = useDispatch();
   const items = useSelector(selectCurrentUserCartItems);
@@ -114,11 +105,6 @@ const CartComponent = () => {
     });
     setCustomQuantities(quantities);
   }, [items]);
-
-  const totalDiscountPercent = items.reduce(
-    (sum, item) => sum + (totalDiscount[item.id] || 0),
-    0,
-  );
 
   const totalAmount = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
@@ -230,7 +216,7 @@ const CartComponent = () => {
     }
   };
   //check if user is logged in
-  const [token, setToken] = useState(localStorage.getItem("token"));
+  const [, setToken] = useState(localStorage.getItem("token"));
   useEffect(() => {
     setToken(localStorage.getItem("token"));
   });
@@ -244,24 +230,6 @@ const CartComponent = () => {
   };
 
   // Handle direct input changes
-  const handleQuantityChange = (e, cartItemId) => {
-    const value = e.target.value;
-    setCustomQuantities({
-      ...customQuantities,
-      [cartItemId]: value === "" ? "" : parseInt(value, 10),
-    });
-  };
-
-  const handleUpdateCart = () => {
-    Object.entries(customQuantities).forEach(([cartItemId, quantity]) => {
-      dispatch(
-        updateCartItemQuantity({
-          cartItemId,
-          quantity: Math.max(quantity, 1),
-        }),
-      );
-    });
-  };
 
   const [openModel, setOpenModel] = useState(false);
   const [id, setId] = useState(null);
@@ -270,15 +238,6 @@ const CartComponent = () => {
     setId({ cartItemId: item.cartItemId });
   };
   const navigate = useNavigate();
-
-  const slugify = (s) =>
-    String(s || "")
-      .trim()
-      .toLowerCase()
-      // replace any sequence of non-alphanumeric chars with a single hyphen
-      .replace(/[^a-z0-9]+/g, "-")
-      // remove leading/trailing hyphens
-      .replace(/(^-|-$)/g, "");
 
   const handleViewProduct = (productId, name) => {
     navigate(toProductUrl(name));
@@ -1262,7 +1221,7 @@ const CartComponent = () => {
             Your cart is empty
           </h3>
           <p className="text-gray-500 mb-8 max-w-md mx-auto">
-            Looks like you haven't added any items to your cart yet. Start
+            Looks like you haven&apos;t added any items to your cart yet. Start
             shopping to fill it up!
           </p>
           <Link

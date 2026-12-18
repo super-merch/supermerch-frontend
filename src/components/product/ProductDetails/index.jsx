@@ -1,13 +1,7 @@
 import { quoteSearchOrigin } from "@/lib/analytics";
 import LoadingOverlay from "@/components/Common/LoadingOverlay";
 import RecommendationsStrip from "@/components/Common/RecommendationsStrip";
-import {
-  getProductPrice,
-  isProductPriceOnApplication,
-  isProductCategory,
-  findNearestColor,
-  getProductCategory,
-} from "@/utils/utils";
+import { getProductPrice, isProductPriceOnApplication, findNearestColor } from "@/utils/utils";
 import { getCleanArtworkName, isNonArtworkAddition } from "@/utils/productUtils";
 import { getArtworkSource } from "@/utils/categoryMeta";
 import {
@@ -16,11 +10,10 @@ import {
   isColorPriceOnApplication,
 } from "@/utils/promodataWorkwearPdpMap";
 import { parseLeadTime, calculateEstimatedDelivery } from "@/utils/deliveryCalculations";
-import axios, { all } from "axios";
+import axios from "axios";
 import { CheckCheck } from "lucide-react";
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
-import { IoMdArrowForward } from "react-icons/io";
-import { IoArrowBackOutline, IoCartOutline } from "react-icons/io5";
+import { IoCartOutline } from "react-icons/io5";
 import { IoClose } from "react-icons/io5";
 import { FaMoneyBill1Wave } from "react-icons/fa6";
 import { motion, AnimatePresence } from "framer-motion";
@@ -32,9 +25,8 @@ import "react-toastify/dist/ReactToastify.css";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import { Navigation, Pagination } from "swiper/modules";
+import { Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import banner from "@/assets/cuo.jpg";
 import { AppContext } from "../../../context/AppContext";
 import { ProductsContext } from "../../../context/ProductsContext";
 import { AuthContext } from "../../../context/AuthContext";
@@ -47,7 +39,6 @@ import { CiHeart } from "react-icons/ci";
 import { IoIosHeart } from "react-icons/io";
 import ProductNotFound from "../ProductNotFound";
 import QuoteFormModal from "../QuoteFormModal";
-import Services from "../Services";
 import SizeGuideModal from "../SizeGuideModal";
 import DecorationTab from "./DecorationTab";
 import FeaturesTab from "./FeaturesTab";
@@ -93,12 +84,13 @@ const ProductDetails = () => {
   const { favouriteItems } = useSelector((state) => state.favouriteProducts);
 
   const { token, userData } = useContext(AuthContext);
-  const { error, totalDiscount, totalMargin, v1categories } = useContext(ProductsContext);
+  const { totalDiscount, totalMargin, v1categories } = useContext(ProductsContext);
   const { backendUrl, shippingCharges: freightFee } = useContext(AppContext);
   const prefetch = useProductPrefetch();
   const layoutVariant = useProductLayout();
   const [single_product, setSingle_Product] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [retryAttempt, setRetryAttempt] = useState(0);
   const [errorFetching, setErrorFetching] = useState(false);
   const [activeInfoTab, setActiveInfoTab] = useState("pricing");
 
@@ -160,13 +152,13 @@ const ProductDetails = () => {
         setTimeout(() => {
           setLoading(false);
         }, 1000);
-      } catch (error) {
+      } catch {
         setLoading(false);
         setErrorFetching(true);
       }
     };
     fetchSingleProduct();
-  }, [id, backendUrl, userData?.email, prefetch?.data, prefetch?.fetchKey]);
+  }, [id, backendUrl, userData?.email, prefetch?.data, prefetch?.fetchKey, retryAttempt]);
 
   const product = single_product?.product || {};
   const productId = single_product?.meta?.id || "";
@@ -331,11 +323,11 @@ const ProductDetails = () => {
   }, [backendUrl, productId]);
 
   // Live stock levels from PromoData
-  const [selectedFile, setSelectedFile] = useState(null);
+  const [selectedFile] = useState(null);
   const [selectedFile2, setSelectedFile2] = useState(null);
   const [showSizeGuide, setShowSizeGuide] = useState(false);
   const [previewImage2, setPreviewImage2] = useState(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [, setActiveIndex] = useState(0);
   const [selectedColor, setSelectedColor] = useState("");
   const [showQuoteForm, setShowQuoteForm] = useState({
     state: false,
@@ -361,7 +353,7 @@ const ProductDetails = () => {
   const [activeImage, setActiveImage] = useState(
     noimage,
   );
-  const [logoColor, setLogoColor] = useState("1 Colour Print");
+  const [logoColor] = useState("1 Colour Print");
 
   const [selectedPrintMethod, setSelectedPrintMethod] = useState(null);
   const [selectedLeadTimeAddition, setSelectedLeadTimeAddition] =
@@ -374,7 +366,7 @@ const ProductDetails = () => {
   const [customizationFile, setCustomizationFile] = useState(null);
   const [imageModel, setImageModel] = useState(false);
   const [stockCheckData, setStockCheckData] = useState(null);
-  const [isStockChecking, setIsStockChecking] = useState(false);
+  const [, setIsStockChecking] = useState(false);
 
   // const [currentPrice, setCurrentPrice] = useState(0);
   const priceGroups = product?.prices?.price_groups || [];
@@ -1303,7 +1295,7 @@ const ProductDetails = () => {
     return { sizes: activeSizes, result };
   };
 
-  if (errorFetching) return <ProductNotFound />;
+  if (errorFetching && !loading) return <ProductNotFound onRetry={() => setRetryAttempt((attempt) => attempt + 1)} />;
   if (loading)
     return (
       <LoadingOverlay

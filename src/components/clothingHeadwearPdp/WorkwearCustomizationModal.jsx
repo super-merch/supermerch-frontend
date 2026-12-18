@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useCallback, useMemo, useContext } from "r
 import { createPortal } from "react-dom";
 import PropTypes from "prop-types";
 import axios from "axios";
-import TextCustomization, { FONTS, COLORS } from "./TextCustomization";
+import TextCustomization from "./TextCustomization";
 import { AuthContext } from "@/context/AuthContext";
 import { AppContext } from "@/context/AppContext";
 import { formatAud } from "@/utils/formatAud";
@@ -1520,11 +1520,11 @@ export default function WorkwearCustomizationModal({
                                                                 </span>
                                                             </div>
                                                             <p className="text-xs text-[#6B7380] mt-1 leading-relaxed">
-                                                                Don't have your logo ready? No problem! Select your positions and methods now, pay for customization, and upload your logo from your orders page after checkout.
+                                                                Don&apos;t have your logo ready? No problem! Select your positions and methods now, pay for customization, and upload your logo from your orders page after checkout.
                                                             </p>
                                                             <div className="mt-2 flex items-start text-xs text-[#10B981]">
                                                                 <i className="ri-information-line mr-1 mt-0.5"></i>
-                                                                <span>You'll still pay for customization now, but can upload the logo anytime before production.</span>
+                                                                <span>You&apos;ll still pay for customization now, but can upload the logo anytime before production.</span>
                                                             </div>
                                                         </div>
                                                     </label>
@@ -1826,7 +1826,7 @@ export default function WorkwearCustomizationModal({
                                             }}
                                         >
                                             <i className="ri-information-line mr-2"></i>
-                                            We'll send a digital proof for
+                                            We&apos;ll send a digital proof for
                                             approval before production.
                                         </p>
                                     </div>

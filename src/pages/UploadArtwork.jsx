@@ -1,4 +1,4 @@
-import React, { useState, useRef, useContext, useEffect } from "react";
+import { useState, useRef, useContext, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import {
@@ -12,7 +12,6 @@ import { GiSewingNeedle } from "react-icons/gi";
 import { FaPrint } from "react-icons/fa";
 import { toast } from "react-toastify";
 import { AppContext } from "@/context/AppContext";
-import { ProductsContext } from "@/context/ProductsContext";
 import { selectCurrentUserCartItems } from "@/redux/slices/cartSlice";
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
@@ -20,13 +19,12 @@ const UploadArtwork = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const fileInputRef = useRef(null);
-  const { totalDiscount } = useContext(ProductsContext);
   const { shippingCharges, setupFee, gstCharges } = useContext(AppContext);
 
   // Get cart data from Redux
   const items = useSelector(selectCurrentUserCartItems);
   // Get data passed from cart page
-  const { cartTotal, appliedCoupon, couponDiscount, fromDeal, dealData } = location.state || {};
+  const { appliedCoupon, couponDiscount, fromDeal, dealData } = location.state || {};
 
   const roundToTwo = (value) =>
     Math.round((Number(value) + Number.EPSILON) * 100) / 100;
@@ -118,11 +116,6 @@ const UploadArtwork = () => {
       setArtworkTarget("all");
     }
   }, [hasPendingArtworkInputs, itemsNeedingArtworkInput, artworkTarget]);
-
-  const totalDiscountPercent = items.reduce(
-    (sum, item) => sum + (totalDiscount[item.id] || 0),
-    0
-  );
 
   // Base total calculation
   const totalAmount = items.reduce(

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from "react";
+import { useState, useEffect } from "react";
 import { IoClose } from "react-icons/io5";
 import { FaHeart, FaShoppingBag } from "react-icons/fa";
 import { useSelector } from "react-redux";
@@ -6,7 +6,6 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { removeFromFavourite } from "../redux/slices/favouriteSlice";
 import { toast } from "react-toastify";
-import { AppContext } from "@/context/AppContext";
 import { ProductCard } from "@/components/Common";
 import { getProductPrice, backgroundColor, toProductUrl } from "@/utils/utils";
 import ShopOurBestSellers from "@/components/Home/ProducsTabs/ShopOurBestSellers";
@@ -16,16 +15,8 @@ const FavouritePage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const dispatch = useDispatch();
   const { favouriteItems } = useSelector((state) => state.favouriteProducts);
-  const [cardHover, setCardHover] = useState(null);
 
   const navigate = useNavigate();
-
-  const handleOpenModal = (product) => {
-    setSelectedProduct(product);
-    setIsModalOpen(true);
-    // Prevent body scroll when modal is open
-    document.body.style.overflow = "hidden";
-  };
 
   // Function to close modal
   const handleCloseModal = () => {
@@ -50,15 +41,6 @@ const FavouritePage = () => {
     document.addEventListener("keydown", handleEscape);
     return () => document.removeEventListener("keydown", handleEscape);
   }, [isModalOpen]);
-
-  const slugify = (s) =>
-    String(s || "")
-      .trim()
-      .toLowerCase()
-      // replace any sequence of non-alphanumeric chars with a single hyphen
-      .replace(/[^a-z0-9]+/g, "-")
-      // remove leading/trailing hyphens
-      .replace(/(^-|-$)/g, "");
 
   const handleViewProduct = (productId, name) => {
     navigate(toProductUrl(name, productId));
@@ -225,7 +207,7 @@ const FavouritePage = () => {
             {/* Image container */}
             <div className="p-6">
               <img
-                src={selectedProduct.overview.hero_image || noimage}
+                src={selectedProduct.overview.hero_image || "/noimage.png"}
                 alt={selectedProduct.overview.name || "Product Image"}
                 className="w-full h-auto max-h-[70vh] object-contain rounded-lg"
               />

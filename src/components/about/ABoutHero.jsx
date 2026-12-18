@@ -1,4 +1,3 @@
-import React from "react";
 import {
   FaCheckCircle,
   FaHeadset,
@@ -113,9 +112,9 @@ const ABoutHero = () => {
                 </h1>
 
                 <p className="text-lg text-blue-100 leading-relaxed mb-6">
-                  We're Australia's leading provider of premium promotional
+                  We&apos;re Australia&apos;s leading provider of premium promotional
                   products and custom merchandise. With over 15 years of
-                  experience, we've helped thousands of businesses build
+                  experience, we&apos;ve helped thousands of businesses build
                   stronger brand connections through quality products and
                   exceptional service.
                 </p>

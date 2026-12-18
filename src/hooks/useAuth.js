@@ -1,18 +1,14 @@
 import { useState, useContext } from "react";
-import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { useGoogleLogin } from "@react-oauth/google";
 import axios from "axios";
 import { toast } from "react-toastify";
-import { AuthContext } from "../context/AuthContext";
 import { AppContext } from "../context/AppContext";
 import { loadFavouritesFromDB } from "../redux/slices/favouriteSlice";
 import { initializeCartFromStorage } from "../redux/slices/cartSlice";
 
 export const useAuth = () => {
-  const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { setToken } = useContext(AuthContext);
   const { backendUrl } = useContext(AppContext);
 
   // Common auth states

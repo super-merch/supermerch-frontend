@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useEffect, useRef } from "react";
 import { IoArrowBackOutline, IoClose } from "react-icons/io5";
 import { IoMdArrowForward } from "react-icons/io";
@@ -142,6 +143,15 @@ const ImageGalleryModal = ({
       </div>
     </div>
   );
+};
+
+ImageGalleryModal.propTypes = {
+  isOpen: PropTypes.bool,
+  onClose: PropTypes.func,
+  activeImage: PropTypes.string,
+  setActiveImage: PropTypes.func,
+  images: PropTypes.arrayOf(PropTypes.oneOfType([PropTypes.string, PropTypes.object])),
+  productName: PropTypes.string,
 };
 
 export default ImageGalleryModal;

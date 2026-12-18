@@ -1,6 +1,5 @@
 import { useContext, useEffect, useState } from "react";
 import { BiChevronLeft, BiChevronRight } from "react-icons/bi";
-import { FaClock } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { toProductUrl } from "@/utils/utils";
 import "swiper/css";

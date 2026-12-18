@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 
@@ -106,6 +106,10 @@ const SkeletonLoadingCards = ({ index }) => {
       </div>
     </div>
   );
+};
+
+SkeletonLoadingCards.propTypes = {
+  index: PropTypes.number,
 };
 
 export default SkeletonLoadingCards;

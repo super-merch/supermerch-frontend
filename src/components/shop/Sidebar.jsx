@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useContext, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { ProductsContext } from "../../context/ProductsContext";
@@ -14,9 +15,9 @@ const Sidebar = (props) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
 
-  const { products, skeletonLoading } = useContext(ProductsContext);
+  const { skeletonLoading } = useContext(ProductsContext);
 
-  const [categoriesData, setCategoriesData] = useState([]);
+  const [categoriesData] = useState([]);
   const [showAllCategories, setShowAllCategories] = useState(false); // <-- new
 
   const filter = props.filter ? props.filter : false;
@@ -178,6 +179,10 @@ const Sidebar = (props) => {
       </div>
     </div>
   );
+};
+
+Sidebar.propTypes = {
+  filter: PropTypes.bool,
 };
 
 export default Sidebar;

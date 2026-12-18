@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 export default function ShippingStep({
   open,
   setOpen,
@@ -320,4 +321,12 @@ export default function ShippingStep({
     </div>
   );
 }
+
+ShippingStep.propTypes = {
+  open: PropTypes.bool,
+  setOpen: PropTypes.func,
+  addressData: PropTypes.object,
+  register: PropTypes.func,
+  onContinue: PropTypes.func,
+};
 

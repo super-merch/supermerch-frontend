@@ -1,18 +1,9 @@
-import React, { useState, useContext, useEffect } from "react";
+import PropTypes from "prop-types";
+import { useState, useContext, useEffect } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import axios from "axios";
 import { AppContext } from "@/context/AppContext";
-import {
-  FaBox,
-  FaCheckCircle,
-  FaCog,
-  FaTruck,
-  FaHome,
-  FaClock,
-  FaArrowLeft,
-  FaClipboardList,
-  FaExternalLinkAlt,
-} from "react-icons/fa";
+import { FaCheckCircle, FaCog, FaTruck, FaHome, FaClock, FaArrowLeft, FaClipboardList, FaExternalLinkAlt } from "react-icons/fa";
 
 const STATUS_STEPS = [
   { key: "PENDING", label: "Pending", icon: FaClock },
@@ -80,6 +71,11 @@ const OrderStatusTimeline = ({ currentStatus, statusHistory = [] }) => {
       })}
     </div>
   );
+};
+
+OrderStatusTimeline.propTypes = {
+  currentStatus: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  statusHistory: PropTypes.arrayOf(PropTypes.object),
 };
 
 export default function TrackOrder() {

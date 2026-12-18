@@ -82,7 +82,7 @@ const Signup = () => {
     }
 
     try {
-      const response = await axios.post(`${backendUrl}/api/auth/signup`, {
+      await axios.post(`${backendUrl}/api/auth/signup`, {
         name: formData.name,
         lastName: formData.lastName,
         companyName: formData.companyName,
@@ -234,7 +234,7 @@ const Signup = () => {
               className="mt-1 h-4 w-4 text-primary focus:ring-blue-500 border-gray-300 rounded"
             />
             <span className="ml-2 text-sm text-gray-600">
-              I agree to Super Merch's{" "}
+              I agree to Super Merch&apos;s{" "}
               <Link
                 to="/terms"
                 className="text-smallHeader hover:text-smallHeader/80 font-medium"

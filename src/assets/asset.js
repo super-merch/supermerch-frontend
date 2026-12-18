@@ -1,37 +1,6 @@
-let v1categories;
-const getData = async()=>{
-    const response = await fetch(`${import.meta.env.VITE_BACKEND_URL}/api/v1-categories`)
-    const result = await response.json()
-    v1categories = result.data
-
-}
-// getData()
-
-export const megaMenu =
-  v1categories
-    ?.filter(
-      (category) =>
-        category.name !== "Clothing" &&
-        category.name !== "Headwear" &&
-        category.name !== "Capital Equipment"
-    )
-    .map((category) => ({
-      id: category.id,
-      name: category.name,
-      subTypes: category.subTypes || [],
-    })) || [];
-
-// Separate clothing category for special handling
-const clothingCategory = v1categories?.find((cat) => cat.name === "Clothing");
-export const megaMenuClothing = clothingCategory
-  ? [
-      {
-        id: clothingCategory.id,
-        name: clothingCategory.name,
-        subTypes: clothingCategory.subTypes || [],
-      },
-    ]
-  : [];
+// Legacy static exports have no catalogue until the live provider supplies one.
+export const megaMenu = [];
+export const megaMenuClothing = [];
 export const headWear = [
   {
     id: "G",

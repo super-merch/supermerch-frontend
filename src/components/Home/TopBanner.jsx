@@ -1,5 +1,5 @@
-import React from "react";
-import { FaTag, FaFacebookF, FaInstagram, FaEnvelope } from "react-icons/fa";
+import PropTypes from "prop-types";
+import { FaFacebookF, FaInstagram, FaEnvelope } from "react-icons/fa";
 import useCmsData from "../../hooks/useCmsData";
 
 const ICON_MAP = { FaFacebookF, FaInstagram, FaEnvelope };
@@ -81,6 +81,10 @@ const TopBanner = ({ onCouponClick }) => {
       )}
     </div>
   );
+};
+
+TopBanner.propTypes = {
+  onCouponClick: PropTypes.func,
 };
 
 export default TopBanner;

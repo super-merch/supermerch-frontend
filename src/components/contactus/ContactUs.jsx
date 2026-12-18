@@ -1,16 +1,5 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import {
-  FaTruck,
-  FaLockOpen,
-  FaCreditCard,
-  FaUser,
-  FaList,
-  FaBook,
-  FaGift,
-  FaShoppingCart,
-  FaWallet,
-} from "react-icons/fa";
+import { FaTruck, FaLockOpen, FaCreditCard, FaUser, FaList, FaBook, FaGift, FaShoppingCart } from "react-icons/fa";
 import { MdHomeFilled, MdKeyboardDoubleArrowRight } from "react-icons/md";
 
 const serviceCards = [
@@ -108,7 +97,7 @@ const ContactUs = () => {
           </h1>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
             Get instant answers to common questions or connect with our support
-            team. We're here to make your experience with SuperMerch
+            team. We&apos;re here to make your experience with SuperMerch
             exceptional.
           </p>
         </div>

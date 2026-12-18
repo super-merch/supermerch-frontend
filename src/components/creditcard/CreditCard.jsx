@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Lock, ChevronDown } from "lucide-react";
 import { FiCreditCard } from "react-icons/fi";
 
@@ -7,7 +7,7 @@ const CreditCard = () => {
   const [expiryDate, setExpiryDate] = useState("");
   const [cvc, setCvc] = useState("");
   const [country, setCountry] = useState("");
-  const [isFlipped, setIsFlipped] = useState(false);
+  const [, setIsFlipped] = useState(false);
 
   const formatCardNumber = (value) => {
     const v = value.replace(/\s+/g, "").replace(/[^0-9]/gi, "");

@@ -1,5 +1,5 @@
-import React from "react";
-import { FaBox, FaInfoCircle } from "react-icons/fa";
+import PropTypes from "prop-types";
+import { FaBox } from "react-icons/fa";
 
 const ShippingTab = ({ single_product }) => {
   const details = single_product?.product?.details;
@@ -52,6 +52,10 @@ const ShippingTab = ({ single_product }) => {
       )}
     </div>
   );
+};
+
+ShippingTab.propTypes = {
+  single_product: PropTypes.object,
 };
 
 export default ShippingTab;

@@ -1,4 +1,3 @@
-import React from "react";
 import {
   FaEye,
   FaRocket,
@@ -135,10 +134,10 @@ const Version = () => {
           <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 max-w-4xl mx-auto">
             <h3 className="text-2xl font-bold text-white mb-4">Our Mission</h3>
             <p className="text-lg text-blue-100 leading-relaxed">
-              "To deliver exceptional promotional products and custom
+              &quot;To deliver exceptional promotional products and custom
               merchandise solutions that help businesses build stronger
               connections with their audiences, while maintaining the highest
-              standards of quality, sustainability, and customer service."
+              standards of quality, sustainability, and customer service.&quot;
             </p>
           </div>
         </div>

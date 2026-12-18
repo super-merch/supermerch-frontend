@@ -1,21 +1,18 @@
+import PropTypes from "prop-types";
 import { addToFavourite } from "@/redux/slices/favouriteSlice";
 import { slugify } from "@/utils/utils";
 import { useContext, useEffect, useState } from "react";
-import { CiHeart } from "react-icons/ci";
-import { IoIosHeart } from "react-icons/io";
-import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { ProductsContext } from "../../../context/ProductsContext";
-import noimage from "/noimage.png";
 import SkeletonLoading from "./SkeletonLoading";
 import ProductCard from "./ProductCard";
 
 const Bags = ({ activeTab }) => {
   const navigate = useNavigate();
-  const [error, setError] = useState(null);
+  const [error] = useState(null);
   const {
     marginAdd,
     marginApi,
@@ -73,7 +70,7 @@ const Bags = ({ activeTab }) => {
           <div className="grid gap-5 max-default:grid-cols-1 lg:grid-cols-4 max-md:grid-cols-3 max-sm:grid-cols-2">
             {productsCategoryLoading
               ? Array.from({ length: 8 }).map((_, index) => (
-                  <SkeletonLoading index={index} />
+                  <SkeletonLoading key={index} index={index} />
                 ))
               : productsCategory
                   ?.slice(0, 8)
@@ -112,10 +109,6 @@ const Bags = ({ activeTab }) => {
                     const marginFlat =
                       typeof marginEntry.marginFlat === "number"
                         ? marginEntry.marginFlat
-                        : 0;
-                    const baseMarginPrice =
-                      typeof marginEntry.baseMarginPrice === "number"
-                        ? marginEntry.baseMarginPrice
                         : 0;
 
                     // 3) apply the flat margin to both ends of the range
@@ -158,6 +151,10 @@ const Bags = ({ activeTab }) => {
       )}
     </>
   );
+};
+
+Bags.propTypes = {
+  activeTab: PropTypes.string,
 };
 
 export default Bags;

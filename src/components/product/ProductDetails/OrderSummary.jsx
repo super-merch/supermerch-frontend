@@ -1,7 +1,8 @@
-import React from "react";
+import PropTypes from "prop-types";
+import { toast } from "react-toastify";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { FaMoneyBillWave, FaCheck } from "react-icons/fa";
+import { FaCheck } from "react-icons/fa";
 import { addToCart } from "../../../redux/slices/cartSlice";
 import { FaMoneyBill1Wave } from "react-icons/fa6";
 import { getCleanArtworkName } from "@/utils/productUtils";
@@ -12,7 +13,6 @@ const OrderSummary = ({
   discountPct,
   currentQuantity,
   currentPrice,
-  showQuoteForm,
   setShowQuoteForm,
   productId,
   product,
@@ -269,6 +269,31 @@ const OrderSummary = ({
       </div>
     </div>
   );
+};
+
+OrderSummary.propTypes = {
+  rawPerUnit: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  discountedUnitPrice: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  discountPct: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  currentQuantity: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  currentPrice: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  setShowQuoteForm: PropTypes.func,
+  productId: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  product: PropTypes.object,
+  priceGroups: PropTypes.arrayOf(PropTypes.object),
+  perUnitWithMargin: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  selectedColor: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  selectedPrintMethod: PropTypes.object,
+  logoColor: PropTypes.string,
+  selectedSize: PropTypes.string,
+  selectedFile: PropTypes.object,
+  deliveryDate: PropTypes.oneOfType([PropTypes.string, PropTypes.instanceOf(Date)]),
+  freightFee: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  userEmail: PropTypes.string,
+  setupFee: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  selectedAdminCustomization: PropTypes.object,
+  selectedPosition: PropTypes.object,
+  customizationFile: PropTypes.object,
 };
 
 export default OrderSummary;

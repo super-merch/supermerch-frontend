@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 
 const QuoteFormModal = ({
   setShowQuoteForm,
@@ -43,7 +43,7 @@ const QuoteFormModal = ({
               Get Express Quote
             </h2>
             <p className="text-sm text-gray-600 mt-1">
-              We'll email you a detailed quote within 24 hours
+              We&apos;ll email you a detailed quote within 24 hours
             </p>
           </div>
           <button
@@ -345,7 +345,7 @@ const QuoteFormModal = ({
                   className="w-5 h-5 text-primary border-gray-300 rounded focus:ring-blue-500 mt-0.5"
                 />
                 <label htmlFor="not-robot" className="text-sm text-gray-700">
-                  I confirm that I'm not a robot and agree to the{" "}
+                  I confirm that I&apos;m not a robot and agree to the{" "}
                   <a
                     href="/privacy"
                     className="text-primary hover:text-blue-700 underline"
@@ -385,6 +385,39 @@ const QuoteFormModal = ({
       </div>
     </div>
   );
+};
+
+QuoteFormModal.propTypes = {
+  setShowQuoteForm: PropTypes.func,
+  product: PropTypes.object,
+  selectedColor: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  selectedSize: PropTypes.string,
+  selectedPrintMethod: PropTypes.object,
+  selectedAdminCustomization: PropTypes.object,
+  selectedPosition: PropTypes.object,
+  currentQuantity: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  discountedUnitPrice: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  currentPrice: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  isPriceOnApplication: PropTypes.bool,
+  formData: PropTypes.object,
+  handleChange: PropTypes.func,
+  handleDragEnter2: PropTypes.func,
+  handleDragLeave2: PropTypes.func,
+  handleDragOver2: PropTypes.func,
+  handleDrop2: PropTypes.func,
+  handleFileChange2: PropTypes.func,
+  handleDivClick2: PropTypes.func,
+  notRobot: PropTypes.bool,
+  onSubmitHandler: PropTypes.func,
+  quoteLoading: PropTypes.bool,
+  selectedFile2: PropTypes.object,
+  setSelectedFile2: PropTypes.func,
+  previewImage2: PropTypes.string,
+  isDragging2: PropTypes.bool,
+  setPreviewImage2: PropTypes.func,
+  setNotRobot: PropTypes.func,
+  showQuoteForm: PropTypes.object,
+  setCurrentQuantity: PropTypes.func,
 };
 
 export default QuoteFormModal;

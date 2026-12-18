@@ -1,4 +1,4 @@
-import { getMinUsableBasePrice, isProductPriceOnApplication, slugify, toProductUrl } from "@/utils/utils";
+import { getMinUsableBasePrice, isProductPriceOnApplication, toProductUrl } from "@/utils/utils";
 import { useContext, useEffect } from "react";
 import { BiChevronLeft, BiChevronRight } from "react-icons/bi";
 import { FaFire } from "react-icons/fa";
@@ -56,7 +56,6 @@ const TrendingCarousel = () => {
     }
   };
 
-  // eslint-disable-line react-hooks/exhaustive-deps
   // fetchTrendingProducts is intentionally excluded to prevent infinite re-renders
 
   if (trendingProductsLoading) {

@@ -141,38 +141,22 @@
 
 // export default PromotionalPriceFilter;
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
   setMinPrice,
   setMaxPrice,
   applyFilters,
 } from "../../../redux/slices/filterSlice";
-import { Range } from "react-range";
 import { toast } from "react-toastify";
 
 const PromotionalPriceFilter = () => {
   const dispatch = useDispatch();
   const { minPrice, maxPrice } = useSelector((state) => state.filters);
-  const [priceRange, setPriceRange] = useState([minPrice, maxPrice]);
+  const [, setPriceRange] = useState([minPrice, maxPrice]);
   const [localMin, setLocalMin] = useState("");
   const [localMax, setLocalMax] = useState("");
   const [isApplying, setIsApplying] = useState(false);
-
-  const handleRangeChange = (values) => {
-    setPriceRange(values);
-  };
-
-  const handleRangeFinalChange = (values) => {
-    const [min, max] = values;
-    setIsApplying(true);
-    dispatch(setMinPrice(min));
-    dispatch(setMaxPrice(max));
-    dispatch(applyFilters());
-
-    // Reset applying state after a short delay
-    setTimeout(() => setIsApplying(false), 1000);
-  };
 
   const priceRanges = [{ label: "All Prices", min: 0, max: 1000000 }];
 

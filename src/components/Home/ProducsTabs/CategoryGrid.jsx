@@ -1,7 +1,8 @@
+import PropTypes from "prop-types";
 import { ProductCard } from "@/components/Common";
 import { toProductUrl } from "@/utils/utils";
 import { useContext, useEffect, useMemo, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { ProductsContext } from "../../../context/ProductsContext";
 import SkeletonLoading from "./SkeletonLoading";
@@ -15,7 +16,6 @@ const tabToCategory = {
 
 const CategoryGrid = ({ activeTab }) => {
   const navigate = useNavigate();
-  const dispatch = useDispatch();
 
   const {
     fetchProducts,
@@ -24,10 +24,8 @@ const CategoryGrid = ({ activeTab }) => {
     productsCategory,
   } = useContext(ProductsContext);
 
-  const [productsLocal, setProductsLocal] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [cardHover, setCardHover] = useState(null);
 
   const { favouriteItems } = useSelector((state) => state.favouriteProducts);
   const favSet = useMemo(() => {
@@ -114,6 +112,10 @@ const CategoryGrid = ({ activeTab }) => {
       </div>
     </div>
   );
+};
+
+CategoryGrid.propTypes = {
+  activeTab: PropTypes.string,
 };
 
 export default CategoryGrid;
