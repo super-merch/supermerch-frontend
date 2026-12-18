@@ -1,9 +1,11 @@
+import process from "node:process";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "path";
 
 // https://vite.dev/config/
 export default defineConfig({
+  define: { "import.meta.env.CATEGORY_DEPLOYMENT": JSON.stringify(process.env.VERCEL_ENV || "local") },
   plugins: [
     react({
       jsxRuntime: "automatic",

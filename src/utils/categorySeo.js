@@ -87,3 +87,18 @@ export function getCategorySeo(id) {
     description: "Browse " + heading + " from Super Merch Australia. " + advice,
   };
 }
+
+export const cleanText = (value) =>
+  String(value || "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+
+export function categoryHeading(fallback, metaTitle) {
+  const title = cleanText(metaTitle);
+  return title ? title.replace(/ \| Super Merch Australia$/i, "").trim() || title : fallback;
+}
