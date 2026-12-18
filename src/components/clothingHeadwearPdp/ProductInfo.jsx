@@ -24,7 +24,6 @@ export default function ProductInfo({
     deliveryOptions = [],
     loadingDeliveryOptions = false,
     deliveryEstimate = null,
-    loadingDeliveryEstimate = false,
     isInWishlist = false,
     wishlistLoading = false,
     onToggleWishlist,
@@ -55,7 +54,6 @@ export default function ProductInfo({
             [sizeId]: safeQty,
         }));
     };
-
 
     // Use price tiers from product data
     const pricingTiers = product.priceTiers || [];
@@ -1627,6 +1625,7 @@ export default function ProductInfo({
 }
 
 ProductInfo.propTypes = {
+  onHeadingClick: PropTypes.func,
     uploadsBaseUrl: PropTypes.string,
     product: PropTypes.object.isRequired,
     selectedColor: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),

@@ -1,10 +1,8 @@
-import React, { useEffect, useState } from "react";
+import PropTypes from "prop-types";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toProductUrl } from "@/utils/utils";
-import { TbTruckDelivery } from "react-icons/tb";
 import { AiOutlineEye } from "react-icons/ai";
-import { BsCursor } from "react-icons/bs";
-import { IoIosHeart } from "react-icons/io";
 import { CiHeart } from "react-icons/ci";
 import { IoCartOutline, IoClose } from "react-icons/io5";
 import Skeleton from "react-loading-skeleton";
@@ -12,7 +10,6 @@ import "react-loading-skeleton/dist/skeleton.css";
 import { useContext } from "react";
 import { ProductsContext } from "../../../context/ProductsContext";
 import noimage from "/noimage.png";
-import { slugify } from "@/utils/utils";
 
 const Stationery = ({ activeTab }) => {
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -301,6 +298,10 @@ const Stationery = ({ activeTab }) => {
       )}
     </>
   );
+};
+
+Stationery.propTypes = {
+  activeTab: PropTypes.string,
 };
 
 export default Stationery;

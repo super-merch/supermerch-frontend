@@ -1,10 +1,8 @@
-import React, { useEffect, useState } from "react";
+import PropTypes from "prop-types";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toProductUrl } from "@/utils/utils";
-import { TbTruckDelivery } from "react-icons/tb";
 import { AiOutlineEye } from "react-icons/ai";
-import { BsCursor } from "react-icons/bs";
-import { IoIosHeart } from "react-icons/io";
 import { CiHeart } from "react-icons/ci";
 import { IoCartOutline, IoClose } from "react-icons/io5";
 import Skeleton from "react-loading-skeleton";
@@ -15,7 +13,6 @@ import noimage from "/noimage.png";
 import { useDispatch } from "react-redux";
 import { addToFavourite } from "@/redux/slices/favouriteSlice";
 import { toast } from "react-toastify";
-import { slugify } from "@/utils/utils";
 
 const Headwear = ({ activeTab }) => {
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -318,6 +315,10 @@ const Headwear = ({ activeTab }) => {
       )}
     </>
   );
+};
+
+Headwear.propTypes = {
+  activeTab: PropTypes.string,
 };
 
 export default Headwear;

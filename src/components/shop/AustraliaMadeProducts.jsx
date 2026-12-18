@@ -1,12 +1,12 @@
+import PropTypes from "prop-types";
 import { IoIosArrowDown, IoIosArrowUp } from "react-icons/io";
 import { setMaxPrice, setMinPrice } from "@/redux/slices/filterSlice";
-import { slugify, toProductUrl } from "@/utils/utils";
+import { toProductUrl } from "@/utils/utils";
 import { useContext, useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import { getPageTypeFromRoute } from "../../config/sidebarConfig";
-import { AppContext } from "../../context/AppContext";
 import { ProductsContext } from "../../context/ProductsContext";
 import EmptyState from "../Common/EmptyState";
 import ProductCard from "../Common/ProductCard";
@@ -39,7 +39,6 @@ const AustraliaMadeProducts = ({ category = "" }) => {
     getAustraliaProducts,
     australiaProductsLoading,
   } = useContext(ProductsContext);
-  const { backendUrl } = useContext(AppContext);
 
   // State for accumulated products and loading more
   const [accumulatedProducts, setAccumulatedProducts] = useState(
@@ -58,31 +57,7 @@ const AustraliaMadeProducts = ({ category = "" }) => {
 
   const favSet = new Set();
 
-
-
   // Function to fetch products for a specific page and limit
-  const fetchProductsPage = async (page, customLimit = null) => {
-    const fetchLimit = customLimit !== null ? customLimit : (Number(searchParams.get("limit")) || 20);
-    const params = new URLSearchParams({
-      page: page.toString() || "1",
-      limit: fetchLimit.toString(),
-      filter: "true",
-    });
-    if (sortOption) {
-      params.set("sort", sortOption);
-    }
-    const url = `${backendUrl}/api/australia/get-products?${params.toString()}`;
-
-    try {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("Failed to fetch products");
-      const data = await res.json();
-      return data;
-    } catch (error) {
-      console.error("Error fetching products:", error);
-      throw error;
-    }
-  };
 
   // Initialize pagination data with limit from URL
   useEffect(() => {
@@ -262,7 +237,6 @@ const AustraliaMadeProducts = ({ category = "" }) => {
       !australiaProductsLoading
     ) {
       // Get limit from URL
-      const urlLimit = Number(searchParams.get("limit")) || 20;
       
       // Always update accumulated products with the fetched data (will contain up to urlLimit products)
       setAccumulatedProducts(getAustraliaProducts.data);
@@ -624,6 +598,10 @@ const AustraliaMadeProducts = ({ category = "" }) => {
       </div>
     </>
   );
+};
+
+AustraliaMadeProducts.propTypes = {
+  category: PropTypes.string,
 };
 
 export default AustraliaMadeProducts;

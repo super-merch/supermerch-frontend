@@ -30,7 +30,8 @@ const persistConfig = {
       in: (inboundState, key) => {
         if (key === 'cart') {
           // Remove currentUserEmail before saving to storage
-          const { currentUserEmail, ...cartWithoutUser } = inboundState;
+          const cartWithoutUser = { ...inboundState };
+          delete cartWithoutUser.currentUserEmail;
           return {
             ...cartWithoutUser,
             totalQuantity: 0, // Reset totals when persisting

@@ -1,6 +1,5 @@
-import React from 'react';
+import PropTypes from "prop-types";
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 
 const Breadcrumb = ({ items = [] }) => {
   return (
@@ -55,6 +54,10 @@ const Breadcrumb = ({ items = [] }) => {
       </ol>
     </nav>
   );
+};
+
+Breadcrumb.propTypes = {
+  items: PropTypes.arrayOf(PropTypes.object),
 };
 
 export default Breadcrumb;

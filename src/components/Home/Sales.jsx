@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import { useContext, useEffect } from "react";
 import { ProductsContext } from "../../context/ProductsContext";
 import { useNavigate } from "react-router-dom";
 import { toProductUrl } from "@/utils/utils";
@@ -6,8 +6,6 @@ import noimage from "/noimage.png";
 
 const Sale = () => {
   const {
-    fetchProducts,
-    products,
     fetchBestSellerProducts,
     bestSellerProducts,
     error,
@@ -53,14 +51,6 @@ const Sale = () => {
   });
 
   // Handle product click
-  const slugify = (s) =>
-    String(s || "")
-      .trim()
-      .toLowerCase()
-      // replace any sequence of non-alphanumeric chars with a single hyphen
-      .replace(/[^a-z0-9]+/g, "-")
-      // remove leading/trailing hyphens
-      .replace(/(^-|-$)/g, "");
 
   const handleViewProduct = (productId, name) => {
     navigate(toProductUrl(name));

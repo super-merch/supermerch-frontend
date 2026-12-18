@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { FaArrowRight } from "react-icons/fa6";
 import { FaTimes } from "react-icons/fa";
 import { IoMdEye } from "react-icons/io";
@@ -10,6 +11,10 @@ const PasswordToggleIcon = ({ showPassword }) => {
   ) : (
     <IoIosEyeOff className="h-5 w-5 text-gray-400" />
   );
+};
+
+PasswordToggleIcon.propTypes = {
+  showPassword: PropTypes.bool,
 };
 
 const ResetPasswordModal = ({
@@ -245,6 +250,30 @@ const ResetPasswordModal = ({
       </div>
     </div>
   );
+};
+
+ResetPasswordModal.propTypes = {
+  isOpen: PropTypes.bool,
+  onClose: PropTypes.func,
+  resetStep: PropTypes.number,
+  resetEmail: PropTypes.string,
+  setResetEmail: PropTypes.func,
+  resetCode: PropTypes.string,
+  setResetCode: PropTypes.func,
+  newPassword: PropTypes.string,
+  setNewPassword: PropTypes.func,
+  confirmNewPassword: PropTypes.string,
+  setConfirmNewPassword: PropTypes.func,
+  showNewPassword: PropTypes.bool,
+  setShowNewPassword: PropTypes.func,
+  showConfirmNewPassword: PropTypes.bool,
+  setShowConfirmNewPassword: PropTypes.func,
+  resetError: PropTypes.node,
+  resetLoading: PropTypes.bool,
+  onResetStep1: PropTypes.func,
+  onResetStep2: PropTypes.func,
+  onResetStep3: PropTypes.func,
+  onBack: PropTypes.func,
 };
 
 export default ResetPasswordModal;

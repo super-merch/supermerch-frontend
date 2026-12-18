@@ -1,12 +1,7 @@
-import {
-  findNearestColor,
-  getProductPrice,
-  isProductPriceOnApplication,
-  is24HrProduct,
-  isProductCategory,
-  toProductUrl,
-} from "@/utils/utils";
-import { Clock, Flag } from "lucide-react";
+import { imagePriority } from "@/utils/imagePriority";
+import PropTypes from "prop-types";
+import { findNearestColor, getProductPrice, isProductPriceOnApplication, is24HrProduct, toProductUrl } from "@/utils/utils";
+import { Clock } from "lucide-react";
 import { CiHeart } from "react-icons/ci";
 import { IoIosHeart } from "react-icons/io";
 import { useDispatch, useSelector } from "react-redux";
@@ -20,7 +15,7 @@ import Tooltip from "./Tooltip";
 import noimage from "/noimage.png";
 import ausFlag from "@/assets/aus_flag.png";
 
-const ProductCard = ({ product, favSet = new Set(), onViewProduct, priority = false }) => {
+const ProductCard = ({ product, onViewProduct, priority = false }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -74,9 +69,6 @@ const ProductCard = ({ product, favSet = new Set(), onViewProduct, priority = fa
     product?.slug || product?.overview?.originalName || product?.overview?.name,
     productId,
   );
-  const productPrice =
-    product?.product?.prices?.price_groups[0]?.base_price?.price_breaks[0]
-      ?.price;
   const specialTags = Array.isArray(product?.specialTags)
     ? product.specialTags.filter(t => !["24 Hour Production", "Clothing"].includes(t)).slice(0, 2)
     : [];
@@ -98,7 +90,6 @@ const ProductCard = ({ product, favSet = new Set(), onViewProduct, priority = fa
   const isAUMade = product?.product?.categorisation?.promodata_attributes?.some(
     (item) => item === "Local Factors: Made In Australia"
   );
-  const isClothing = isProductCategory(product, "Clothing");
   return (
     <div
       key={productId}
@@ -178,7 +169,7 @@ const ProductCard = ({ product, favSet = new Set(), onViewProduct, priority = fa
             height: "auto",
           }}
           loading={priority ? "eager" : "lazy"}
-          fetchpriority={priority ? "high" : "auto"}
+          {...imagePriority(priority)}
         />
 
         {/* Discount Badge */}
@@ -290,6 +281,12 @@ const ProductCard = ({ product, favSet = new Set(), onViewProduct, priority = fa
       </div>
     </div>
   );
+};
+
+ProductCard.propTypes = {
+  product: PropTypes.object,
+  onViewProduct: PropTypes.func,
+  priority: PropTypes.bool,
 };
 
 export default ProductCard;

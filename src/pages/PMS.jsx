@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 // PMSColorChart.jsx
 // Simple informational PMS (Pantone) color chart page

@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import * as React from "react"
 import * as SheetPrimitive from "@radix-ui/react-dialog"
 import { cva } from "class-variance-authority";
@@ -22,6 +23,10 @@ const SheetOverlay = React.forwardRef(({ className, ...props }, ref) => (
     {...props}
     ref={ref} />
 ))
+
+SheetOverlay.propTypes = {
+  className: PropTypes.string,
+};
 SheetOverlay.displayName = SheetPrimitive.Overlay.displayName
 
 const sheetVariants = cva(
@@ -56,6 +61,12 @@ const SheetContent = React.forwardRef(({ side = "right", className, children, ..
     </SheetPrimitive.Content>
   </SheetPortal>
 ))
+
+SheetContent.propTypes = {
+  side: PropTypes.string,
+  className: PropTypes.string,
+  children: PropTypes.node,
+};
 SheetContent.displayName = SheetPrimitive.Content.displayName
 
 const SheetHeader = ({
@@ -66,6 +77,10 @@ const SheetHeader = ({
     className={cn("flex flex-col space-y-2 text-center sm:text-left", className)}
     {...props} />
 )
+
+SheetHeader.propTypes = {
+  className: PropTypes.string,
+};
 SheetHeader.displayName = "SheetHeader"
 
 const SheetFooter = ({
@@ -76,6 +91,10 @@ const SheetFooter = ({
     className={cn("flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2", className)}
     {...props} />
 )
+
+SheetFooter.propTypes = {
+  className: PropTypes.string,
+};
 SheetFooter.displayName = "SheetFooter"
 
 const SheetTitle = React.forwardRef(({ className, ...props }, ref) => (
@@ -84,6 +103,10 @@ const SheetTitle = React.forwardRef(({ className, ...props }, ref) => (
     className={cn("text-lg font-semibold text-foreground", className)}
     {...props} />
 ))
+
+SheetTitle.propTypes = {
+  className: PropTypes.string,
+};
 SheetTitle.displayName = SheetPrimitive.Title.displayName
 
 const SheetDescription = React.forwardRef(({ className, ...props }, ref) => (
@@ -92,6 +115,10 @@ const SheetDescription = React.forwardRef(({ className, ...props }, ref) => (
     className={cn("text-sm text-muted-foreground", className)}
     {...props} />
 ))
+
+SheetDescription.propTypes = {
+  className: PropTypes.string,
+};
 SheetDescription.displayName = SheetPrimitive.Description.displayName
 
 export {

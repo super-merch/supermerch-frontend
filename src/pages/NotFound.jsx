@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import { Home, ArrowLeft } from "lucide-react";
 import SeoHelmet from "@/components/Common/SeoHelmet";
@@ -30,7 +29,7 @@ const NotFound = () => {
                         Page Not Found
                     </h2>
                     <p className="text-lg text-gray-600 mb-2">
-                        Oops! The page you're looking for doesn't exist.
+                        Oops! The page you&apos;re looking for doesn&apos;t exist.
                     </p>
                     <p className="text-base text-gray-500">
                         It might have been moved or deleted, or you may have mistyped the URL.
@@ -54,7 +53,6 @@ const NotFound = () => {
                         Go Back
                     </button>
                 </div>
-
 
             </div>
         </div>

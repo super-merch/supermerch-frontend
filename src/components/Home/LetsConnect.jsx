@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Heading } from "../Common";
 import { FaInstagram } from "react-icons/fa";
 
 const LetsConnect = () => {
   const [instagramPosts, setInstagramPosts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [, setError] = useState(null);
 
   // Fallback data for when Instagram API is not available
   const fallbackPosts = [
@@ -112,7 +112,7 @@ const LetsConnect = () => {
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {instagramPosts.map((post, index) => (
+            {instagramPosts.map((post) => (
               <div
                 key={post.id}
                 onClick={() => handlePostClick(post.link)}

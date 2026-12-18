@@ -1,4 +1,3 @@
-import React from "react";
 import {
   FaQuoteLeft,
   FaUsers,
@@ -38,8 +37,8 @@ const Stable = () => {
             <div className="absolute -top-6 -left-6 bg-white rounded-2xl p-6 shadow-xl border border-gray-100">
               <FaQuoteLeft className="w-8 h-8 text-primary mb-2" />
               <p className="text-sm font-medium text-gray-700 italic">
-                "Diverse workforces produce superior innovation and business
-                results."
+                &quot;Diverse workforces produce superior innovation and business
+                results.&quot;
               </p>
             </div>
           </div>

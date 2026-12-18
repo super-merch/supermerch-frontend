@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { User } from "lucide-react";
 
@@ -14,6 +15,10 @@ const ChevronDown = ({ open }) => (
     />
   </svg>
 );
+
+ChevronDown.propTypes = {
+  open: PropTypes.bool,
+};
 
 export default function CustomerStep({
   open,
@@ -227,3 +232,24 @@ export default function CustomerStep({
     </>
   );
 }
+
+CustomerStep.propTypes = {
+  open: PropTypes.bool,
+  setOpen: PropTypes.func,
+  token: PropTypes.string,
+  openLoginModal: PropTypes.bool,
+  setOpenLoginModal: PropTypes.func,
+  loginModalRef: PropTypes.object,
+  loginEmail: PropTypes.string,
+  setLoginEmail: PropTypes.func,
+  loginPassword: PropTypes.string,
+  setLoginPassword: PropTypes.func,
+  loginError: PropTypes.node,
+  setLoginError: PropTypes.func,
+  loginLoading: PropTypes.bool,
+  handleInlineLogin: PropTypes.func,
+  register: PropTypes.func,
+  errors: PropTypes.object,
+  watch: PropTypes.func,
+  onContinue: PropTypes.func,
+};

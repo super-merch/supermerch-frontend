@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { createContext, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { selectCurrentUserCartItems } from "@/redux/slices/cartSlice";
@@ -87,6 +88,10 @@ const AppContextProvider = ({ children }) => {
   return (
     <AppContext.Provider value={value}>{children}</AppContext.Provider>
   );
+};
+
+AppContextProvider.propTypes = {
+  children: PropTypes.node,
 };
 
 export { AppContextProvider };

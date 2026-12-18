@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 
 const Shipping = ({ single_product, activeTab }) => {
   if (activeTab !== "Shipping & Delivery") return null;
@@ -54,6 +54,11 @@ const Shipping = ({ single_product, activeTab }) => {
       )}
     </div>
   );
+};
+
+Shipping.propTypes = {
+  single_product: PropTypes.object,
+  activeTab: PropTypes.string,
 };
 
 export default Shipping;

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   FaChevronDown,
   FaChevronUp,
@@ -55,7 +55,7 @@ const FAQS = () => {
           </h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
             Find quick answers to common questions about our products, services,
-            and policies. Can't find what you're looking for? Contact our
+            and policies. Can&apos;t find what you&apos;re looking for? Contact our
             support team.
           </p>
         </div>
@@ -156,7 +156,7 @@ const FAQS = () => {
                 No FAQs Found
               </h3>
               <p className="text-gray-600 mb-6">
-                We couldn't find any FAQs matching your search criteria.
+                We couldn&apos;t find any FAQs matching your search criteria.
               </p>
               <button
                 onClick={() => {
@@ -179,7 +179,7 @@ const FAQS = () => {
             </h3>
             <p className="text-gray-600 mb-6">
               Our support team is available 24/7 to help you with any questions
-              or concerns. Get in touch with us and we'll get back to you as
+              or concerns. Get in touch with us and we&apos;ll get back to you as
               soon as possible.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

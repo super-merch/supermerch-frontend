@@ -1,4 +1,3 @@
-import React from "react";
 import { useParams } from "react-router-dom";
 import DOMPurify from "dompurify";
 import useCmsData from "../hooks/useCmsData";

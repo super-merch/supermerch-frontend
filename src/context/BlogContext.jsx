@@ -1,7 +1,7 @@
+import PropTypes from "prop-types";
 import { createContext, useCallback, useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
-
 
 export const BlogContext = createContext();
 
@@ -29,6 +29,10 @@ const BlogProvider = ({ children }) => {
             {children}
         </BlogContext.Provider>
     );
+};
+
+BlogProvider.propTypes = {
+  children: PropTypes.node,
 };
 
 export default BlogProvider;

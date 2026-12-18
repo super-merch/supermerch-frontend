@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import Breadcrumb from "../components/shared/Breadcrumb";
 import ShopOurBestSellers from "@/components/Home/ProducsTabs/ShopOurBestSellers";
 import CategoryGrid from "../components/shop/CategoryGrid";
@@ -34,6 +34,11 @@ const AustraliaMade = ({ category, general }) => {
       )}
     </div>
   );
+};
+
+AustraliaMade.propTypes = {
+  category: PropTypes.string,
+  general: PropTypes.bool,
 };
 
 export default AustraliaMade;

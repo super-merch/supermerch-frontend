@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { IoArrowBack, IoCheckmarkCircle, IoClose, IoInformationCircle, IoPencilOutline, IoTrashOutline } from 'react-icons/io5';
-import Skeleton from 'react-loading-skeleton';
 import { useDispatch } from 'react-redux';
 import { toast } from 'react-toastify';
 import 'react-loading-skeleton/dist/skeleton.css';
@@ -51,7 +50,7 @@ const DealDetailPage = () => {
 
   const [selections, setSelections] = useState({});
   const [productCache, setProductCache] = useState({});
-  const [loadingProductKey, setLoadingProductKey] = useState(null);
+  const [, setLoadingProductKey] = useState(null);
 
   const [modal, setModal] = useState({
     isOpen: false,

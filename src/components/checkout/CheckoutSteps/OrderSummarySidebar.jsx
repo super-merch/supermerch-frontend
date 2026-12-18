@@ -1,3 +1,5 @@
+import PropTypes from "prop-types";
+
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 export default function OrderSummarySidebar({
@@ -490,3 +492,23 @@ export default function OrderSummarySidebar({
     </div>
   );
 }
+
+OrderSummarySidebar.propTypes = {
+  items: PropTypes.arrayOf(PropTypes.object),
+  appliedCoupon: PropTypes.object,
+  couponDiscount: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  couponDiscountAmount: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  couponDiscountExceedsLimit: PropTypes.bool,
+  totalAmount: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  dealDiscountAmount: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  shippingCharges: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  setupFee: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  gstCharges: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  gstAmount: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  total: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  artworkFile: PropTypes.object,
+  artworkFilesByTarget: PropTypes.object,
+  artworkInstructions: PropTypes.string,
+  artworkTargetLabel: PropTypes.string,
+  loading: PropTypes.bool,
+};

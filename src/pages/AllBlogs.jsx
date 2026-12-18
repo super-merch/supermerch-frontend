@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import { useContext, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { BlogContext } from "@/context/BlogContext";
 import { FaArrowRight } from "react-icons/fa";
@@ -12,7 +12,6 @@ const AllBlogs = () => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [blogs?.length]);
-
 
   const navigate = useNavigate();
   if(blogLoading){

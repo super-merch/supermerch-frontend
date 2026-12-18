@@ -18,9 +18,6 @@ const Modal = ({
   animation = "fade", // "fade", "scale", "slide", "none"
   ...props
 }) => {
-  // Don't render if not open
-  if (!isOpen) return null;
-
   // Size classes
   const sizeClasses = {
     sm: "max-w-sm",
@@ -73,7 +70,7 @@ const Modal = ({
 
   // Handle escape key
   React.useEffect(() => {
-    if (!closeOnEscape) return;
+    if (!isOpen || !closeOnEscape) return;
 
     const handleEscape = (e) => {
       if (e.key === "Escape") {
@@ -83,7 +80,9 @@ const Modal = ({
 
     document.addEventListener("keydown", handleEscape);
     return () => document.removeEventListener("keydown", handleEscape);
-  }, [onClose, closeOnEscape]);
+  }, [isOpen, onClose, closeOnEscape]);
+
+  if (!isOpen) return null;
 
   const currentAnimation = animationVariants[animation] || animationVariants.fade;
 

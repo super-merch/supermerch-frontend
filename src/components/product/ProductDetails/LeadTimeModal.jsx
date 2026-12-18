@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import { FaClock, FaInfoCircle } from "react-icons/fa";
 
 const LeadTimeModal = ({ onClose, leadTimeData = [] }) => {
@@ -159,6 +159,11 @@ const LeadTimeModal = ({ onClose, leadTimeData = [] }) => {
       </div>
     </div>
   );
+};
+
+LeadTimeModal.propTypes = {
+  onClose: PropTypes.func,
+  leadTimeData: PropTypes.arrayOf(PropTypes.object),
 };
 
 export default LeadTimeModal;

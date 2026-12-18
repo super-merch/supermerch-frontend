@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import { FaArrowLeft, FaCalendar } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
@@ -42,6 +42,11 @@ const BlogCard = ({ blog, options }) => {
       </div>
     </Link>
   );
+};
+
+BlogCard.propTypes = {
+  blog: PropTypes.object,
+  options: PropTypes.object,
 };
 
 export default BlogCard;

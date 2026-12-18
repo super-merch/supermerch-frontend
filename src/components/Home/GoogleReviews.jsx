@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { FaGoogle } from "react-icons/fa6";
 import { FaStar } from "react-icons/fa";
 import { Heading } from "../Common";
@@ -64,6 +65,10 @@ const StarRating = ({ rating }) => (
   </div>
 );
 
+StarRating.propTypes = {
+  rating: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+};
+
 const ReviewCard = ({ review }) => (
   <div className="flex flex-col bg-white rounded-2xl shadow-sm border border-gray-100 p-5 gap-3 hover:shadow-md transition-shadow duration-200">
     <div className="flex items-center gap-3">
@@ -82,6 +87,10 @@ const ReviewCard = ({ review }) => (
     <p className="text-sm text-gray-600 leading-relaxed line-clamp-5">{review.text}</p>
   </div>
 );
+
+ReviewCard.propTypes = {
+  review: PropTypes.object,
+};
 
 const GoogleReviewsComponent = () => (
   <section className="w-full bg-white py-10" aria-labelledby="google-reviews-heading">

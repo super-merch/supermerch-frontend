@@ -1,18 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { toast } from "react-toastify";
-import {
-  FaFacebook,
-  FaInstagram,
-  FaEnvelope,
-  FaUser,
-  FaPhone,
-  FaEdit,
-  FaCommentDots,
-  FaPaperPlane,
-  FaCheckCircle,
-  FaUserTie,
-  FaStore,
-} from "react-icons/fa";
+import { FaFacebook, FaInstagram, FaEnvelope, FaUser, FaPhone, FaEdit, FaCommentDots, FaPaperPlane, FaCheckCircle, FaStore } from "react-icons/fa";
 
 export default function CallUs() {
   const [formData, setFormData] = useState({
@@ -119,7 +107,7 @@ export default function CallUs() {
         queryMessage: "",
         type: "",
       });
-    } catch (error) {
+    } catch {
       toast.error("Something went wrong. Please try again.");
     } finally {
       setIsSubmitting(false);
@@ -139,7 +127,7 @@ export default function CallUs() {
             Send us a <span className="text-primary bg-clip-text">Message</span>
           </h2>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            We'd love to hear from you. Send us a message and we'll respond as
+            We&apos;d love to hear from you. Send us a message and we&apos;ll respond as
             soon as possible. Our team is here to help with any questions or
             concerns you may have.
           </p>

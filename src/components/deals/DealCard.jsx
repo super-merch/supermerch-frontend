@@ -1,3 +1,5 @@
+import PropTypes from "prop-types";
+
 const DealCard = ({ deal, backendUrl, onClick }) => {
   const formatPrice = (price) =>
     new Intl.NumberFormat('en-AU', {
@@ -115,6 +117,12 @@ const DealCard = ({ deal, backendUrl, onClick }) => {
       </div>
     </div>
   );
+};
+
+DealCard.propTypes = {
+  deal: PropTypes.object,
+  backendUrl: PropTypes.string,
+  onClick: PropTypes.func,
 };
 
 export default DealCard;

@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "react-router-dom";
 import LoadingBar from "./LoadingBar";
@@ -106,6 +107,10 @@ const RouteTransition = ({ children }) => {
       </AnimatePresence>
     </>
   );
+};
+
+RouteTransition.propTypes = {
+  children: PropTypes.node,
 };
 
 export default RouteTransition;

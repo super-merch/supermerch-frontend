@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { Skeleton } from "@mui/material";
@@ -162,24 +163,6 @@ export default function ProductGallery({
     };
 
     // Calculate the side panel zoomed view position
-    const getSidePanelStyle = () => {
-        const panelSize = 400; // Side panel size
-
-        // Calculate offset to center the zoomed area
-        const offsetX =
-            -(mousePosition.percentX / 100) * (panelSize * ZOOM_LEVEL) +
-            panelSize / 2;
-        const offsetY =
-            -(mousePosition.percentY / 100) * (panelSize * ZOOM_LEVEL) +
-            panelSize / 2;
-
-        return {
-            backgroundImage: `url(${images[selectedImage]})`,
-            backgroundSize: `${ZOOM_LEVEL * 100}%`,
-            backgroundPosition: `${mousePosition.percentX}% ${mousePosition.percentY}%`,
-            backgroundRepeat: "no-repeat",
-        };
-    };
 
     if (isLoading) {
         return (
@@ -482,3 +465,10 @@ export default function ProductGallery({
         </>
     );
 }
+
+ProductGallery.propTypes = {
+  images: PropTypes.arrayOf(PropTypes.oneOfType([PropTypes.string, PropTypes.object])),
+  productName: PropTypes.string,
+  selectedColorName: PropTypes.string,
+  isLoading: PropTypes.bool,
+};

@@ -1,7 +1,7 @@
+import PropTypes from "prop-types";
 import { ProductsContext } from "@/context/ProductsContext";
-import React, { useContext, useEffect, useState, useRef } from "react";
+import { useContext, useEffect, useState, useRef } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
-import { toast } from "react-toastify";
 import allAttributes from "./attributes";
 import { Tag, Ruler, Box, Layers, Search } from "lucide-react";
 import { FaCaretDown } from "react-icons/fa";
@@ -19,7 +19,6 @@ const AttributeItem = ({
   attribute, 
   normalizeKey, 
   normalizeValue, 
-  normalize, 
   selectedAttributes, 
   expandedAttributes, 
   toggleAttributeExpansion, 
@@ -121,6 +120,16 @@ const AttributeItem = ({
       )}
     </div>
   );
+};
+
+AttributeItem.propTypes = {
+  attribute: PropTypes.object,
+  normalizeKey: PropTypes.func,
+  normalizeValue: PropTypes.func,
+  selectedAttributes: PropTypes.object,
+  expandedAttributes: PropTypes.object,
+  toggleAttributeExpansion: PropTypes.func,
+  handleCheckboxChange: PropTypes.func,
 };
 
 export default function AttributeFilters({ toggleSidebar, categoryType }) {
@@ -231,7 +240,6 @@ export default function AttributeFilters({ toggleSidebar, categoryType }) {
     }));
   }, [location.pathname, category, search, location.search]);
 
-
   const handleCheckboxChange = (attributeName, value) => {
     const nameKey = normalizeKey(attributeName);
     const valueDisplay = normalize(value);
@@ -286,7 +294,6 @@ export default function AttributeFilters({ toggleSidebar, categoryType }) {
     }
   };
 
-
   const toggleAttributeExpansion = (attributeName) => {
     const nameKey = normalizeKey(attributeName);
     setExpandedAttributes((prev) => ({
@@ -317,3 +324,8 @@ export default function AttributeFilters({ toggleSidebar, categoryType }) {
     </div>
   );
 }
+
+AttributeFilters.propTypes = {
+  toggleSidebar: PropTypes.func,
+  categoryType: PropTypes.string,
+};

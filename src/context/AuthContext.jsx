@@ -1,5 +1,5 @@
+import PropTypes from "prop-types";
 import { createContext, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { googleLogout } from "@react-oauth/google";
 import { useDispatch } from "react-redux";
 import axios from "axios";
@@ -12,7 +12,6 @@ export const AuthContext = createContext();
 
 const AuthContextProvider = ({ children }) => {
     const backendUrl = import.meta.env.VITE_BACKEND_URL;
-    const navigate = useNavigate();
     const dispatch = useDispatch();
 
     const [token, setToken] = useState(
@@ -153,5 +152,9 @@ const AuthContextProvider = ({ children }) => {
             {children}
         </AuthContext.Provider>
     );
+};
+
+AuthContextProvider.propTypes = {
+  children: PropTypes.node,
 };
 export { AuthContextProvider};

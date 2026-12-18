@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import HelpMePickModal from "./HelpMePickModal";
 
 const PopUp = () => {

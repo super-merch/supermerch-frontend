@@ -1,4 +1,3 @@
-import React from "react";
 import { FaQuestionCircle, FaSearch, FaTag } from "react-icons/fa";
 
 const popularTopics = [
@@ -120,7 +119,7 @@ const PopularTags = () => {
           <div className="bg-primary rounded-2xl p-8 text-white max-w-2xl mx-auto">
             <h3 className="text-2xl font-bold mb-3">Still Need Help?</h3>
             <p className="text-blue-100 mb-6">
-              Can't find what you're looking for? Our support team is here to
+              Can&apos;t find what you&apos;re looking for? Our support team is here to
               help you 24/7.
             </p>
             <button className="bg-white text-primary px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">

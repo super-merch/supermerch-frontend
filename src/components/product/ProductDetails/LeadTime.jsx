@@ -1,5 +1,5 @@
-import React from "react";
-import { getCleanArtworkName, isNonArtworkAddition } from "@/utils/productUtils";
+import PropTypes from "prop-types";
+import { isNonArtworkAddition } from "@/utils/productUtils";
 import { FaClock, FaInfoCircle } from "react-icons/fa";
 
 const LeadTimeTab = ({ availablePriceGroups = [], useGenericFallback = true }) => {
@@ -161,6 +161,11 @@ const LeadTimeTab = ({ availablePriceGroups = [], useGenericFallback = true }) =
       </div>
     </>
   );
+};
+
+LeadTimeTab.propTypes = {
+  availablePriceGroups: PropTypes.arrayOf(PropTypes.object),
+  useGenericFallback: PropTypes.bool,
 };
 
 export default LeadTimeTab;

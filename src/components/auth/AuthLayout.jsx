@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 
 const AuthLayout = ({ children, title, subtitle, linkText, linkPath, linkLabel }) => {
@@ -38,6 +38,15 @@ const AuthLayout = ({ children, title, subtitle, linkText, linkPath, linkLabel }
       </div>
     </div>
   );
+};
+
+AuthLayout.propTypes = {
+  children: PropTypes.node,
+  title: PropTypes.node,
+  subtitle: PropTypes.node,
+  linkText: PropTypes.string,
+  linkPath: PropTypes.string,
+  linkLabel: PropTypes.string,
 };
 
 export default AuthLayout;

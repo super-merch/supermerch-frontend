@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import { FaCheckCircle, FaInfoCircle } from "react-icons/fa";
 
 const FEATURES_TAB_DETAIL_NAMES = [
@@ -151,6 +151,11 @@ const FeaturesTab = ({ single_product, activeInfoTab }) => {
       )}
     </div>
   );
+};
+
+FeaturesTab.propTypes = {
+  single_product: PropTypes.object,
+  activeInfoTab: PropTypes.string,
 };
 
 export default FeaturesTab;

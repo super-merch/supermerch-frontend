@@ -1,7 +1,5 @@
-import React from "react";
 import { IoIosArrowRoundForward } from "react-icons/io";
 import { Link } from "react-router-dom";
-import Sale from "./Sales";
 import { Heading } from "../Common";
 
 const ShopNow = () => {

@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Skeleton from "react-loading-skeleton";
 import { ProductsContext } from "../context/ProductsContext";
@@ -78,7 +78,7 @@ const HotDeals = () => {
         setItems(allItems);
         setCurrentPage(1);
         setHasMore(totalPages > 1);
-      } catch (err) {
+      } catch {
         if (!isMounted) return;
         setError("Failed to load hot deals. Please try again later.");
       } finally {
@@ -92,12 +92,6 @@ const HotDeals = () => {
   }, [backendUrl, fetchMultipleDiscountedPages, PAGE_SIZE]);
 
   const displayProducts = items || [];
-  const slugify = (s) =>
-    String(s || "")
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/(^-|-$)/g, "");
 
   const handleViewProduct = (productId, name) => {
     navigate(toProductUrl(name));
@@ -178,7 +172,6 @@ const HotDeals = () => {
           <div className="grid justify-center grid-cols-1 gap-6 mt-6 custom-card:grid-cols-2 lg:grid-cols-3">
             {filteredProducts.map((product) => {
               const productId = product.meta?.id;
-              const minPrice = getProductPrice(product, product?.meta?.id);
               const discountPct = product.discountInfo?.discount || 0;
               const isGlobalDiscount = product.discountInfo?.isGlobal || false;
               let unDiscountedPrice;

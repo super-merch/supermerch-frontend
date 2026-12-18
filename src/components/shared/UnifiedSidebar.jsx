@@ -1,57 +1,14 @@
-import {
-  X,
-  Filter,
-  User,
-  Tag,
-  Ruler,
-  Palette,
-  Box,
-  CircleDollarSign,
-} from "lucide-react";
+import { X, Filter, User, Palette, Box, CircleDollarSign } from "lucide-react";
 import PropTypes from "prop-types";
 import { useContext, useEffect, useMemo, useState } from "react";
-import {
-  FaCaretDown,
-  FaGamepad,
-  FaHeadset,
-  FaHeart,
-  FaHome,
-  FaPen,
-  FaPrint,
-  FaShoppingBag,
-  FaTools,
-  FaTshirt,
-  FaUsb,
-  FaUserTie,
-  FaUtensils,
-} from "react-icons/fa";
-import {
-  GiClothes,
-  GiConverseShoe,
-  GiMonclerJacket,
-  GiWrappedSweet,
-} from "react-icons/gi";
-import { HiMiniBuildingOffice } from "react-icons/hi2";
-import { IoGolfSharp } from "react-icons/io5";
-import { useDispatch, useSelector } from "react-redux";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import { useLocation, useSearchParams } from "react-router-dom";
 import { ProductsContext } from "../../context/ProductsContext";
 // import {
 //   getSidebarConfig,
 //   getCategoriesForConfig,
 // } from "../../config/sidebarConfig";
-import { BiDrink } from "react-icons/bi";
-import { CiGlass } from "react-icons/ci";
-import { FaChildDress } from "react-icons/fa6";
-import { MdOutlinePhoneIphone, MdSportsGymnastics } from "react-icons/md";
-import { PiBaseballCapFill, PiPantsFill } from "react-icons/pi";
-import {
-  setMaxPrice,
-  setMinPrice,
-  setSelectedCategory,
-  setMoq,
-  setClothingGender,
-} from "../../redux/slices/filterSlice";
+import { setMaxPrice, setMinPrice, setMoq, setClothingGender } from "../../redux/slices/filterSlice";
 import PriceFilter from "../shop/PriceFilter";
 import AttributeFilters from "./AttributeFilters";
 import ClothingGenderToggle from "./ClothingGenderToggle";
@@ -60,18 +17,12 @@ import ColorFilter from "./ColorFilter";
 import MOQFilter from "./MOQFilter";
 import { QUANTITY_OPTIONS } from "../../config/quantityOptions";
 
-
-
 const UnifiedSidebar = ({
   pageType = "GENERAL",
-  customConfig = null,
-  isSearchPage = false,
   categoryType,
 }) => {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
   const location = useLocation();
-  const { selectedCategory } = useSelector((state) => state.filters);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -79,8 +30,6 @@ const UnifiedSidebar = ({
     getProducts,
     setPaginationData,
   } = useContext(ProductsContext);
-
-
 
   const getAppliedFilters = (searchParams) => {
     const filters = [];
@@ -372,13 +321,9 @@ const UnifiedSidebar = ({
     };
   }, [isMobile, isSidebarOpen]);
 
-
-
   const toggleSidebar = () => {
     setIsSidebarOpen((prev) => !prev);
   };
-
-
 
   return (
     <>
@@ -481,7 +426,6 @@ const UnifiedSidebar = ({
               </div>
             )}
 
-
             {/* Filters Section */}
             <div className="mt-3 space-y-3">
               {pageType === "CLOTHING" && (
@@ -549,6 +493,7 @@ const UnifiedSidebar = ({
 };
 
 UnifiedSidebar.propTypes = {
+  categoryType: PropTypes.string,
   pageType: PropTypes.string,
   customConfig: PropTypes.object,
 };

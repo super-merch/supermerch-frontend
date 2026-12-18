@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import ProductCard from "./ProductCard";
 
 const RecommendationsStrip = ({
@@ -52,6 +53,16 @@ const RecommendationsStrip = ({
       </div>
     </div>
   );
+};
+
+RecommendationsStrip.propTypes = {
+  title: PropTypes.node,
+  products: PropTypes.arrayOf(PropTypes.object),
+  loading: PropTypes.bool,
+  className: PropTypes.string,
+  maxItems: PropTypes.number,
+  emptyMessage: PropTypes.node,
+  keepVisibleWhenEmpty: PropTypes.bool,
 };
 
 export default RecommendationsStrip;

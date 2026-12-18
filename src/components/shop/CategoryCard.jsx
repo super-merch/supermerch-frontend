@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useNavigate } from "react-router-dom";
 
 // Import category images
@@ -172,6 +173,11 @@ const CategoryCard = ({ category, onClick }) => {
       </span>
     </div>
   );
+};
+
+CategoryCard.propTypes = {
+  category: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
+  onClick: PropTypes.func,
 };
 
 export default CategoryCard;

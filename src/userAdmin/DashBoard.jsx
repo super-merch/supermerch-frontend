@@ -1,10 +1,10 @@
-import React, { useContext } from "react";
+import { useContext } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { AppContext } from "../context/AppContext";
 import { AuthContext } from "../context/AuthContext";
 
 const DashBoard = () => {
-  const { userOrder, userEmail, userStats } = useContext(AuthContext);
+  const { userOrder, userStats } = useContext(AuthContext);
   const { setNewId, setActiveTab } = useContext(AppContext);
   const navigate = useNavigate();
   const location = useLocation();

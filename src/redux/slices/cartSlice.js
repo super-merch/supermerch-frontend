@@ -1,4 +1,3 @@
-
 import { createSlice,createSelector } from '@reduxjs/toolkit';
 
 const initialState = {
@@ -196,7 +195,6 @@ const getCartLineKey = (item) =>
   norm(item.adminCustomization?.position?.positionId || "none"),
 ].join("::");
 
-
 const cartSlice = createSlice({
   name: "cart",
   initialState,
@@ -220,7 +218,6 @@ const cartSlice = createSlice({
         id,
         price,
         basePrices = [], 
-        totalPrice,
         size = "",
         setupFee = 0,
         freightFee = 0,
@@ -232,6 +229,8 @@ const cartSlice = createSlice({
         print = "",
         ...rest
       } = action.payload;
+      // Never persist a caller-supplied total in the extra fields.
+      delete rest.totalPrice;
 
       const effectiveUserEmail = userEmail || "guest@gmail.com";
       if (!state.currentUserEmail) {

@@ -1,5 +1,3 @@
-import React from "react";
-
 const Services = () => {
   return (
     <div className="bg-primary/10 py-32 my-16">

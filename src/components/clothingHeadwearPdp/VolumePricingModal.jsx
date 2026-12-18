@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { formatAud } from "@/utils/formatAud";
@@ -46,3 +47,10 @@ export default function VolumePricingModal({ isOpen, onClose, productName, price
     document.body,
   );
 }
+
+VolumePricingModal.propTypes = {
+  isOpen: PropTypes.bool,
+  onClose: PropTypes.func,
+  productName: PropTypes.string,
+  priceTiers: PropTypes.arrayOf(PropTypes.object),
+};

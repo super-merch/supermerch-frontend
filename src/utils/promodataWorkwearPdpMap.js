@@ -495,7 +495,7 @@ export function mapSingleProductToWorkwearModel(singleProduct, v1categories = []
 /** Max units per size in the clothing PDP UI (no live stock gate on sizes). */
 const CLOTHING_PDP_SIZE_LINE_CAP = 999_999;
 
-export function buildColorVariants(singleProduct, selectedColorId, sizes, _stockTotal = null) {
+export function buildColorVariants(singleProduct, selectedColorId, sizes) {
   const productId = singleProduct?.meta?.id || "";
   const colors = colorList(singleProduct);
   const images = normalizedImageList(singleProduct);

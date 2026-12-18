@@ -1,18 +1,14 @@
+import PropTypes from "prop-types";
 import { ProductsContext } from "@/context/ProductsContext";
-import { CheckCheck, Search } from "lucide-react";
-import { useState, useCallback, useContext, useEffect } from "react";
-import { useLocation, useSearchParams } from "react-router-dom";
-import { toast } from "react-toastify";
+import { Search } from "lucide-react";
+import { useMemo, useState, useCallback, useContext, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 
 const ColorFilter = ({ toggleSidebar }) => {
   const [selectedColors, setSelectedColors] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
-  const [showAllColors, setShowAllColors] = useState(false);
   const { getProducts, setPaginationData } = useContext(ProductsContext);
-  const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
-  const category = searchParams.get("category");
-  const search = searchParams.get("search");
 
   // Hex color mapping for common color names
   const colorMap = {
@@ -180,6 +176,10 @@ const ColorFilter = ({ toggleSidebar }) => {
       </div>
     </div>
   );
+};
+
+ColorFilter.propTypes = {
+  toggleSidebar: PropTypes.func,
 };
 
 export default ColorFilter;

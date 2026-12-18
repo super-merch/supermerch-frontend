@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { toProductUrl } from "@/utils/utils";
 import MarkdownMessage from "./MarkdownMessage";
@@ -58,6 +59,12 @@ function ProductList({ items, onProductClick, onImageLoad }) {
     </div>
   );
 }
+
+ProductList.propTypes = {
+  items: PropTypes.arrayOf(PropTypes.object),
+  onProductClick: PropTypes.func,
+  onImageLoad: PropTypes.func,
+};
 
 export default function ChatConversation({
   history,
@@ -180,3 +187,14 @@ export default function ChatConversation({
     </>
   );
 }
+
+ChatConversation.propTypes = {
+  history: PropTypes.arrayOf(PropTypes.object),
+  loading: PropTypes.bool,
+  error: PropTypes.node,
+  visibleCounts: PropTypes.object,
+  onLoadMore: PropTypes.func,
+  onChipClick: PropTypes.func,
+  onProductClick: PropTypes.func,
+  onImageLoad: PropTypes.func,
+};

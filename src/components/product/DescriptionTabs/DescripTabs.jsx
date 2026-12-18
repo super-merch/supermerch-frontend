@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import PropTypes from "prop-types";
+import { useState } from "react";
 
 import AboutDescrip from "./AboutDescrip";
 import Specification from "./Specification";
@@ -66,6 +67,10 @@ const DescripTabs = ({ single_product }) => {
       </div>
     </div>
   );
+};
+
+DescripTabs.propTypes = {
+  single_product: PropTypes.object,
 };
 
 export default DescripTabs;

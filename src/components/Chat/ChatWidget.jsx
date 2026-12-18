@@ -391,7 +391,7 @@ const ChatWidget = () => {
                     </div>
                     <div className="mt-3 text-sm text-gray-700">
                       <div className="font-medium text-gray-900">
-                        Hey! I'm SuperAI 👋
+                        Hey! I&apos;m SuperAI 👋
                       </div>
                       <div className="mt-1">What can I help you find today</div>
                       <div className="mt-2 text-xs text-gray-600">

@@ -1,20 +1,18 @@
+import PropTypes from "prop-types";
 import { addToFavourite } from "@/redux/slices/favouriteSlice";
 import { slugify } from "@/utils/utils";
 import { useContext, useEffect, useState } from "react";
-import { CiHeart } from "react-icons/ci";
-import { IoIosHeart } from "react-icons/io";
 import "react-loading-skeleton/dist/skeleton.css";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { ProductsContext } from "../../../context/ProductsContext";
 import SkeletonLoading from "./SkeletonLoading";
-import noimage from "/noimage.png";
 import ProductCard from "./ProductCard";
 
 const Clothing = ({ activeTab }) => {
   const navigate = useNavigate();
-  const [error, setError] = useState(null);
+  const [error] = useState(null);
   const {
     marginApi,
     marginAdd,
@@ -111,10 +109,6 @@ const Clothing = ({ activeTab }) => {
                       typeof marginEntry.marginFlat === "number"
                         ? marginEntry.marginFlat
                         : 0;
-                    const baseMarginPrice =
-                      typeof marginEntry.baseMarginPrice === "number"
-                        ? marginEntry.baseMarginPrice
-                        : 0;
 
                     // 3) apply the flat margin to both ends of the range
                     minPrice += marginFlat;
@@ -156,6 +150,10 @@ const Clothing = ({ activeTab }) => {
       )}
     </>
   );
+};
+
+Clothing.propTypes = {
+  activeTab: PropTypes.string,
 };
 
 export default Clothing;

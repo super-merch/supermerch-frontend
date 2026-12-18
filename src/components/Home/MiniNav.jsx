@@ -1,8 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
-import { IoSearchSharp, IoCartOutline } from "react-icons/io5";
-import { IoIosHeart } from "react-icons/io";
-import { CiHeart } from "react-icons/ci";
-import { BiUser } from "react-icons/bi";
+import { useState, useEffect, useRef } from "react";
+import { IoSearchSharp } from "react-icons/io5";
 import {
   HiOutlineShoppingCart,
   HiOutlineHeart,
@@ -10,25 +7,19 @@ import {
 } from "react-icons/hi";
 import { googleLogout } from "@react-oauth/google";
 import { Link, useNavigate } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch, useSelector, useStore } from "react-redux";
 import { IoPricetagSharp } from "react-icons/io5";
 import { ProductsContext } from "../../context/ProductsContext";
 import { AuthContext } from "../../context/AuthContext";
 import { useContext } from "react";
-import { motion } from "framer-motion";
 import { RiArrowDropDownLine } from "react-icons/ri";
-import {
-  setSelectedCategory,
-  applyFilters,
-} from "../../redux/slices/filterSlice";
 import {
   fetchcategoryProduct,
   matchProduct,
 } from "@/redux/slices/categorySlice";
 import supermerch from "../../assets/supermerch.webp";
 import { clearFavourites } from "@/redux/slices/favouriteSlice";
-import { clearCart, clearCurrentUser } from "@/redux/slices/cartSlice";
-import { toast } from "react-toastify";
+import { clearCurrentUser } from "@/redux/slices/cartSlice";
 import { useCoupons } from "@/hooks/useCoupons";
 import LogoutModal from "../Common/LogoutModal";
 
@@ -113,7 +104,7 @@ const MiniNav = () => {
   const { token, setToken } = useContext(AuthContext);
   const { products, setProducts, categoryProducts } =
     useContext(ProductsContext);
-  const { coupons, coupenLoading } = useCoupons();
+  useCoupons();
 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -126,12 +117,13 @@ const MiniNav = () => {
   };
 
   const dispatch = useDispatch();
+  const store = useStore();
 
   const [navbarLogout, setNavbarLogout] = useState(false);
 
   const totalQuantity = useSelector((state) => state.cart.totalQuantity);
   const [isOpen, setIsOpen] = useState(false);
-  const [dropDown, setDropDown] = useState(false);
+  const [, setDropDown] = useState(false);
   const [isnav, setIsnav] = useState(false);
   const [inputValue, setInputValue] = useState("");
 
@@ -269,19 +261,7 @@ const MiniNav = () => {
     },
   ];
 
-  const handleCategoryClick = (category) => {
-    dispatch(setSelectedCategory(category));
-    // dispatch(applyFilters());
-
-    // Ensure filters are applied AFTER the state is updated
-    setTimeout(() => {
-      dispatch(applyFilters());
-    }, 0);
-
-    // navigate('/category')
-  };
-
-  const [isPromotionClickeed, setIsPromotionClickeed] = useState(false);
+  const [, setIsPromotionClickeed] = useState(false);
 
   // console.table([...new Set(products.map(p => p.product.categorisation.supplier_category))]);
   let checkcatPro = useSelector(
@@ -294,7 +274,7 @@ const MiniNav = () => {
 
   const productCategory = () => {
     dispatch(matchProduct({ categoryProducts, checkcatPro }));
-    setProducts(filteredProducts);
+    setProducts(store.getState().categoryProduct.filteredProducts);
     setIsPromotionClickeed(true);
   };
 
@@ -609,8 +589,8 @@ const MiniNav = () => {
       </div>
       {navbarLogout && (
         <LogoutModal
-          showLogoutPopup={showLogoutPopup}
-          setShowLogoutPopup={setShowLogoutPopup}
+          showLogoutPopup={navbarLogout}
+          setShowLogoutPopup={setNavbarLogout}
           handleLogout={logout}
         />
       )}

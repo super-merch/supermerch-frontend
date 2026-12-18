@@ -1,16 +1,14 @@
-import React, { useContext, useEffect, useRef, useState } from "react";
-import { IoSearchOutline } from "react-icons/io5";
+import { useContext, useEffect, useRef, useState } from "react";
 import { IoMdArrowBack, IoMdArrowForward } from "react-icons/io";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 // import Sidebar from "./Sidebar";
-import { setSearchText, applyFilters } from "../../../redux/slices/filterSlice";
+import { applyFilters } from "../../../redux/slices/filterSlice";
 import { IoIosArrowDown } from "react-icons/io";
 import { IoIosArrowUp } from "react-icons/io";
 import { TbTruckDelivery } from "react-icons/tb";
 import { AiOutlineEye } from "react-icons/ai";
 import { BsCursor } from "react-icons/bs";
-import { IoIosHeart } from "react-icons/io";
 import { CiHeart } from "react-icons/ci";
 import { IoCartOutline, IoClose, IoMenu } from "react-icons/io5";
 import Skeleton from "react-loading-skeleton";
@@ -27,14 +25,13 @@ import {
 } from "../../../redux/slices/filterSlice";
 import { ProductsContext } from "../../../context/ProductsContext";
 import PromotionalSidebar from "./PromotionalSidebar";
-import { matchProduct } from "@/redux/slices/categorySlice";
 
 const Promotional = () => {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(9);
-  const [maxVisiblePages, setMaxVisiblePages] = useState(6);
+  const [, setMaxVisiblePages] = useState(6);
   const [sortOption, setSortOption] = useState("");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -46,12 +43,9 @@ const Promotional = () => {
     fetchProducts,
     products: contextProducts,
     skeletonLoading,
-    discountPromo,
-    setDiscountPromo,
-    categoryProducts,
   } = useContext(ProductsContext);
 
-  const { searchText, activeFilters, filteredCount } = useSelector(
+  const { activeFilters, filteredCount } = useSelector(
     (state) => state.filters
   );
   console.log(filteredCount, "filteredCount");
@@ -150,15 +144,6 @@ const Promotional = () => {
     const slug = slugify(name);
     navigate(`/product/${encodeURIComponent(slug)}?ref=${encodedId}`);
   };
-
-  const setSearchTextChanger = (e) => {
-    dispatch(setSearchText(e.target.value));
-    dispatch(applyFilters());
-  };
-
-  const { categoryProduct, status, error } = useSelector(
-    (state) => state.categoryProduct
-  );
 
   useEffect(() => {
     console.log("Fetching category products...");

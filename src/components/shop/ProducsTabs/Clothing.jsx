@@ -1,10 +1,8 @@
-import React, { useEffect, useState } from "react";
+import PropTypes from "prop-types";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toProductUrl } from "@/utils/utils";
-import { TbTruckDelivery } from "react-icons/tb";
 import { AiOutlineEye } from "react-icons/ai";
-import { BsCursor } from "react-icons/bs";
-import { IoIosHeart } from "react-icons/io";
 import { CiHeart } from "react-icons/ci";
 import { IoCartOutline, IoClose } from "react-icons/io5";
 import Skeleton from "react-loading-skeleton";
@@ -15,7 +13,6 @@ import noimage from "/noimage.png";
 import { addToFavourite } from "@/redux/slices/favouriteSlice";
 import { useDispatch } from "react-redux";
 import { toast } from "react-toastify";
-import { slugify } from "@/utils/utils";
 
 const Clothing = ({ activeTab }) => {
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -38,14 +35,12 @@ const Clothing = ({ activeTab }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [marginApi]);
 
-
   useEffect(() => {
     if (!Object.keys(marginApi).length) {
       marginAdd();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [marginApi]);
-
 
   const dispatch = useDispatch();
 
@@ -328,6 +323,10 @@ const Clothing = ({ activeTab }) => {
       )}
     </>
   );
+};
+
+Clothing.propTypes = {
+  activeTab: PropTypes.string,
 };
 
 export default Clothing;

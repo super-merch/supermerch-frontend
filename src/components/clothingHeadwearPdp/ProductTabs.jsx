@@ -1,4 +1,4 @@
-
+import PropTypes from "prop-types";
 import { useState } from 'react';
 
 export default function ProductTabs({ product }) {
@@ -274,7 +274,7 @@ export default function ProductTabs({ product }) {
                         className="text-[#1E2328] flex-1"
                         style={{ fontFamily: 'Inter, sans-serif', fontSize: '15px', lineHeight: '24px' }}
                       >
-                        Please follow the care instructions provided in the Care Instructions tab. Generally, machine wash at 40°C and avoid bleach to maintain the product's quality and safety features.
+                        Please follow the care instructions provided in the Care Instructions tab. Generally, machine wash at 40°C and avoid bleach to maintain the product&apos;s quality and safety features.
                       </p>
                     </div>
                   </div>
@@ -404,3 +404,7 @@ export default function ProductTabs({ product }) {
     </div>
   );
 }
+
+ProductTabs.propTypes = {
+  product: PropTypes.object,
+};

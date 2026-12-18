@@ -65,7 +65,7 @@ const Checkout = () => {
   const [loginPassword, setLoginPassword] = useState("");
   const [loginLoading, setLoginLoading] = useState(false);
   const [loginError, setLoginError] = useState("");
-  const [loginModalRef, setLoginModalRef] = useState(null);
+  const [loginModalRef] = useState(null);
   const [processLoading, setProcessLoading] = useState(false);
   const saveUser = async (shippingAddressData, addressData) => {
     if (userData) {
@@ -301,7 +301,6 @@ const Checkout = () => {
     watch,
     getValues,
     setValue,
-    setError,
     formState: { errors },
   } = useForm({
     mode: "onChange",
@@ -333,20 +332,9 @@ const Checkout = () => {
     },
   });
 
-  const validateSection = (fields) => {
-    let hasError = false;
-    fields.forEach(({ path, message }) => {
-      if (!getValues(path)) {
-        setError(path, { type: "manual", message });
-        hasError = true;
-      }
-    });
-    return hasError;
-  };
-
-  const paymentMethod = watch("paymentMethod");
-  const shippingEmail = watch("shipping.email");
-  const shippingPhone = watch("shipping.phone");
+  watch("paymentMethod");
+  watch("shipping.email");
+  watch("shipping.phone");
 
   const totalDiscountPercent = items.reduce(
     (sum, item) => sum + (Number(item.discountPct) || totalDiscount[item.id] || 0),

@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
+import PropTypes from "prop-types";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toProductUrl } from "@/utils/utils";
 import { AiOutlineEye } from "react-icons/ai";
-import { IoIosHeart } from "react-icons/io";
 import { CiHeart } from "react-icons/ci";
 import { IoCartOutline, IoClose } from "react-icons/io5";
 import Skeleton from "react-loading-skeleton";
@@ -13,8 +13,6 @@ import noimage from "/noimage.png";
 import { useDispatch } from "react-redux";
 import { addToFavourite } from "@/redux/slices/favouriteSlice";
 import { toast } from "react-toastify";
-import axios from "axios";
-import { slugify } from "@/utils/utils";
 
 const AllProducts = ({ activeTab }) => {
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -36,7 +34,6 @@ const AllProducts = ({ activeTab }) => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [marginApi]);
-
 
   useEffect(() => {
     fetchProducts();
@@ -313,6 +310,10 @@ const AllProducts = ({ activeTab }) => {
       )}
     </>
   );
+};
+
+AllProducts.propTypes = {
+  activeTab: PropTypes.string,
 };
 
 export default AllProducts;

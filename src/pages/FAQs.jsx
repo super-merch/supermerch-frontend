@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { FiChevronDown } from "react-icons/fi";
 
@@ -114,7 +114,7 @@ export default function FAQs() {
         </div>
 
         <div className="mt-8 text-center text-sm text-gray-500">
-          Can\'t find your question? Reach out at{" "}
+          Can\&apos;t find your question? Reach out at{" "}
           <button
             onClick={() => window.open("mailto:Info@supermerch.com.au")}
             className="text-primary hover:underline"

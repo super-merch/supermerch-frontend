@@ -83,6 +83,8 @@ const CollapsibleSection = ({
 };
 
 CollapsibleSection.propTypes = {
+  icon: PropTypes.node,
+  handleIconClick: PropTypes.func,
   title: PropTypes.string.isRequired,
   children: PropTypes.node.isRequired,
   defaultExpanded: PropTypes.bool,

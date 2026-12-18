@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import { IoMdEye } from "react-icons/io";
 import { IoIosEyeOff } from "react-icons/io";
 
@@ -24,6 +24,17 @@ const PasswordInput = ({ name, value, onChange, placeholder, showPassword, onTog
       </div>
     </div>
   );
+};
+
+PasswordInput.propTypes = {
+  name: PropTypes.string,
+  value: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
+  onChange: PropTypes.func,
+  placeholder: PropTypes.string,
+  showPassword: PropTypes.bool,
+  onTogglePassword: PropTypes.func,
+  required: PropTypes.bool,
+  className: PropTypes.string,
 };
 
 export default PasswordInput;

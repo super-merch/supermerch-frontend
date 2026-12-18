@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { useState } from "react";
 import FeaturesTab, {
   filterDetailsForFeaturesTab,
@@ -122,3 +123,8 @@ export default function ClothingHeadwearSupermerchTabs({
     </div>
   );
 }
+
+ClothingHeadwearSupermerchTabs.propTypes = {
+  single_product: PropTypes.object,
+  availablePriceGroups: PropTypes.arrayOf(PropTypes.object),
+};

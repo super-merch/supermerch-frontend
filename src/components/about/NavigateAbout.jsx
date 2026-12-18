@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import { MdKeyboardArrowRight, MdHome } from "react-icons/md";
 import { FaUserFriends } from "react-icons/fa";

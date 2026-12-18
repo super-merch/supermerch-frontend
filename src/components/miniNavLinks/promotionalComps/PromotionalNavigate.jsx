@@ -1,4 +1,3 @@
-import React from 'react'
 import { MdKeyboardArrowRight } from "react-icons/md";
 import { Link } from 'react-router-dom';
 

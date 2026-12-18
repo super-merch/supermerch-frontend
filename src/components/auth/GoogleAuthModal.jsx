@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { FaArrowRight } from "react-icons/fa6";
 import { FaTimes } from "react-icons/fa";
 import { IoMdEye } from "react-icons/io";
@@ -10,6 +11,10 @@ const PasswordToggleIcon = ({ showPassword }) => {
   ) : (
     <IoIosEyeOff className="h-5 w-5 text-gray-400" />
   );
+};
+
+PasswordToggleIcon.propTypes = {
+  showPassword: PropTypes.bool,
 };
 
 const GoogleAuthModal = ({
@@ -124,6 +129,20 @@ const GoogleAuthModal = ({
       </div>
     </div>
   );
+};
+
+GoogleAuthModal.propTypes = {
+  isOpen: PropTypes.bool,
+  onClose: PropTypes.func,
+  onSubmit: PropTypes.func,
+  googleData: PropTypes.object,
+  googlePassword: PropTypes.string,
+  setGooglePassword: PropTypes.func,
+  showGooglePassword: PropTypes.bool,
+  setShowGooglePassword: PropTypes.func,
+  googleError: PropTypes.node,
+  loadingGoogle: PropTypes.bool,
+  isSignup: PropTypes.bool,
 };
 
 export default GoogleAuthModal;

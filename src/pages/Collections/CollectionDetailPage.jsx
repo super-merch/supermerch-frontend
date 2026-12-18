@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { LoadingOverlay } from '../../components/Common';
@@ -12,7 +12,7 @@ const CollectionDetailPage = () => {
   const navigate = useNavigate();
   const [collection, setCollection] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [totalCount, setTotalCount] = useState(0);
+  const [, setTotalCount] = useState(0);
   
   const apiUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:7029';
 

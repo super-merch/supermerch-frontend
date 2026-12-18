@@ -1,8 +1,7 @@
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { IoSearchSharp } from "react-icons/io5";
 import { IoClose } from "react-icons/io5";
 import PropTypes from "prop-types";
-import { toast } from "react-toastify";
 import { useLocation } from "react-router-dom";
 
 const SearchBar = ({
@@ -35,7 +34,6 @@ const SearchBar = ({
   // that moment can't land afterward and reopen the dropdown — see
   // closeSuggestions() and fetchSuggestions() below.
   const suggestionRequestIdRef = useRef(0);
-  const wrapperRef = categoryDropdownRef;
   const location = useLocation();
   const prevLocationRef = useRef(location.pathname);
   const inputValueRef = useRef("");
@@ -191,7 +189,6 @@ const SearchBar = ({
   // Clear input when navigating away from search page
   useEffect(() => {
     const currentPath = location.pathname;
-    const prevPath = prevLocationRef.current;
 
     // Clear input if we're not on the search page and we have input value
     if (currentPath !== "/search" && inputValueRef.current.trim()) {

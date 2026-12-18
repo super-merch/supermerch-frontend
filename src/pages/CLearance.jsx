@@ -1,4 +1,3 @@
-import React from "react";
 import Breadcrumb from "../components/shared/Breadcrumb";
 import Cards from "../components/shop/Cards";
 import ShopOurBestSellers from "@/components/Home/ProducsTabs/ShopOurBestSellers";

@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import React from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { useContext } from "react";
@@ -58,7 +59,7 @@ const Breadcrumb = ({ customItems }) => {
     return { pageName: "Shop", isSpecialPage: false };
   };
 
-  const { pageName, isSpecialPage } = getCurrentPageInfo();
+  const { pageName, } = getCurrentPageInfo();
 
   // Handle category navigation
   const handleCategoryClick = () => {
@@ -213,6 +214,10 @@ const Breadcrumb = ({ customItems }) => {
       </div>
     </div>
   );
+};
+
+Breadcrumb.propTypes = {
+  customItems: PropTypes.arrayOf(PropTypes.object),
 };
 
 export default Breadcrumb;

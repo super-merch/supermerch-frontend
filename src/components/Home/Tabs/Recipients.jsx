@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import collection1 from "../../../assets/collection1.png";
 import collection2 from "../../../assets/collection2.png";
 import collection3 from "../../../assets/collection3.png";
@@ -41,6 +41,10 @@ const Recipients = ({ activeTab }) => {
       )}
     </div>
   );
+};
+
+Recipients.propTypes = {
+  activeTab: PropTypes.string,
 };
 
 export default Recipients;

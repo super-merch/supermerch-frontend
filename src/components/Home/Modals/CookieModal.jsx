@@ -1,13 +1,8 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 
 const CookieModal = ({ isOpen, onClose, onAccept, onDecline }) => {
-  const handleBackdropClick = (e) => {
-    if (e.target === e.currentTarget) {
-      onClose();
-    }
-  };
 
   // Handle escape key
   useEffect(() => {
