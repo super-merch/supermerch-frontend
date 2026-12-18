@@ -42,6 +42,14 @@ describe("navbar category structure", () => {
     expect(buildHeadwearEntry([])).toBeNull();
   });
 
+  it("omits Collections until a destination exists", () => {
+    for (const collections of [[], [{ slug: "" }]]) {
+      const items = buildBaseMenuItems({ collections });
+      expect(items.map((item) => item.name)).not.toContain("Collections");
+      expect(items.every((item) => item.path.startsWith("/"))).toBe(true);
+    }
+  });
+
   it("uses the approved top-level labels and existing destination routes", () => {
     const items = buildBaseMenuItems({
       promotionalDefault: { id: "PE", name: "Drinkware" },
@@ -65,6 +73,12 @@ describe("navbar category structure", () => {
     expect(items.find((item) => item.name === "Rush Order").path).toBe(
       "/24hr-production?expressWindow=sameday",
     );
+    expect(items.find((item) => item.name === "Collections")).toMatchObject({
+      path: "/collections/new",
+      hasSubmenu: true,
+    });
+    expect(items.find((item) => item.name === "Australia Made").path).toBe("/australia-made");
+    expect(items.find((item) => item.name === "Clearance").path).toBe("/clearance?category=clearance");
     expect(items.find((item) => item.name === "Bundle").path).toBe("/deals");
   });
 });

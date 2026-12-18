@@ -33,7 +33,7 @@ const NavigationMenu = ({
   const [clickedItem, setClickedItem] = useState(null);
   const [isDesktop, setIsDesktop] = useState(false);
   const [expandedSubItem, setExpandedSubItem] = useState(null);
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
 
   const sizeClasses = {
     small: {
@@ -133,16 +133,17 @@ const NavigationMenu = ({
 
     return (
       <div
-        className={`absolute left-0 top-full z-50 transition-all duration-300 ${isDesktop ? "hidden xl:block" : "block"
+        className={`absolute top-full z-50 transition-all duration-300 ${item.megaMenu ? "inset-x-0" : "left-0"
           } ${isVisible
             ? "opacity-100 visible translate-y-0"
             : "opacity-0 invisible -translate-y-2"
           }`}
       >
-        <div className="container mx-auto mt-4">
+        <div className="mx-auto pt-4">
           <div
             className={cn(
               "overflow-hidden rounded-xl border border-gray-200 bg-white shadow-2xl transition-all duration-300",
+              item.megaMenu && "mx-auto max-w-full",
               item.megaMenu
                 ? (item.submenu?.length === 1 || item.name === "Collections" ? "w-[1100px]" : currentSize.megaMenu)
                 : currentSize.noMegaMenu
@@ -424,7 +425,7 @@ const NavigationMenu = ({
 
   return (
     <nav>
-      <ul className={`space-y-3 lg:space-y-0 lg:flex lg:items-center lg:gap-1 ${className}`}>
+      <ul className={`relative space-y-3 lg:space-y-0 lg:flex lg:items-center lg:gap-1 ${className}`}>
         {menuItems.map((item) => {
           const isSubmenuVisible = isDesktop
             ? hoveredItem === item.id
@@ -434,7 +435,7 @@ const NavigationMenu = ({
             <li
               key={item.id}
               onMouseLeave={handleMouseLeave}
-              className={`cursor-pointer ${item.hasSubmenu ? "group relative" : ""
+              className={`cursor-pointer ${item.hasSubmenu ? (item.megaMenu ? "group" : "group relative") : ""
                 }`}
             >
               <div>
@@ -511,6 +512,7 @@ NavigationMenu.propTypes = {
     })
   ).isRequired,
   onItemClick: PropTypes.func,
+  onSubItemClick: PropTypes.func,
   className: PropTypes.string,
   size: PropTypes.oneOf(["small", "default", "large"]),
   variant: PropTypes.oneOf(["horizontal", "vertical"]),

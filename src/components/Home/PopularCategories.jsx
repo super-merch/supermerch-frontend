@@ -22,8 +22,8 @@ const PopularCategories = () => {
                 alt={category.name}
                 loading="lazy"
                 decoding="async"
-                width="400"
-                height="400"
+                width="800"
+                height="800"
                 className="w-full aspect-square object-cover group-hover:scale-110 transition-transform duration-500"
                 onError={(e) => {
                   e.target.src = "/noimage.png";
