@@ -114,7 +114,7 @@ export default function FAQs() {
         </div>
 
         <div className="mt-8 text-center text-sm text-gray-500">
-          Can\&apos;t find your question? Reach out at{" "}
+          Can&apos;t find your question? Reach out at{" "}
           <button
             onClick={() => window.open("mailto:Info@supermerch.com.au")}
             className="text-primary hover:underline"

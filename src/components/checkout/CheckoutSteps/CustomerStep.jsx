@@ -236,7 +236,7 @@ export default function CustomerStep({
 CustomerStep.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
-  token: PropTypes.string,
+  token: PropTypes.oneOfType([PropTypes.string, PropTypes.oneOf([false])]),
   openLoginModal: PropTypes.bool,
   setOpenLoginModal: PropTypes.func,
   loginModalRef: PropTypes.object,
