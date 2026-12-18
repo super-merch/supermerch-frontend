@@ -1,10 +1,12 @@
 import { useState, useEffect } from "react";
+import { categoryMetaUrl } from "../utils/categoryRequests";
 import axios from "axios";
 
 const backendUrl = import.meta.env.VITE_BACKEND_URL;
 
 // Module-level cache to avoid refetching on re-renders
 const seoCache = new Map();
+const pending = new Map();
 
 export default function useSeoMeta(entityType, entityId) {
   const [seoData, setSeoData] = useState(null);
@@ -32,8 +34,13 @@ export default function useSeoMeta(entityType, entityId) {
     setResolved(false);
     setLoading(true);
 
-    axios
-      .get(`${backendUrl}/api/seo-meta/by-entity/${entityType}/${encodeURIComponent(normalizedId)}`)
+    // The document head and the category H1 subscribe to the same request.
+    if (!pending.has(cacheKey)) {
+      const request = axios.get(categoryMetaUrl(backendUrl, entityType, normalizedId))
+        .finally(() => pending.delete(cacheKey));
+      pending.set(cacheKey, request);
+    }
+    pending.get(cacheKey)
       .then((res) => {
         if (!cancelled && res.data?.success && res.data?.data) {
           seoCache.set(cacheKey, res.data.data);

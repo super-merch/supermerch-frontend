@@ -1,3 +1,4 @@
+import { categoryProductsUrl, readProducts } from "@/utils/categoryRequests";
 import { setMaxPrice, setMinPrice, setMoq } from "@/redux/slices/filterSlice";
 import { buildProductsFilterKey } from "@/utils/productFilterKey";
 import { toProductUrl } from "@/utils/utils";
@@ -64,6 +65,8 @@ const Cards = ({ category = "" }) => {
     getProducts,
     productsLoading,
     productsFetching,
+    productsError,
+    refetchProducts,
   } = useContext(ProductsContext);
   const isProductsLoading = productsLoading || productsFetching;
   const { backendUrl } = useContext(AppContext);
@@ -165,7 +168,7 @@ const Cards = ({ category = "" }) => {
     } else if (paginationData.category) {
       url = `${backendUrl}/api/client-products/category?${params.toString()}`;
     } else if (paginationData.productTypeId) {
-      url = `${backendUrl}/api/params-products?${params.toString()}`;
+      url = categoryProductsUrl(backendUrl, params);
     } else {
       url = `${backendUrl}/api/client-products?${params.toString()}`;
     }
@@ -178,9 +181,7 @@ const Cards = ({ category = "" }) => {
 
     try {
       const res = await fetch(url);
-      if (!res.ok) throw new Error("Failed to fetch products");
-      const data = await res.json();
-      return data;
+      return await readProducts(res);
     } catch (error) {
       console.error("Error fetching products:", error);
       throw error;
@@ -631,6 +632,19 @@ const Cards = ({ category = "" }) => {
       state: { productId, returnUrl, browseNavGroup },
     });
   };
+
+  if (productsError && !isProductsLoading) {
+    return (
+      <section className="Mycontainer py-12 text-center" role="alert">
+        <h2 className="text-xl font-semibold">We couldn’t load products</h2>
+        <p className="my-3">Your filters are saved. Please try again.</p>
+        <button type="button" onClick={() => refetchProducts()}
+          className="rounded bg-brand px-5 py-3 font-semibold text-white focus-visible:outline">
+          Try again
+        </button>
+      </section>
+    );
+  }
 
   return (
     <>

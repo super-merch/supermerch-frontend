@@ -1,3 +1,4 @@
+import { categoryProductsUrl, readProducts } from "@/utils/categoryRequests";
 import { createContext, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
@@ -173,13 +174,13 @@ const ProductsContextProvider = ({ children }) => {
         } else if (paginationData.category) {
             url = `${backendUrl}/api/client-products/category?${params.toString()}`;
         } else if (paginationData.productTypeId) {
-            url = `${backendUrl}/api/params-products?${params.toString()}`;
+            url = categoryProductsUrl(backendUrl, params);
         } else {
             url = `${backendUrl}/api/client-products?${params.toString()}`;
         }
 
         const res = await fetch(url);
-        const data = await res.json();
+        const data = await readProducts(res);
 
         setTotalCount(
             data.total_count ||
@@ -192,7 +193,7 @@ const ProductsContextProvider = ({ children }) => {
         return data;
     };
 
-    const { data: getProducts, isLoading: productsLoading, isFetching: productsFetching, refetch: refetchProducts } = useQuery({
+    const { data: getProducts, isLoading: productsLoading, isFetching: productsFetching, isError: productsError, refetch: refetchProducts } = useQuery({
         queryKey: [
             paginationData.productTypeId,
             paginationData.page,
@@ -1349,6 +1350,7 @@ const ProductsContextProvider = ({ children }) => {
             getProducts,
             productsLoading,
             productsFetching,
+            productsError,
             refetchProducts,
 
 
@@ -1414,6 +1416,7 @@ const ProductsContextProvider = ({ children }) => {
             getProducts,
             productsLoading,
             productsFetching,
+            productsError,
             refetchProducts,
 
             products,

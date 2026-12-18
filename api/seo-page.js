@@ -4,6 +4,7 @@
 // or arbitrary/invalid input (canonicalize to plain /shop, noindex) --
 // admin-override presence must never be used as that validity signal.
 import { isValidCategoryId } from "../src/utils/categoryValidity.js";
+import { getCategorySeo, cleanText, categoryHeading } from "../src/utils/categorySeo.js";
 import categoryData from "../scripts/category-finder/authoritative-category-ids.json" with { type: "json" };
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -41,15 +42,7 @@ const STATIC_PAGES = {
   "/pms": ["cmsPage", "pms", "PMS Colour Chart | Super Merch Australia", "Use the PMS colour chart when preparing artwork for custom branded merchandise."],
 };
 
-const cleanText = (value) =>
-  String(value || "")
-    .replace(/<[^>]*>/g, " ")
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;/gi, "'")
-    .replace(/\s+/g, " ")
-    .trim();
+
 
 const wordCount = (value) => {
   const text = cleanText(value);
@@ -237,11 +230,13 @@ const fetchSeoOverride = async (entityType, entityId) => {
 const resolvePage = async (path, category) => {
   if (STATIC_PAGES[path]) {
     const [entityType, entityId, title, description] = STATIC_PAGES[path];
+    const categorySeo = path === "/shop" ? getCategorySeo(category) : null;
     return {
       entityType,
       entityId: path === "/shop" && category ? category : entityId,
-      title,
-      description,
+      title: categorySeo?.title || title,
+      description: categorySeo?.description || description,
+      heading: categorySeo?.heading,
       image: DEFAULT_IMAGE,
       canonicalPath:
         path === "/shop" && category
@@ -780,7 +775,10 @@ export default async function handler(req, res) {
     )
     .join("\n");
 
-  const tags = `<title>${escapeHtml(title)}</title>
+  const categoryTitle = page.heading && cleanText(override?.metaTitle)
+    ? `<meta name="category-title" data-category="${escapeHtml(page.entityId)}" content="${escapeHtml(title)}">`
+    : "";
+  const tags = `<title>${escapeHtml(title)}</title>${categoryTitle}
 <meta name="description" content="${escapeHtml(description)}">
 <meta name="robots" content="${escapeHtml(page.robots || "index, follow")}">
 <link rel="canonical" href="${escapeHtml(canonical)}">
@@ -824,7 +822,9 @@ ${jsonLdTags}`;
     catalogueLinks = renderBlogListLinks(posts);
   }
 
-  const displayName = title.replace(SITE_SUFFIX, "").trim() || title;
+  const displayName = page.heading
+    ? categoryHeading(page.heading, override?.metaTitle)
+    : title.replace(SITE_SUFFIX, "").trim() || title;
   const breadcrumbItems = buildBreadcrumbItems(path, page.entityType, displayName);
   const bodyContent = renderPageBody({
     path,

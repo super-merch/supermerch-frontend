@@ -54,6 +54,14 @@ export const buildBaseMenuItems = ({
     path: "/24hr-production?expressWindow=sameday",
     hasSubmenu: true,
   },
-  { name: "Bundle", path: "/deals" },
+  ...(collections[0]?.slug
+    ? [{
+        name: "Collections",
+        path: `/collections/${encodeURIComponent(collections[0].slug)}`,
+        hasSubmenu: true,
+      }]
+    : []),
   { name: "Clearance", path: "/clearance?category=clearance" },
+  { name: "Bundle", path: "/deals" },
+  { name: "Australia Made", path: "/australia-made" },
 ];
