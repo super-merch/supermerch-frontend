@@ -57,6 +57,10 @@
       "destination": "/api/product-sitemap?page=:page"
     },
     {
+      "source": "/sitemap-categories.xml",
+      "destination": "/api/category-sitemap"
+    },
+    {
       "source": "/sitemap-static.xml",
       "destination": "/api/content-sitemap"
     },

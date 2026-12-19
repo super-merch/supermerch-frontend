@@ -53,7 +53,7 @@ export default async function handler(req, res) {
     );
     res.status(200).send(
       xml(
-        `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>${SITE_URL}/sitemap-static.xml</loc><lastmod>${generatedAt}</lastmod></sitemap>\n${productMaps}\n</sitemapindex>`,
+        `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>${SITE_URL}/sitemap-static.xml</loc><lastmod>${generatedAt}</lastmod></sitemap>\n  <sitemap><loc>${SITE_URL}/sitemap-categories.xml</loc></sitemap>\n${productMaps}\n</sitemapindex>`,
       ),
     );
   } catch (error) {
